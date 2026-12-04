@@ -26,6 +26,35 @@ test("profile avatar is previewed, persisted, and shown when the user's delegati
   test.setTimeout(75000);
   await signup(page, "avatar", "/profile");
   const preview = page.locator(".avatar-preview .avatar-portrait");
+  await page.getByLabel("Portrait style").selectOption("fox");
+  await page.getByLabel("Portrait backdrop").selectOption("plum");
+  await page.getByLabel("Delegate insignia").selectOption("star");
+  await expect(preview).toHaveAttribute("data-character", "fox");
+  await expect(preview.locator(".avatar-insignia")).toBeVisible();
+  await expect(
+    await page.request.get("/images/delegate-portraits-v2.png"),
+  ).toBeOK();
+  await page.getByRole("button", { name: "Save avatar", exact: true }).click();
+  await expect
+    .poll(async () => {
+      const response = await page.request.get("/api/v1/workspace");
+      return (await response.json()).state.avatar?.character;
+    })
+    .toBe("fox");
+  await page.reload();
+  await expect(
+    page.locator(".profile-avatar-chip .avatar-portrait"),
+  ).toHaveAttribute("data-character", "fox");
+  await page.goto("/conference");
+  await expect(
+    page.locator(".delegate-action .avatar-portrait"),
+  ).toHaveAttribute("data-character", "fox");
+  if (shotDir)
+    await page
+      .locator(".delegate-action")
+      .screenshot({ path: `${shotDir}/illustrated-delegate.png` });
+  await page.goto("/profile");
+  await page.getByLabel("Portrait style").selectOption("custom");
   await page.getByLabel("Hair style").selectOption("bob");
   await page.getByLabel("Jacket color").selectOption("wine");
   await page.getByLabel("Expression", { exact: true }).selectOption("focused");

@@ -907,5 +907,15 @@
   "chamber_23": "Subtitle translation is unavailable in this browser.",
   "chamber_24": "The selected translation language pair is unavailable on this device.",
   "chamber_25": "Microphone transcription is unavailable in this browser.",
-  "chamber_26": "Microphone recognition failed. Check browser permissions or type your statement."
+  "chamber_26": "Microphone recognition failed. Check browser permissions or type your statement.",
+  "portrait_v2_1": "Portrait style",
+  "portrait_v2_2": "Illustrated ambassador",
+  "portrait_v2_3": "Illustrated strategist",
+  "portrait_v2_4": "Illustrated fox",
+  "portrait_v2_5": "Customize features",
+  "portrait_v2_6": "Delegate insignia",
+  "portrait_v2_7": "No insignia",
+  "portrait_v2_8": "Star insignia",
+  "portrait_v2_9": "Diamond insignia",
+  "portrait_v2_10": "Leaf insignia"
 }

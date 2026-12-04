@@ -8,6 +8,16 @@ import { AvatarPortrait } from "./avatar-portrait";
 
 const fields = [
   {
+    key: "character",
+    label: "Portrait style",
+    names: {
+      ambassador: "Illustrated ambassador",
+      strategist: "Illustrated strategist",
+      fox: "Illustrated fox",
+      custom: "Customize features",
+    },
+  },
+  {
     key: "hair",
     label: "Hair style",
     names: {
@@ -75,6 +85,16 @@ const fields = [
     label: "Portrait backdrop",
     names: { midnight: "Midnight blue", plum: "Plum", petrol: "Deep teal" },
   },
+  {
+    key: "insignia",
+    label: "Delegate insignia",
+    names: {
+      none: "No insignia",
+      star: "Star insignia",
+      diamond: "Diamond insignia",
+      leaf: "Leaf insignia",
+    },
+  },
 ] as const;
 
 export function AvatarEditor() {
@@ -110,31 +130,39 @@ export function AvatarEditor() {
           }}
         >
           <div className="avatar-options">
-            {fields.map(({ key, label, names }) => (
-              <div className="field" key={key}>
-                <label htmlFor={`avatar-${key}`}>{tx(label)}</label>
-                <select
-                  id={`avatar-${key}`}
-                  value={draft[key]}
-                  onChange={(event) => {
-                    const selected = avatarOptions[key].find(
-                      (option) => option === event.target.value,
-                    );
-                    if (selected)
-                      setDraft((previous) => ({
-                        ...previous,
-                        [key]: selected,
-                      }));
-                  }}
-                >
-                  {Object.entries(names).map(([value, name]) => (
-                    <option key={value} value={value}>
-                      {tx(name)}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            ))}
+            {fields
+              .filter(
+                ({ key }) =>
+                  draft.character === "custom" ||
+                  key === "character" ||
+                  key === "backdrop" ||
+                  key === "insignia",
+              )
+              .map(({ key, label, names }) => (
+                <div className="field" key={key}>
+                  <label htmlFor={`avatar-${key}`}>{tx(label)}</label>
+                  <select
+                    id={`avatar-${key}`}
+                    value={draft[key]}
+                    onChange={(event) => {
+                      const selected = avatarOptions[key].find(
+                        (option) => option === event.target.value,
+                      );
+                      if (selected)
+                        setDraft((previous) => ({
+                          ...previous,
+                          [key]: selected,
+                        }));
+                    }}
+                  >
+                    {Object.entries(names).map(([value, name]) => (
+                      <option key={value} value={value}>
+                        {tx(name)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              ))}
           </div>
           <div className="button-row">
             <button
