@@ -1,0 +1,342 @@
+:root {
+  --assembly-night: #091721;
+  --assembly-raised: #132832;
+  --assembly-gold: #d7bd88;
+  --assembly-blue: #8ed2de;
+  --assembly-crimson: #8a3949;
+  --assembly-paper: #fbf8f0;
+  --assembly-rule: #d8cdb7;
+  --assembly-motion: 220ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.workspace :focus-visible {
+  outline: 2px solid #26839a;
+  outline-offset: 4px;
+}
+
+.assembly-stage {
+  background:
+    linear-gradient(110deg, #091721 18%, #142a37 76%, #1e3440),
+    var(--assembly-night);
+  border: 1px solid #304753;
+  border-block-start: 2px solid var(--assembly-gold);
+  color: var(--assembly-paper);
+  box-shadow: 0 12px 28px #08192319;
+  min-width: 0;
+  isolation: isolate;
+}
+
+.assembly-stage-bar,
+.assembly-stage-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 10px clamp(12px, 2vw, 23px);
+  font: 600 0.68rem/1.45 var(--mono);
+  letter-spacing: 0.07em;
+  color: #c5d4d6;
+}
+
+.assembly-stage-bar {
+  border-block-end: 1px solid #d7bd8833;
+}
+
+.assembly-stage-bar > span:first-child {
+  color: var(--assembly-gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.assembly-stage-body {
+  min-height: 156px;
+  padding: clamp(14px, 2.25vw, 28px);
+  display: grid;
+  align-content: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 16px;
+  animation: assembly-enter var(--assembly-motion) both;
+}
+
+.assembly-speaker,
+.assembly-clock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.assembly-speaker h2 {
+  color: var(--assembly-paper);
+  font: 400 clamp(1.35rem, 2.35vw, 2.65rem)/1.14 var(--serif);
+  overflow-wrap: anywhere;
+}
+
+.assembly-speaker small,
+.assembly-stage-body > p {
+  color: #c5d4d6;
+}
+
+.assembly-stage-body > :is(blockquote, p) {
+  grid-column: 1 / -1;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.assembly-stage blockquote {
+  font: 400 clamp(1rem, 1.45vw, 1.24rem)/1.5 var(--serif);
+  padding-inline-start: 13px;
+  border-inline-start: 2px solid var(--assembly-gold);
+  max-height: 8em;
+  overflow: auto;
+}
+
+.assembly-clock {
+  color: var(--assembly-blue);
+  font: 500 clamp(0.9rem, 1.5vw, 1.4rem)/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.assembly-stage .speaker-pause {
+  position: static;
+  display: inline-grid;
+  place-items: center;
+  margin: 0;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #587584;
+  color: var(--assembly-blue);
+}
+
+.assembly-stage-footer {
+  border-block-start: 1px solid #d7bd8833;
+}
+
+.assembly-stage-footer progress {
+  flex: 1 1 45%;
+  height: 4px;
+  appearance: none;
+  background: #4e626b;
+  border: 0;
+}
+
+.assembly-stage-footer progress::-webkit-progress-bar {
+  background: #4e626b;
+}
+
+.assembly-stage-footer progress::-webkit-progress-value {
+  background: var(--assembly-gold);
+}
+
+.assembly-stage-footer progress::-moz-progress-bar {
+  background: var(--assembly-gold);
+}
+
+.delegate.at-floor {
+  background: #dce9ea;
+  box-shadow: inset 3px 0 #378196;
+}
+
+.delegate-roster .roster-foot {
+  align-items: start;
+  margin-block-start: 12px;
+}
+
+.delegate-roster .roster-foot p {
+  margin-block: 3px 0;
+  overflow-wrap: anywhere;
+}
+
+.assembly-stage + .floor-actions {
+  margin-block: 12px 20px;
+}
+
+.chamber-inspector > .queue-panel {
+  margin-block-start: 0;
+}
+
+.chamber-inspector > .advisor-panel {
+  margin-block-start: 18px;
+}
+
+.assembly-procedure,
+.assembly-ballot,
+.meeting-amendments {
+  border-block-start: 2px solid var(--assembly-rule);
+}
+
+.assembly-procedure form,
+.meeting-amendments form {
+  display: grid;
+  gap: 7px;
+  margin-block: 8px 12px;
+}
+
+.assembly-procedure form button,
+.meeting-amendments form button {
+  justify-self: start;
+}
+
+.assembly-input-label,
+.revision-bar label {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.assembly-procedure input,
+.meeting-amendments textarea,
+.revision-bar select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--assembly-rule);
+  border-radius: 3px;
+  background: var(--assembly-paper);
+  color: var(--ink);
+  padding: 7px 10px;
+}
+
+.meeting-amendments textarea {
+  min-height: 78px;
+  resize: vertical;
+}
+
+.resolution-endorsements {
+  display: grid;
+  gap: 5px;
+}
+
+.resolution-endorsements p,
+.amendment-record p {
+  margin-block: 0;
+  overflow-wrap: anywhere;
+}
+
+.amendment-record {
+  display: grid;
+  gap: 7px;
+  border-block-start: 1px solid var(--assembly-rule);
+  padding-block: 10px;
+}
+
+.assembly-ballot[data-state="open"] {
+  border-block-start-color: #967743;
+  background: #f6efdd;
+}
+
+.assembly-ballot[data-state="adopted"] {
+  border-block-start-color: #39715d;
+}
+
+.assembly-ballot[data-state="withdrawn"] {
+  border-block-start-color: var(--assembly-crimson);
+}
+
+.ballot-outcome {
+  background: var(--assembly-night);
+  color: var(--assembly-paper);
+  padding: 9px 12px;
+  margin-block-start: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  animation: assembly-enter var(--assembly-motion) both;
+}
+
+.ballot-outcome strong {
+  color: var(--assembly-gold);
+  font: 600 1.1rem var(--mono);
+}
+
+.caucus-brief,
+.reply-banner,
+.revision-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 8px 12px;
+  border-inline-start: 2px solid #378196;
+  background: #e5eeeb;
+  margin-block: 8px;
+  overflow-wrap: anywhere;
+}
+
+.revision-bar select {
+  width: auto;
+  max-width: 100%;
+}
+
+.argument-link {
+  display: inline-flex;
+  margin-block: 4px;
+  color: #236078;
+  font-size: 0.76rem;
+  text-underline-offset: 2px;
+}
+
+.assembly-empty {
+  padding: 14px;
+}
+
+.procedural-record[data-type="Motion"] .timeline-dot,
+.procedural-record[data-type="Ballot"] .timeline-dot {
+  background: #896c35;
+}
+
+.dashboard-feature .feature-main {
+  border-block-start: 2px solid var(--assembly-gold);
+  background: linear-gradient(
+    115deg,
+    var(--assembly-night),
+    var(--assembly-raised)
+  );
+}
+
+.recent-activity .timeline-dot {
+  border: 1px solid #8f7340;
+}
+
+.motion-summary p {
+  overflow-wrap: anywhere;
+}
+
+@keyframes assembly-enter {
+  from {
+    opacity: 0.45;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .assembly-stage-body {
+    gap: 9px;
+  }
+  .assembly-stage .assembly-clock > svg {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .delegate-roster {
+    flex-wrap: wrap;
+  }
+
+  .delegate-roster .roster-foot.roster-detail-open {
+    display: flex;
+    flex-basis: 100%;
+    margin-block-start: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assembly-stage-body,
+  .ballot-outcome {
+    animation: none;
+  }
+}

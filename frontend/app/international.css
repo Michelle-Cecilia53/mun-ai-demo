@@ -1,0 +1,370 @@
+/* Multilingual type and logical layout. Geography and country identifiers stay LTR. */
+html[lang="ja"] {
+  --serif: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --sans: "Yu Gothic", "Hiragino Kaku Gothic ProN", Arial, sans-serif;
+}
+html[lang="ko"] {
+  --serif: "Batang", "Noto Serif KR", serif;
+  --sans: "Malgun Gothic", "Apple SD Gothic Neo", Arial, sans-serif;
+}
+html[lang="ar"] {
+  --serif: "Noto Naskh Arabic", "Traditional Arabic", Georgia, serif;
+  --sans: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+html:is([lang="ja"], [lang="ko"], [lang="ar"]) .section-label,
+html:is([lang="ja"], [lang="ko"], [lang="ar"]) .page-topline {
+  letter-spacing: normal;
+}
+html:is([lang="ja"], [lang="ko"]) h1,
+html:is([lang="ja"], [lang="ko"]) h2,
+html:is([lang="ja"], [lang="ko"]) h3 {
+  line-height: 1.45;
+  letter-spacing: 0;
+  word-break: normal;
+}
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3 {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+html:is([lang="ja"], [lang="ko"], [lang="ar"]) em {
+  font-style: normal;
+}
+html[lang="ar"] .section-label {
+  font-size: 11px;
+}
+html[lang="ar"] .sidebar-quote {
+  font-size: 26px;
+  line-height: 1.6;
+}
+.sidebar-quote em {
+  display: block;
+}
+html[lang="ar"] .brand {
+  font-family: Georgia, serif;
+}
+.brand,
+.nation,
+.mono,
+.account-id,
+.invite-code strong {
+  unicode-bidi: isolate;
+}
+textarea[dir="auto"],
+.speech p,
+.activity-row p,
+.lab-event p {
+  unicode-bidi: plaintext;
+}
+input[type="email"],
+input[type="password"],
+.invite-code strong,
+.account-id {
+  direction: ltr;
+  text-align: start;
+}
+.language-control select {
+  min-width: 70px;
+  max-width: 125px;
+}
+html[dir="rtl"] .sidebar {
+  inset: 0 0 0 auto;
+}
+html[dir="rtl"] .workspace {
+  margin-left: 0;
+  margin-right: 218px;
+}
+html[dir="rtl"] .nav-indicator {
+  left: auto;
+  right: -11px;
+}
+html[dir="rtl"] .sidebar .user-dropdown {
+  left: auto;
+  right: 0;
+}
+html[dir="rtl"] .user-dropdown {
+  left: 0;
+  right: auto;
+  text-align: start;
+}
+html[dir="rtl"] .user-dropdown > a,
+html[dir="rtl"] .user-dropdown > button {
+  text-align: start;
+}
+html[dir="rtl"] .delegate,
+html[dir="rtl"] .research-index button {
+  text-align: start;
+}
+html[dir="rtl"] .hero-art {
+  left: -16px;
+  right: auto;
+}
+html[dir="rtl"] .orbital-label {
+  left: 50px;
+  right: auto;
+}
+html[dir="rtl"] .globe-coordinate {
+  left: 57px;
+  right: auto;
+}
+html[dir="rtl"] .auth-story > img {
+  left: -135px;
+  right: auto;
+}
+html[dir="rtl"] .password-input button {
+  left: 9px;
+  right: auto;
+}
+html[dir="rtl"] .password-input input {
+  padding-left: 48px !important;
+  padding-right: 14px !important;
+}
+html[dir="rtl"] .auth-error {
+  border-left: 0;
+  border-right: 2px solid #ad7056;
+}
+html[dir="rtl"] .delegate-roster {
+  border-right: 0;
+  border-left: 1px solid var(--line);
+  padding-right: 0;
+  padding-left: 19px;
+}
+html[dir="rtl"] .advice-rationale {
+  padding-left: 0;
+  padding-right: 17px;
+  border-left: 0;
+  border-right: 1px solid var(--line);
+}
+html[dir="rtl"] .research-index {
+  border-right: 0;
+  border-left: 1px solid var(--line);
+  padding-right: 0;
+  padding-left: 28px;
+}
+html[dir="rtl"] .research-reading {
+  border-left: 0;
+  border-right: 1px solid var(--line);
+  padding-left: 0;
+  padding-right: 28px;
+}
+html[dir="rtl"] .feature-assignment {
+  border-left: 0;
+  border-right: 1px solid #ffffff18;
+}
+html[dir="rtl"] .lucide-arrow-right,
+html[dir="rtl"] .lucide-arrow-up-right,
+html[dir="rtl"] .lucide-chevron-right {
+  transform: scaleX(-1);
+}
+html[dir="rtl"] .demo-status > svg,
+html[dir="rtl"] .speech header > span {
+  margin-left: 0;
+  margin-right: auto;
+}
+html[dir="rtl"] .invite-code > strong {
+  margin-left: 0;
+  margin-right: auto;
+}
+html[dir="rtl"] .network-canvas {
+  direction: ltr;
+}
+html[dir="rtl"] .network-legend,
+html[dir="rtl"] .network-score {
+  direction: rtl;
+}
+html[dir="rtl"] .network-score,
+html[dir="rtl"] .network-legend {
+  text-align: right;
+}
+html:not([lang="en"]):not([lang="zh-CN"]) .button {
+  white-space: normal;
+  line-height: 1.5;
+}
+html:not([lang="en"]):not([lang="zh-CN"]) .marketing-nav nav {
+  gap: 20px;
+}
+html:not([lang="en"]):not([lang="zh-CN"]) .marketing-nav {
+  gap: 18px;
+}
+html:not([lang="en"]):not([lang="zh-CN"]) .marketing-nav nav a {
+  font-size: 12px;
+}
+html:not([lang="en"]):not([lang="zh-CN"]) .page-topline {
+  flex-wrap: wrap;
+}
+.sidebar nav span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.page-heading > div,
+.feature-main,
+.conference-row > div,
+.profile-identity > div {
+  min-width: 0;
+}
+.profile-identity p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1280px) and (min-width: 761px) {
+  html[dir="rtl"] .workspace {
+    margin-right: 170px;
+  }
+  html:not([lang="en"]):not([lang="zh-CN"]) .marketing-nav nav {
+    gap: 12px;
+  }
+  html:not([lang="en"]):not([lang="zh-CN"]) .marketing-nav nav a {
+    font-size: 10px;
+  }
+  html:not([lang="en"]):not([lang="zh-CN"]) .marketing-account {
+    gap: 12px;
+  }
+}
+@media (max-width: 760px) {
+  html[dir="rtl"] .sidebar {
+    top: 66px;
+  }
+  html[dir="rtl"] .workspace {
+    margin-right: 0;
+  }
+  html[dir="rtl"] .hero-art {
+    left: calc(50% - 215px);
+    right: auto;
+  }
+  html[dir="rtl"] .delegate-roster,
+  html[dir="rtl"] .research-index {
+    border-left: 0;
+    padding-left: 0;
+  }
+  html[dir="rtl"] .research-reading {
+    border-right: 0;
+    padding-right: 0;
+  }
+  html[dir="rtl"] .feature-assignment {
+    border-right: 0;
+  }
+  html[dir="rtl"] .mobile-app-header > .language-control {
+    margin-left: 15px;
+    margin-right: auto;
+  }
+  html[dir="rtl"] .marketing-account {
+    margin-left: 10px;
+    margin-right: auto;
+  }
+  html:not([lang="en"]):not([lang="zh-CN"]) .hero h1 {
+    font-size: 42px;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+  }
+  html:is([lang="ja"], [lang="ko"], [lang="ar"]) .hero h1 {
+    font-size: 39px;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+  html:not([lang="en"]):not([lang="zh-CN"]) .hero-actions {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  html:not([lang="en"]):not([lang="zh-CN"]) .hero-actions > .button {
+    min-width: 0;
+    max-width: 100%;
+  }
+  html:not([lang="en"]):not([lang="zh-CN"]) .auth-links > a:first-child {
+    display: none;
+  }
+  html:not([lang="en"]):not([lang="zh-CN"]) .auth-form-wrap h2 {
+    font-size: 32px;
+    line-height: 1.35;
+  }
+  html[lang="ru"] .hero h1 {
+    font-size: 39px;
+  }
+  html[lang="ru"] .hero {
+    min-height: 760px;
+  }
+  html[lang="ru"] .hero-art {
+    top: 400px;
+  }
+  html[dir="rtl"] .hero-footnote {
+    text-align: start;
+  }
+}
+
+.delegate-workbench {
+  display: grid;
+  grid-template-columns: minmax(220px, 290px) minmax(0, 1fr);
+  gap: 24px;
+  margin-block: 24px;
+}
+.conference-tabs[role="tablist"] {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+.delegate-workbench .panel {
+  padding: 22px;
+  min-width: 0;
+}
+.delegate-settings,
+.delegate-content {
+  display: grid;
+  align-content: start;
+  gap: 15px;
+}
+.delegate-content .panel {
+  display: grid;
+  gap: 14px;
+}
+.delegate-workbench .field {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.delegate-workbench a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.delegate-workbench textarea {
+  resize: vertical;
+  width: 100%;
+}
+.delegate-slider {
+  display: grid;
+  gap: 6px;
+}
+.delegate-slider span {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.delegate-slider input {
+  width: 100%;
+  accent-color: #397e80;
+}
+.delegate-response {
+  font: 1.15rem/1.65 var(--serif);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.delegate-review {
+  display: grid;
+  gap: 12px;
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 16px;
+}
+.delegate-ratings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 10px;
+}
+.delegate-ratings label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+@media (max-width: 760px) {
+  .delegate-workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

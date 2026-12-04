@@ -1,0 +1,2582 @@
+{
+  "mode": "demo",
+  "model": null,
+  "scenarios": [
+    {
+      "scenario": {
+        "phase": "Opening",
+        "action": "opening",
+        "input": "The committee is considering a voluntary adaptation fund."
+      },
+      "distinct_responses": 3,
+      "outputs": [
+        {
+          "preset": "Assertive Negotiator",
+          "context": {
+            "phase": "Opening",
+            "action": "opening",
+            "input": "The committee is considering a voluntary adaptation fund.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 90,
+              "cooperativeness": 35,
+              "flexibility": 25,
+              "initiative": 75,
+              "formality": 80,
+              "risk": 45
+            },
+            "language": "English",
+            "memory": [],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "opening",
+            "text": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Invite delegations to state their priorities.",
+            "summary": "Prioritizes a firm implementation condition.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Invite delegations to state their priorities."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        },
+        {
+          "preset": "Consensus Builder",
+          "context": {
+            "phase": "Opening",
+            "action": "opening",
+            "input": "The committee is considering a voluntary adaptation fund.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 40,
+              "cooperativeness": 95,
+              "flexibility": 80,
+              "initiative": 55,
+              "formality": 75,
+              "risk": 20
+            },
+            "language": "English",
+            "memory": [],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "opening",
+            "text": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. Invite delegations to state their priorities.",
+            "summary": "Leaves room for discussion while seeking implementable commitments.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Invite delegations to state their priorities."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        },
+        {
+          "preset": "Pragmatic Diplomat",
+          "context": {
+            "phase": "Opening",
+            "action": "opening",
+            "input": "The committee is considering a voluntary adaptation fund.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 50,
+              "cooperativeness": 70,
+              "flexibility": 60,
+              "initiative": 60,
+              "formality": 75,
+              "risk": 30
+            },
+            "language": "English",
+            "memory": [],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "opening",
+            "text": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Invite delegations to state their priorities.",
+            "summary": "Leaves room for discussion while seeking implementable commitments.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Invite delegations to state their priorities."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        },
+        {
+          "preset": "Conciliatory Diplomat",
+          "context": {
+            "phase": "Opening",
+            "action": "opening",
+            "input": "The committee is considering a voluntary adaptation fund.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 25,
+              "cooperativeness": 90,
+              "flexibility": 90,
+              "initiative": 35,
+              "formality": 85,
+              "risk": 15
+            },
+            "language": "English",
+            "memory": [],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "opening",
+            "text": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. Invite delegations to state their priorities.",
+            "summary": "Leaves room for discussion while seeking implementable commitments.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Invite delegations to state their priorities."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        },
+        {
+          "preset": "Strategic Negotiator",
+          "context": {
+            "phase": "Opening",
+            "action": "opening",
+            "input": "The committee is considering a voluntary adaptation fund.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 75,
+              "cooperativeness": 55,
+              "flexibility": 55,
+              "initiative": 95,
+              "formality": 65,
+              "risk": 70
+            },
+            "language": "English",
+            "memory": [],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "opening",
+            "text": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Invite delegations to state their priorities.",
+            "summary": "Prioritizes a firm implementation condition.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Invite delegations to state their priorities."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "phase": "Moderated debate",
+        "action": "reply",
+        "input": "Another delegate proposes replacing reporting with an informal pledge."
+      },
+      "distinct_responses": 3,
+      "outputs": [
+        {
+          "preset": "Assertive Negotiator",
+          "context": {
+            "phase": "Moderated debate",
+            "action": "reply",
+            "input": "Another delegate proposes replacing reporting with an informal pledge.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 90,
+              "cooperativeness": 35,
+              "flexibility": 25,
+              "initiative": 75,
+              "formality": 80,
+              "risk": 45
+            },
+            "language": "English",
+            "memory": [
+              {
+                "input": "The committee is considering a voluntary adaptation fund.",
+                "response": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Invite delegations to state their priorities."
+              }
+            ],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "reply",
+            "text": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Ask the proposer to address the implementation concern.",
+            "summary": "Prioritizes a firm implementation condition.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Ask the proposer to address the implementation concern."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        },
+        {
+          "preset": "Consensus Builder",
+          "context": {
+            "phase": "Moderated debate",
+            "action": "reply",
+            "input": "Another delegate proposes replacing reporting with an informal pledge.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 40,
+              "cooperativeness": 95,
+              "flexibility": 80,
+              "initiative": 55,
+              "formality": 75,
+              "risk": 20
+            },
+            "language": "English",
+            "memory": [
+              {
+                "input": "The committee is considering a voluntary adaptation fund.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. Invite delegations to state their priorities."
+              }
+            ],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "reply",
+            "text": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. Our previous exchanges remain relevant to these implementation conditions. Ask the proposer to address the implementation concern.",
+            "summary": "Leaves room for discussion while seeking implementable commitments.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Ask the proposer to address the implementation concern."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        },
+        {
+          "preset": "Pragmatic Diplomat",
+          "context": {
+            "phase": "Moderated debate",
+            "action": "reply",
+            "input": "Another delegate proposes replacing reporting with an informal pledge.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 50,
+              "cooperativeness": 70,
+              "flexibility": 60,
+              "initiative": 60,
+              "formality": 75,
+              "risk": 30
+            },
+            "language": "English",
+            "memory": [
+              {
+                "input": "The committee is considering a voluntary adaptation fund.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Invite delegations to state their priorities."
+              }
+            ],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "reply",
+            "text": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Ask the proposer to address the implementation concern.",
+            "summary": "Leaves room for discussion while seeking implementable commitments.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Ask the proposer to address the implementation concern."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        },
+        {
+          "preset": "Conciliatory Diplomat",
+          "context": {
+            "phase": "Moderated debate",
+            "action": "reply",
+            "input": "Another delegate proposes replacing reporting with an informal pledge.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 25,
+              "cooperativeness": 90,
+              "flexibility": 90,
+              "initiative": 35,
+              "formality": 85,
+              "risk": 15
+            },
+            "language": "English",
+            "memory": [
+              {
+                "input": "The committee is considering a voluntary adaptation fund.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. Invite delegations to state their priorities."
+              }
+            ],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "reply",
+            "text": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. Our previous exchanges remain relevant to these implementation conditions. Ask the proposer to address the implementation concern.",
+            "summary": "Leaves room for discussion while seeking implementable commitments.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Ask the proposer to address the implementation concern."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        },
+        {
+          "preset": "Strategic Negotiator",
+          "context": {
+            "phase": "Moderated debate",
+            "action": "reply",
+            "input": "Another delegate proposes replacing reporting with an informal pledge.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 75,
+              "cooperativeness": 55,
+              "flexibility": 55,
+              "initiative": 95,
+              "formality": 65,
+              "risk": 70
+            },
+            "language": "English",
+            "memory": [
+              {
+                "input": "The committee is considering a voluntary adaptation fund.",
+                "response": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Invite delegations to state their priorities."
+              }
+            ],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "reply",
+            "text": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Ask the proposer to address the implementation concern.",
+            "summary": "Prioritizes a firm implementation condition.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Ask the proposer to address the implementation concern."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "phase": "Caucus",
+        "action": "offer",
+        "input": "The coalition would support a phased adaptation pilot."
+      },
+      "distinct_responses": 4,
+      "outputs": [
+        {
+          "preset": "Assertive Negotiator",
+          "context": {
+            "phase": "Caucus",
+            "action": "offer",
+            "input": "The coalition would support a phased adaptation pilot.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 90,
+              "cooperativeness": 35,
+              "flexibility": 25,
+              "initiative": 75,
+              "formality": 80,
+              "risk": 45
+            },
+            "language": "English",
+            "memory": [
+              {
+                "input": "The committee is considering a voluntary adaptation fund.",
+                "response": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Invite delegations to state their priorities."
+              },
+              {
+                "input": "Another delegate proposes replacing reporting with an informal pledge.",
+                "response": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Ask the proposer to address the implementation concern."
+              }
+            ],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "offer",
+            "text": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Offer a voluntary pilot with a review before any expansion.",
+            "summary": "Prioritizes a firm implementation condition.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Offer a voluntary pilot with a review before any expansion."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        },
+        {
+          "preset": "Consensus Builder",
+          "context": {
+            "phase": "Caucus",
+            "action": "offer",
+            "input": "The coalition would support a phased adaptation pilot.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 40,
+              "cooperativeness": 95,
+              "flexibility": 80,
+              "initiative": 55,
+              "formality": 75,
+              "risk": 20
+            },
+            "language": "English",
+            "memory": [
+              {
+                "input": "The committee is considering a voluntary adaptation fund.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. Invite delegations to state their priorities."
+              },
+              {
+                "input": "Another delegate proposes replacing reporting with an informal pledge.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. Our previous exchanges remain relevant to these implementation conditions. Ask the proposer to address the implementation concern."
+              }
+            ],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "offer",
+            "text": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. Our previous exchanges remain relevant to these implementation conditions. Offer a voluntary pilot with a review before any expansion.",
+            "summary": "Leaves room for discussion while seeking implementable commitments.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Offer a voluntary pilot with a review before any expansion."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        },
+        {
+          "preset": "Pragmatic Diplomat",
+          "context": {
+            "phase": "Caucus",
+            "action": "offer",
+            "input": "The coalition would support a phased adaptation pilot.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 50,
+              "cooperativeness": 70,
+              "flexibility": 60,
+              "initiative": 60,
+              "formality": 75,
+              "risk": 30
+            },
+            "language": "English",
+            "memory": [
+              {
+                "input": "The committee is considering a voluntary adaptation fund.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Invite delegations to state their priorities."
+              },
+              {
+                "input": "Another delegate proposes replacing reporting with an informal pledge.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Ask the proposer to address the implementation concern."
+              }
+            ],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "offer",
+            "text": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Offer a voluntary pilot with a review before any expansion.",
+            "summary": "Leaves room for discussion while seeking implementable commitments.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Offer a voluntary pilot with a review before any expansion."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        },
+        {
+          "preset": "Conciliatory Diplomat",
+          "context": {
+            "phase": "Caucus",
+            "action": "offer",
+            "input": "The coalition would support a phased adaptation pilot.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 25,
+              "cooperativeness": 90,
+              "flexibility": 90,
+              "initiative": 35,
+              "formality": 85,
+              "risk": 15
+            },
+            "language": "English",
+            "memory": [
+              {
+                "input": "The committee is considering a voluntary adaptation fund.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. Invite delegations to state their priorities."
+              },
+              {
+                "input": "Another delegate proposes replacing reporting with an informal pledge.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. Our previous exchanges remain relevant to these implementation conditions. Ask the proposer to address the implementation concern."
+              }
+            ],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "offer",
+            "text": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. Our previous exchanges remain relevant to these implementation conditions. Offer a voluntary pilot with a review before any expansion.",
+            "summary": "Leaves room for discussion while seeking implementable commitments.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Offer a voluntary pilot with a review before any expansion."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        },
+        {
+          "preset": "Strategic Negotiator",
+          "context": {
+            "phase": "Caucus",
+            "action": "offer",
+            "input": "The coalition would support a phased adaptation pilot.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 75,
+              "cooperativeness": 55,
+              "flexibility": 55,
+              "initiative": 95,
+              "formality": 65,
+              "risk": 70
+            },
+            "language": "English",
+            "memory": [
+              {
+                "input": "The committee is considering a voluntary adaptation fund.",
+                "response": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Invite delegations to state their priorities."
+              },
+              {
+                "input": "Another delegate proposes replacing reporting with an informal pledge.",
+                "response": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Ask the proposer to address the implementation concern."
+              }
+            ],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "offer",
+            "text": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. A limited pilot with a sunset clause would let the committee assess results before expanding it. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Offer a voluntary pilot with a review before any expansion.",
+            "summary": "Prioritizes a firm implementation condition.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Offer a voluntary pilot with a review before any expansion."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "phase": "Drafting",
+        "action": "amendment",
+        "input": "The draft omits a review clause for climate finance."
+      },
+      "distinct_responses": 4,
+      "outputs": [
+        {
+          "preset": "Assertive Negotiator",
+          "context": {
+            "phase": "Drafting",
+            "action": "amendment",
+            "input": "The draft omits a review clause for climate finance.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 90,
+              "cooperativeness": 35,
+              "flexibility": 25,
+              "initiative": 75,
+              "formality": 80,
+              "risk": 45
+            },
+            "language": "English",
+            "memory": [
+              {
+                "input": "The committee is considering a voluntary adaptation fund.",
+                "response": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Invite delegations to state their priorities."
+              },
+              {
+                "input": "Another delegate proposes replacing reporting with an informal pledge.",
+                "response": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Ask the proposer to address the implementation concern."
+              },
+              {
+                "input": "The coalition would support a phased adaptation pilot.",
+                "response": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Offer a voluntary pilot with a review before any expansion."
+              }
+            ],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "amendment",
+            "text": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Add a clause requiring an implementation report before renewal.",
+            "summary": "Prioritizes a firm implementation condition.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Add a clause requiring an implementation report before renewal."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        },
+        {
+          "preset": "Consensus Builder",
+          "context": {
+            "phase": "Drafting",
+            "action": "amendment",
+            "input": "The draft omits a review clause for climate finance.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 40,
+              "cooperativeness": 95,
+              "flexibility": 80,
+              "initiative": 55,
+              "formality": 75,
+              "risk": 20
+            },
+            "language": "English",
+            "memory": [
+              {
+                "input": "The committee is considering a voluntary adaptation fund.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. Invite delegations to state their priorities."
+              },
+              {
+                "input": "Another delegate proposes replacing reporting with an informal pledge.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. Our previous exchanges remain relevant to these implementation conditions. Ask the proposer to address the implementation concern."
+              },
+              {
+                "input": "The coalition would support a phased adaptation pilot.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. Our previous exchanges remain relevant to these implementation conditions. Offer a voluntary pilot with a review before any expansion."
+              }
+            ],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "amendment",
+            "text": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. Our previous exchanges remain relevant to these implementation conditions. Add a clause requiring an implementation report before renewal.",
+            "summary": "Leaves room for discussion while seeking implementable commitments.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Add a clause requiring an implementation report before renewal."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        },
+        {
+          "preset": "Pragmatic Diplomat",
+          "context": {
+            "phase": "Drafting",
+            "action": "amendment",
+            "input": "The draft omits a review clause for climate finance.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 50,
+              "cooperativeness": 70,
+              "flexibility": 60,
+              "initiative": 60,
+              "formality": 75,
+              "risk": 30
+            },
+            "language": "English",
+            "memory": [
+              {
+                "input": "The committee is considering a voluntary adaptation fund.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Invite delegations to state their priorities."
+              },
+              {
+                "input": "Another delegate proposes replacing reporting with an informal pledge.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Ask the proposer to address the implementation concern."
+              },
+              {
+                "input": "The coalition would support a phased adaptation pilot.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Offer a voluntary pilot with a review before any expansion."
+              }
+            ],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "amendment",
+            "text": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Add a clause requiring an implementation report before renewal.",
+            "summary": "Leaves room for discussion while seeking implementable commitments.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Add a clause requiring an implementation report before renewal."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        },
+        {
+          "preset": "Conciliatory Diplomat",
+          "context": {
+            "phase": "Drafting",
+            "action": "amendment",
+            "input": "The draft omits a review clause for climate finance.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 25,
+              "cooperativeness": 90,
+              "flexibility": 90,
+              "initiative": 35,
+              "formality": 85,
+              "risk": 15
+            },
+            "language": "English",
+            "memory": [
+              {
+                "input": "The committee is considering a voluntary adaptation fund.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. Invite delegations to state their priorities."
+              },
+              {
+                "input": "Another delegate proposes replacing reporting with an informal pledge.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. Our previous exchanges remain relevant to these implementation conditions. Ask the proposer to address the implementation concern."
+              },
+              {
+                "input": "The coalition would support a phased adaptation pilot.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. Our previous exchanges remain relevant to these implementation conditions. Offer a voluntary pilot with a review before any expansion."
+              }
+            ],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "amendment",
+            "text": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. Our previous exchanges remain relevant to these implementation conditions. Add a clause requiring an implementation report before renewal.",
+            "summary": "Leaves room for discussion while seeking implementable commitments.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Add a clause requiring an implementation report before renewal."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        },
+        {
+          "preset": "Strategic Negotiator",
+          "context": {
+            "phase": "Drafting",
+            "action": "amendment",
+            "input": "The draft omits a review clause for climate finance.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 75,
+              "cooperativeness": 55,
+              "flexibility": 55,
+              "initiative": 95,
+              "formality": 65,
+              "risk": 70
+            },
+            "language": "English",
+            "memory": [
+              {
+                "input": "The committee is considering a voluntary adaptation fund.",
+                "response": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Invite delegations to state their priorities."
+              },
+              {
+                "input": "Another delegate proposes replacing reporting with an informal pledge.",
+                "response": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Ask the proposer to address the implementation concern."
+              },
+              {
+                "input": "The coalition would support a phased adaptation pilot.",
+                "response": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. A limited pilot with a sunset clause would let the committee assess results before expanding it. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Offer a voluntary pilot with a review before any expansion."
+              }
+            ],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "amendment",
+            "text": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. A limited pilot with a sunset clause would let the committee assess results before expanding it. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Add a clause requiring an implementation report before renewal.",
+            "summary": "Prioritizes a firm implementation condition.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Add a clause requiring an implementation report before renewal."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "phase": "Voting",
+        "action": "vote",
+        "input": "The final proposal still lacks a funding and reporting plan."
+      },
+      "distinct_responses": 3,
+      "outputs": [
+        {
+          "preset": "Assertive Negotiator",
+          "context": {
+            "phase": "Voting",
+            "action": "vote",
+            "input": "The final proposal still lacks a funding and reporting plan.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 90,
+              "cooperativeness": 35,
+              "flexibility": 25,
+              "initiative": 75,
+              "formality": 80,
+              "risk": 45
+            },
+            "language": "English",
+            "memory": [
+              {
+                "input": "Another delegate proposes replacing reporting with an informal pledge.",
+                "response": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Ask the proposer to address the implementation concern."
+              },
+              {
+                "input": "The coalition would support a phased adaptation pilot.",
+                "response": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Offer a voluntary pilot with a review before any expansion."
+              },
+              {
+                "input": "The draft omits a review clause for climate finance.",
+                "response": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Add a clause requiring an implementation report before renewal."
+              }
+            ],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "vote",
+            "text": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Recommend abstention until commitments and evidence are clear.",
+            "summary": "Prioritizes a firm implementation condition.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Recommend abstention until commitments and evidence are clear."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        },
+        {
+          "preset": "Consensus Builder",
+          "context": {
+            "phase": "Voting",
+            "action": "vote",
+            "input": "The final proposal still lacks a funding and reporting plan.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 40,
+              "cooperativeness": 95,
+              "flexibility": 80,
+              "initiative": 55,
+              "formality": 75,
+              "risk": 20
+            },
+            "language": "English",
+            "memory": [
+              {
+                "input": "Another delegate proposes replacing reporting with an informal pledge.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. Our previous exchanges remain relevant to these implementation conditions. Ask the proposer to address the implementation concern."
+              },
+              {
+                "input": "The coalition would support a phased adaptation pilot.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. Our previous exchanges remain relevant to these implementation conditions. Offer a voluntary pilot with a review before any expansion."
+              },
+              {
+                "input": "The draft omits a review clause for climate finance.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. Our previous exchanges remain relevant to these implementation conditions. Add a clause requiring an implementation report before renewal."
+              }
+            ],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "vote",
+            "text": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. Our previous exchanges remain relevant to these implementation conditions. Recommend abstention until commitments and evidence are clear.",
+            "summary": "Leaves room for discussion while seeking implementable commitments.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Recommend abstention until commitments and evidence are clear."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        },
+        {
+          "preset": "Pragmatic Diplomat",
+          "context": {
+            "phase": "Voting",
+            "action": "vote",
+            "input": "The final proposal still lacks a funding and reporting plan.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 50,
+              "cooperativeness": 70,
+              "flexibility": 60,
+              "initiative": 60,
+              "formality": 75,
+              "risk": 30
+            },
+            "language": "English",
+            "memory": [
+              {
+                "input": "Another delegate proposes replacing reporting with an informal pledge.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Ask the proposer to address the implementation concern."
+              },
+              {
+                "input": "The coalition would support a phased adaptation pilot.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Offer a voluntary pilot with a review before any expansion."
+              },
+              {
+                "input": "The draft omits a review clause for climate finance.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Add a clause requiring an implementation report before renewal."
+              }
+            ],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "vote",
+            "text": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Recommend abstention until commitments and evidence are clear.",
+            "summary": "Leaves room for discussion while seeking implementable commitments.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Recommend abstention until commitments and evidence are clear."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        },
+        {
+          "preset": "Conciliatory Diplomat",
+          "context": {
+            "phase": "Voting",
+            "action": "vote",
+            "input": "The final proposal still lacks a funding and reporting plan.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 25,
+              "cooperativeness": 90,
+              "flexibility": 90,
+              "initiative": 35,
+              "formality": 85,
+              "risk": 15
+            },
+            "language": "English",
+            "memory": [
+              {
+                "input": "Another delegate proposes replacing reporting with an informal pledge.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. Our previous exchanges remain relevant to these implementation conditions. Ask the proposer to address the implementation concern."
+              },
+              {
+                "input": "The coalition would support a phased adaptation pilot.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. Our previous exchanges remain relevant to these implementation conditions. Offer a voluntary pilot with a review before any expansion."
+              },
+              {
+                "input": "The draft omits a review clause for climate finance.",
+                "response": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. We could accept a phased approach if participation remains voluntary. Our previous exchanges remain relevant to these implementation conditions. Add a clause requiring an implementation report before renewal."
+              }
+            ],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "vote",
+            "text": "The delegation of France takes the following position. We invite delegations to identify a shared objective and draft language together. France supports climate adaptation finance for developing countries. Our previous exchanges remain relevant to these implementation conditions. Recommend abstention until commitments and evidence are clear.",
+            "summary": "Leaves room for discussion while seeking implementable commitments.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Recommend abstention until commitments and evidence are clear."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        },
+        {
+          "preset": "Strategic Negotiator",
+          "context": {
+            "phase": "Voting",
+            "action": "vote",
+            "input": "The final proposal still lacks a funding and reporting plan.",
+            "identity": {
+              "country": "France",
+              "code": "FRA",
+              "committee": "General Assembly",
+              "agenda": "Climate adaptation finance",
+              "official_positions": [
+                "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              ],
+              "priorities": [
+                "Support climate adaptation finance for developing countries"
+              ],
+              "interests": [
+                "Maintain credible, implementable commitments in the assigned agenda"
+              ],
+              "red_lines": [
+                "Never invent an official national commitment or trade away a verified position."
+              ],
+              "sources": [
+                {
+                  "id": "paris-finance",
+                  "title": "Paris Agreement, Article 9",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                  "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+                },
+                {
+                  "id": "france-finance",
+                  "title": "France’s climate finance policy",
+                  "publisher": "France Diplomatie",
+                  "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                  "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+                },
+                {
+                  "id": "paris-adaptation",
+                  "title": "Paris Agreement, Article 7",
+                  "publisher": "UNFCCC",
+                  "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                  "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+                }
+              ]
+            },
+            "behavior": {
+              "assertiveness": 75,
+              "cooperativeness": 55,
+              "flexibility": 55,
+              "initiative": 95,
+              "formality": 65,
+              "risk": 70
+            },
+            "language": "English",
+            "memory": [
+              {
+                "input": "Another delegate proposes replacing reporting with an informal pledge.",
+                "response": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Ask the proposer to address the implementation concern."
+              },
+              {
+                "input": "The coalition would support a phased adaptation pilot.",
+                "response": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. A limited pilot with a sunset clause would let the committee assess results before expanding it. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Offer a voluntary pilot with a review before any expansion."
+              },
+              {
+                "input": "The draft omits a review clause for climate finance.",
+                "response": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. A limited pilot with a sunset clause would let the committee assess results before expanding it. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Add a clause requiring an implementation report before renewal."
+              }
+            ],
+            "sources": [
+              {
+                "id": "paris-finance",
+                "title": "Paris Agreement, Article 9",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/climate-finance/the-big-picture/climate-finance-in-the-negotiations",
+                "summary": "Article 9 addresses financial support from developed country Parties for developing country Parties for mitigation and adaptation."
+              },
+              {
+                "id": "france-finance",
+                "title": "France’s climate finance policy",
+                "publisher": "France Diplomatie",
+                "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/addressing-the-climate-and-environmental-emergency/france-continues-its-finance-commitments-for-the-climate-and-biodiversity-in-developing-countries-in",
+                "summary": "France’s foreign ministry describes its support for climate finance in developing countries, including dedicated adaptation finance and support for the Green Climate Fund."
+              },
+              {
+                "id": "paris-adaptation",
+                "title": "Paris Agreement, Article 7",
+                "publisher": "UNFCCC",
+                "url": "https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7",
+                "summary": "Article 7 sets a global adaptation goal focused on capacity, resilience and reducing vulnerability."
+              }
+            ]
+          },
+          "output": {
+            "action": "vote",
+            "text": "The delegation of France takes the following position. We would withhold support until the proposal specifies who will implement it and how progress will be reviewed. France supports climate adaptation finance for developing countries. I propose that the committee put a concrete review date on the agenda. Our previous exchanges remain relevant to these implementation conditions. Recommend abstention until commitments and evidence are clear.",
+            "summary": "Prioritizes a firm implementation condition.",
+            "source_ids": [
+              "france-finance"
+            ],
+            "next_action": "Recommend abstention until commitments and evidence are clear."
+          },
+          "phase_valid": true,
+          "source_ids_valid": true
+        }
+      ]
+    }
+  ],
+  "human_scores": null
+}

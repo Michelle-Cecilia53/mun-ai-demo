@@ -1,0 +1,303 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { languageNames, locales, type Locale } from "@/lib/locales";
+import { useLocale } from "@/lib/i18n";
+import type { Message } from "@/lib/types";
+
+type RecognitionResult = { isFinal: boolean; 0: { transcript: string } };
+type Recognition = {
+  continuous: boolean;
+  interimResults: boolean;
+  lang: string;
+  onresult: ((event: { results: ArrayLike<RecognitionResult> }) => void) | null;
+  onerror: (() => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+  abort: () => void;
+};
+type TranslatorOptions = { sourceLanguage: string; targetLanguage: string };
+type Translator = {
+  translate: (text: string) => Promise<string>;
+  destroy: () => void;
+};
+type CaptionWindow = Window & {
+  SpeechRecognition?: new () => Recognition;
+  webkitSpeechRecognition?: new () => Recognition;
+  Translator?: { create: (options: TranslatorOptions) => Promise<Translator> };
+};
+
+export function LiveCaptions({
+  statement,
+  canDictate,
+  onUseTranscript,
+}: {
+  statement?: Message;
+  canDictate: boolean;
+  onUseTranscript: (text: string, language: Locale) => void;
+}) {
+  const { locale, tx } = useLocale();
+  const [source, setSource] = useState<Locale>(locale);
+  const [target, setTarget] = useState<Locale>(locale);
+  const [final, setFinal] = useState("");
+  const [partial, setPartial] = useState("");
+  const [listening, setListening] = useState(false);
+  const [recognitionError, setRecognitionError] = useState("");
+  const [translationError, setTranslationError] = useState("");
+  const [preparing, setPreparing] = useState(false);
+  const [engine, setEngine] = useState<{
+    from: Locale;
+    to: Locale;
+    translator: Translator;
+  }>();
+  const [translated, setTranslated] = useState<{
+    source: string;
+    output: string;
+    target: Locale;
+  }>();
+  const active = useRef<Recognition | null>(null);
+  const createRequest = useRef(0);
+  const dictating = listening || Boolean(final || partial);
+  const original = dictating ? final : (statement?.text ?? "");
+  const from = dictating ? source : (statement?.language ?? source);
+  const matching = engine?.from === from && engine.to === target;
+
+  function stopCapture() {
+    active.current?.stop();
+  }
+
+  useEffect(() => {
+    if (!canDictate && active.current) stopCapture();
+  }, [canDictate]);
+
+  useEffect(
+    () => () => {
+      createRequest.current += 1;
+      const recognition = active.current;
+      if (recognition) {
+        recognition.onresult = null;
+        recognition.onend = null;
+        recognition.onerror = null;
+        recognition.abort();
+      }
+    },
+    [],
+  );
+
+  useEffect(() => () => engine?.translator.destroy(), [engine]);
+
+  useEffect(() => {
+    if (!matching || !original) return;
+    let ignore = false;
+    setTranslationError("");
+    engine.translator
+      .translate(original)
+      .then((output) => {
+        if (!ignore) setTranslated({ source: original, output, target });
+      })
+      .catch(() => {
+        if (!ignore)
+          setTranslationError("The selected caption could not be translated.");
+      });
+    return () => {
+      ignore = true;
+    };
+  }, [engine, matching, original, target]);
+
+  async function enableTranslation() {
+    const TranslatorApi = (window as CaptionWindow).Translator;
+    setTranslationError("");
+    if (!TranslatorApi) {
+      setTranslationError(
+        "Subtitle translation is unavailable in this browser.",
+      );
+      return;
+    }
+    const request = ++createRequest.current;
+    setPreparing(true);
+    try {
+      const translator = await TranslatorApi.create({
+        sourceLanguage: from === "zh-CN" ? "zh" : from,
+        targetLanguage: target === "zh-CN" ? "zh" : target,
+      });
+      if (request !== createRequest.current) {
+        translator.destroy();
+        return;
+      }
+      setEngine({ from, to: target, translator });
+    } catch {
+      if (request === createRequest.current)
+        setTranslationError(
+          "The selected translation language pair is unavailable on this device.",
+        );
+    } finally {
+      if (request === createRequest.current) setPreparing(false);
+    }
+  }
+
+  function startCapture() {
+    if (active.current || !canDictate) return;
+    setRecognitionError("");
+    const platform = window as CaptionWindow;
+    const Constructor =
+      platform.SpeechRecognition ?? platform.webkitSpeechRecognition;
+    if (!Constructor) {
+      setRecognitionError(
+        "Microphone transcription is unavailable in this browser.",
+      );
+      return;
+    }
+    const recognition = new Constructor();
+    recognition.lang = {
+      en: "en-US",
+      ja: "ja-JP",
+      ko: "ko-KR",
+      fr: "fr-FR",
+      es: "es-ES",
+      ru: "ru-RU",
+      ar: "ar-SA",
+      "zh-CN": "zh-CN",
+    }[source];
+    recognition.interimResults = true;
+    recognition.continuous = true;
+    recognition.onresult = ({ results }) => {
+      const chunks = Array.from(results);
+      const complete = chunks
+        .filter((row) => row.isFinal)
+        .map((row) => row[0].transcript)
+        .join(" ")
+        .trim();
+      setFinal(complete.slice(0, 2000));
+      setPartial(
+        chunks
+          .filter((row) => !row.isFinal)
+          .map((row) => row[0].transcript)
+          .join(" ")
+          .trim()
+          .slice(0, 2000 - Math.min(complete.length, 2000)),
+      );
+      if (complete.length >= 2000) stopCapture();
+    };
+    recognition.onend = () => {
+      active.current = null;
+      setListening(false);
+      setPartial("");
+    };
+    recognition.onerror = () =>
+      setRecognitionError(
+        "Microphone recognition failed. Check browser permissions or type your statement.",
+      );
+    try {
+      active.current = recognition;
+      setFinal("");
+      setPartial("");
+      setListening(true);
+      recognition.start();
+    } catch {
+      active.current = null;
+      setListening(false);
+      setRecognitionError(
+        "Microphone recognition failed. Check browser permissions or type your statement.",
+      );
+    }
+  }
+
+  return (
+    <section className="live-captions" aria-label={tx("Live captions")}>
+      {(dictating || matching) && (
+        <div className="caption-output" aria-live="polite">
+          {dictating && (
+            <p dir="auto">
+              <span>{final}</span>
+              {partial && <em> {partial}</em>}
+              {listening && !final && !partial && tx("Listening for speech…")}
+            </p>
+          )}
+          {matching &&
+            translated?.target === target &&
+            translated.source === original && (
+              <p className="translated-caption" lang={target} dir="auto">
+                <span>{languageNames[target]}</span> {translated.output}
+              </p>
+            )}
+        </div>
+      )}
+      <details>
+        <summary>{tx("Live captions")}</summary>
+        <div className="caption-settings">
+          <label>
+            {tx("Spoken language")}
+            <select
+              value={source}
+              disabled={dictating}
+              onChange={(event) => setSource(event.target.value as Locale)}
+            >
+              {locales.map((language) => (
+                <option key={language} value={language}>
+                  {languageNames[language]}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            {tx("Subtitle language")}
+            <select
+              value={target}
+              onChange={(event) => setTarget(event.target.value as Locale)}
+            >
+              {locales.map((language) => (
+                <option key={language} value={language}>
+                  {languageNames[language]}
+                </option>
+              ))}
+            </select>
+          </label>
+          {canDictate && (
+            <button
+              className="button small"
+              onClick={listening ? stopCapture : startCapture}
+            >
+              {tx(listening ? "Stop microphone" : "Start microphone")}
+            </button>
+          )}
+          <button
+            className="button small"
+            disabled={preparing || matching || from === target}
+            onClick={() => void enableTranslation()}
+          >
+            {tx(
+              preparing
+                ? "Preparing translation…"
+                : matching
+                  ? "Translation active"
+                  : "Enable translation",
+            )}
+          </button>
+          {dictating && !listening && (
+            <>
+              <button
+                className="button small"
+                disabled={!final}
+                onClick={() => {
+                  onUseTranscript(final, source);
+                  setFinal("");
+                }}
+              >
+                {tx("Use transcript as draft")}
+              </button>
+              <button className="text-button" onClick={() => setFinal("")}>
+                {tx("Clear transcript")}
+              </button>
+            </>
+          )}
+        </div>
+        <p className="caption-note">
+          {tx("Microphone recognition may use your browser’s speech service.")}
+        </p>
+        {recognitionError && <p role="status">{tx(recognitionError)}</p>}
+        {translationError && <p role="status">{tx(translationError)}</p>}
+      </details>
+    </section>
+  );
+}

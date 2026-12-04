@@ -1,0 +1,7 @@
+[
+  {"phase":"Opening","action":"opening","input":"The committee is considering a voluntary adaptation fund."},
+  {"phase":"Moderated debate","action":"reply","input":"Another delegate proposes replacing reporting with an informal pledge."},
+  {"phase":"Caucus","action":"offer","input":"The coalition would support a phased adaptation pilot."},
+  {"phase":"Drafting","action":"amendment","input":"The draft omits a review clause for climate finance."},
+  {"phase":"Voting","action":"vote","input":"The final proposal still lacks a funding and reporting plan."}
+]
