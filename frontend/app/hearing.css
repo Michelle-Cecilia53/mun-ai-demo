@@ -147,8 +147,8 @@
 .delegate-action[data-gesture="voting"] .delegate-gesture {
   animation-name: gesture-vote;
 }
-.stage-avatar[data-speaking="true"] .avatar-mouth {
-  animation: speaking-mouth 420ms steps(2) infinite;
+.stage-avatar[data-speaking="true"] .avatar-portrait {
+  animation: speaking-pose 1.4s ease-in-out infinite alternate;
 }
 
 .stage-voice,
@@ -281,9 +281,9 @@
     opacity: 1;
   }
 }
-@keyframes speaking-mouth {
+@keyframes speaking-pose {
   to {
-    clip-path: polygon(46% 56%, 58% 55%, 60% 64%, 53% 68%, 46% 65%);
+    transform: translateY(-2px);
   }
 }
 
@@ -566,7 +566,7 @@
   }
   .delegate-action:not([data-gesture="ready"]) .delegate-gesture,
   .delegate-action[data-gesture="hand"] .delegate-arm,
-  .stage-avatar[data-speaking="true"] .avatar-mouth {
+  .stage-avatar[data-speaking="true"] .avatar-portrait {
     animation: none;
   }
 }

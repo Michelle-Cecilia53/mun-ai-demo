@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const avatarOptions = {
   character: ["ambassador", "strategist", "fox", "custom"],
-  hair: ["swept", "bob", "buzz", "waves", "bun"],
+  hair: ["swept", "bob", "buzz", "waves", "bun", "curls"],
   skin: ["light", "golden", "warm", "bronze", "deep"],
   jacket: ["navy", "wine", "teal", "ivory", "charcoal"],
   expression: ["calm", "focused", "smile", "skeptical"],

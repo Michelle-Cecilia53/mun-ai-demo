@@ -55,13 +55,24 @@ test("profile avatar is previewed, persisted, and shown when the user's delegati
       .screenshot({ path: `${shotDir}/illustrated-delegate.png` });
   await page.goto("/profile");
   await page.getByLabel("Portrait style").selectOption("custom");
-  await page.getByLabel("Hair style").selectOption("bob");
+  await page.getByLabel("Illustrated design").selectOption("bob");
   await page.getByLabel("Jacket color").selectOption("wine");
-  await page.getByLabel("Expression", { exact: true }).selectOption("focused");
   await page.getByLabel("Hair color").selectOption("silver");
+  await page.getByLabel("Skin tone").selectOption("golden");
   await page.getByLabel("Accessory").selectOption("glasses");
   await page.getByLabel("Portrait backdrop").selectOption("plum");
   await expect(preview).toHaveAttribute("data-hair", "bob");
+  await expect(preview.locator(".avatar-illustration").first()).toHaveCSS(
+    "background-image",
+    /delegate-custom-v3\.png/,
+  );
+  await expect(preview.locator(".avatar-hair-color")).toHaveCSS(
+    "filter",
+    /grayscale/,
+  );
+  await expect(
+    await page.request.get("/images/delegate-custom-v3.png"),
+  ).toBeOK();
   await page.getByRole("button", { name: "Save avatar", exact: true }).click();
   await expect
     .poll(async () => {
@@ -83,8 +94,8 @@ test("profile avatar is previewed, persisted, and shown when the user's delegati
     await page.getByRole("button", { name: "Invite next delegate" }).click();
   }
   await expect(page.locator(".stage-avatar .avatar-portrait")).toHaveAttribute(
-    "data-expression",
-    "focused",
+    "data-character",
+    "custom",
   );
   await expect(page.locator(".stage-avatar .avatar-portrait")).toHaveAttribute(
     "data-hair-color",

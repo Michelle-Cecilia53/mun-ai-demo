@@ -14,18 +14,19 @@ const fields = [
       ambassador: "Illustrated ambassador",
       strategist: "Illustrated strategist",
       fox: "Illustrated fox",
-      custom: "Customize features",
+      custom: "Custom portrait",
     },
   },
   {
     key: "hair",
-    label: "Hair style",
+    label: "Illustrated design",
     names: {
       swept: "Side part",
       bob: "Bob cut",
       buzz: "Buzz cut",
       waves: "Waves",
       bun: "High bun",
+      curls: "Short curls",
     },
   },
   {
@@ -58,16 +59,6 @@ const fields = [
       teal: "Teal",
       ivory: "Ivory",
       charcoal: "Charcoal",
-    },
-  },
-  {
-    key: "expression",
-    label: "Expression",
-    names: {
-      calm: "Calm",
-      focused: "Focused",
-      smile: "Smiling",
-      skeptical: "Skeptical",
     },
   },
   {
@@ -129,6 +120,13 @@ export function AvatarEditor() {
             notify(tx("Delegate avatar updated."));
           }}
         >
+          {draft.character === "custom" && (
+            <p className="avatar-custom-note">
+              {tx(
+                "Each illustrated character has a painted hairstyle and expression. Personalize the colors and accessories.",
+              )}
+            </p>
+          )}
           <div className="avatar-options">
             {fields
               .filter(

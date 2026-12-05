@@ -1,10 +1,24 @@
 import type { Avatar } from "@/lib/avatar";
-import { Diamond, Leaf, Star } from "lucide-react";
+import {
+  Diamond,
+  Glasses,
+  Headphones,
+  Leaf,
+  Sparkle,
+  Star,
+} from "lucide-react";
 
 export function AvatarPortrait({ avatar }: { avatar: Avatar }) {
   const Insignia = { none: null, star: Star, diamond: Diamond, leaf: Leaf }[
     avatar.insignia
   ];
+  const custom = avatar.character === "custom";
+  const Accessory = {
+    none: null,
+    glasses: Glasses,
+    pin: Sparkle,
+    headset: Headphones,
+  }[avatar.accessory];
   return (
     <span
       className="avatar-portrait"
@@ -18,20 +32,27 @@ export function AvatarPortrait({ avatar }: { avatar: Avatar }) {
       data-backdrop={avatar.backdrop}
       aria-hidden="true"
     >
-      {avatar.character === "custom" ? (
+      <span className="avatar-illustration" />
+      {custom && (
         <>
-          <span className="avatar-jacket" />
-          <span className="avatar-shirt" />
-          <span className="avatar-neck" />
-          <span className="avatar-face">
-            <span className="avatar-eyes" />
-            <span className="avatar-mouth" />
-          </span>
-          <span className="avatar-hair" />
-          <span className="avatar-accessory" />
+          {avatar.hairColor !== "brown" && (
+            <span className="avatar-illustration avatar-hair-color" />
+          )}
+          {avatar.skin !== "warm" && (
+            <span className="avatar-illustration avatar-face-color" />
+          )}
+          {avatar.jacket !== "navy" && (
+            <span className="avatar-illustration avatar-coat-color" />
+          )}
+          {Accessory && (
+            <span className="avatar-accessory">
+              <Accessory
+                size="100%"
+                strokeWidth={avatar.accessory === "glasses" ? 1 : 1.4}
+              />
+            </span>
+          )}
         </>
-      ) : (
-        <span className="avatar-illustration" />
       )}
       {Insignia && (
         <span className="avatar-insignia">
