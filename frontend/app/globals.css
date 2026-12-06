@@ -1,4 +1,13 @@
 @import "tailwindcss";
+.static-demo-notice {
+  position: relative;
+  z-index: 10;
+  padding: 5px 12px;
+  text-align: center;
+  color: #f6dfaa;
+  background: #18232e;
+  font-size: 12px;
+}
 :root {
   --navy: #081923;
   --sidebar: #0a1d2b;

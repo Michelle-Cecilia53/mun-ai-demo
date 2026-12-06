@@ -44,7 +44,11 @@ export function UserMenu() {
             aria-label={tx("Close account menu")}
           />
           <div className="user-dropdown">
-            <p>{user.email}</p>
+            <p>
+              {process.env.NEXT_PUBLIC_STATIC_DEMO === "1"
+                ? "浏览器本地身份"
+                : user.email}
+            </p>
             {[
               { href: "/profile", label: "Profile" },
               { href: "/dashboard", label: "My conferences" },
@@ -59,22 +63,24 @@ export function UserMenu() {
                 {tx(item.label)}
               </Link>
             ))}
-            <button
-              disabled={busy}
-              onClick={async () => {
-                setBusy(true);
-                try {
-                  await flush();
-                  await logout();
-                } catch (e) {
-                  setError(authError(e));
-                  setBusy(false);
-                }
-              }}
-            >
-              <LogOut size={13} />
-              {tx(busy ? "Signing out…" : "Log out")}
-            </button>
+            {process.env.NEXT_PUBLIC_STATIC_DEMO !== "1" && (
+              <button
+                disabled={busy}
+                onClick={async () => {
+                  setBusy(true);
+                  try {
+                    await flush();
+                    await logout();
+                  } catch (e) {
+                    setError(authError(e));
+                    setBusy(false);
+                  }
+                }}
+              >
+                <LogOut size={13} />
+                {tx(busy ? "Signing out…" : "Log out")}
+              </button>
+            )}
             {error && (
               <span className="field-error" role="alert">
                 {tx(error)}

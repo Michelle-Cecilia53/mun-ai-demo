@@ -500,6 +500,17 @@ export function DelegatePanel({
                   disabled={busy || !state.history.some((item) => item.review)}
                   onClick={() =>
                     void run(async () => {
+                      if (process.env.NEXT_PUBLIC_STATIC_DEMO === "1") {
+                        downloadFile(
+                          "mun-delegate-reviewed.jsonl",
+                          state.history
+                            .filter((item) => item.review)
+                            .map((item) => JSON.stringify(item))
+                            .join("\n"),
+                          "application/x-ndjson",
+                        );
+                        return;
+                      }
                       const response = await fetch(
                         `/api/v1${endpoint}/export`,
                         { cache: "no-store" },

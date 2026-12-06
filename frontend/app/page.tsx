@@ -54,7 +54,13 @@ export default function Landing() {
         </header>
         <div className="hero">
           <div className="hero-art" aria-hidden="true">
-            <img src="/images/diplomatic-globe.png" alt="" />
+            <img
+              src={
+                (process.env.NEXT_PUBLIC_DEMO_BASE ?? "") +
+                "/images/diplomatic-globe.png"
+              }
+              alt=""
+            />
             <div className="orbital-label">
               <span className="live-dot" /> {tx("A world of perspectives")}
             </div>

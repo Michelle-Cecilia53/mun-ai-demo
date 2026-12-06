@@ -74,7 +74,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     authenticated.current = false;
     setUser(null);
     setStatus("unauthenticated");
-    window.location.assign("/login");
+    window.location.assign(
+      process.env.NEXT_PUBLIC_STATIC_DEMO === "1"
+        ? (process.env.NEXT_PUBLIC_DEMO_BASE ?? "") + "/"
+        : "/login",
+    );
   }
   async function saveProfile(name: string, locale: Locale) {
     const next = await api<User>("/auth/me", {

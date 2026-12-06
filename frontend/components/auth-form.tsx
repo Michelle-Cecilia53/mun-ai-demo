@@ -110,7 +110,14 @@ export function AuthForm({ register = false }: { register?: boolean }) {
             {tx("Build a more thoughtful understanding of the world.")}
           </p>
         </div>
-        <img src="/images/diplomatic-globe.png" alt="" aria-hidden="true" />
+        <img
+          src={
+            (process.env.NEXT_PUBLIC_DEMO_BASE ?? "") +
+            "/images/diplomatic-globe.png"
+          }
+          alt=""
+          aria-hidden="true"
+        />
         <footer>
           <ShieldCheck size={15} />
           <span>{tx("Private accounts. Educational simulations.")}</span>

@@ -102,7 +102,11 @@ export function Shell({ children }: { children: ReactNode }) {
                   <strong>
                     {syncing ? tx("SAVING") : tx("PRIVATE WORKSPACE")}
                   </strong>
-                  <small>{tx("Account storage · Simulated debate")}</small>
+                  <small>
+                    {process.env.NEXT_PUBLIC_STATIC_DEMO === "1"
+                      ? "浏览器存储 · 模拟辩论"
+                      : tx("Account storage · Simulated debate")}
+                  </small>
                 </div>
                 <Info size={14} />
               </div>

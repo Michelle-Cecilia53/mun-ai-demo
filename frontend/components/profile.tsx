@@ -96,9 +96,11 @@ export function Profile() {
               <label>{tx("Interface language")}</label>
               <LanguageSelector />
               <p className="note">
-                {tx(
-                  "Your preference is saved to your account and follows you when you sign in on another device.",
-                )}
+                {process.env.NEXT_PUBLIC_STATIC_DEMO === "1"
+                  ? "设置保存在当前浏览器。"
+                  : tx(
+                      "Your preference is saved to your account and follows you when you sign in on another device.",
+                    )}
               </p>
             </div>
             {error && (

@@ -19,6 +19,9 @@ export async function api<T>(
   path: string,
   options: RequestInit = {},
 ): Promise<T> {
+  if (process.env.NEXT_PUBLIC_STATIC_DEMO === "1") {
+    return (await import("./static-demo-api")).demoRequest<T>(path, options);
+  }
   let response: Response;
   try {
     response = await fetch(`/api/v1${path}`, {

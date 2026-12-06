@@ -1,5 +1,20 @@
 # Deploy the full MUN.AI application
 
+## GitHub Pages demo
+
+Run the following from the frontend directory to export the shared interface:
+
+```powershell
+$env:NEXT_PUBLIC_STATIC_DEMO = '1'
+$env:NEXT_PUBLIC_DEMO_BASE = '/mun-ai-pages'
+$env:MUN_NEXT_DIST_DIR = '.next-static-demo'
+npm.cmd run build
+```
+
+Publish the contents of the export directory to the public Pages branch and keep its `.nojekyll` file. The visitor identity, meetings, profile and avatar use browser storage. Responses in the AI delegate panel are teaching examples.
+
+## Server deployment
+
 Run Next.js and FastAPI as separate services from the same repository. Keep the API reachable from the frontend server. The browser uses the Next.js origin for the website and for `/api/v1/*`. The application needs a host that can run both services. GitHub stores the source.
 
 ## Services

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import "./globals.css";
 import "./account.css";
 import "./international.css";
@@ -11,8 +12,14 @@ import { AuthProvider } from "@/lib/auth";
 import { cookies } from "next/headers";
 import { resolveLocale, localeDirection } from "@/lib/locales";
 import { loadLocaleMessages, localizedMessage } from "@/lib/locale-messages";
+const staticDemo = process.env.NEXT_PUBLIC_STATIC_DEMO === "1";
+async function pageLocale() {
+  return staticDemo
+    ? "zh-CN"
+    : resolveLocale((await cookies()).get("mun_locale")?.value);
+}
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = resolveLocale((await cookies()).get("mun_locale")?.value);
+  const locale = await pageLocale();
   const messages = await loadLocaleMessages(locale);
   return {
     title: localizedMessage(
@@ -30,7 +37,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const locale = resolveLocale((await cookies()).get("mun_locale")?.value);
+  const locale = await pageLocale();
   const messages = await loadLocaleMessages(locale);
   return (
     <html
@@ -38,7 +45,21 @@ export default async function RootLayout({
       dir={localeDirection(locale)}
       data-scroll-behavior="smooth"
     >
-      <body>
+      <body
+        style={
+          staticDemo
+            ? ({
+                "--preset-portraits": `url("${process.env.NEXT_PUBLIC_DEMO_BASE ?? ""}/images/delegate-portraits-v2.png")`,
+                "--custom-portraits": `url("${process.env.NEXT_PUBLIC_DEMO_BASE ?? ""}/images/delegate-custom-v3.png")`,
+              } as CSSProperties)
+            : undefined
+        }
+      >
+        {staticDemo && (
+          <div className="static-demo-notice">
+            公开演示 · 无需注册，数据仅保存在当前浏览器
+          </div>
+        )}
         <LocaleProvider initialLocale={locale} initialMessages={messages}>
           <AuthProvider>
             <DemoProvider>{children}</DemoProvider>

@@ -129,6 +129,10 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!ready || state === savedState.current) return;
     pending.current = state;
+    if (process.env.NEXT_PUBLIC_STATIC_DEMO === "1") {
+      void retrySave();
+      return;
+    }
     const timer = setTimeout(() => void retrySave(), 450);
     return () => clearTimeout(timer);
   }, [state, ready]);

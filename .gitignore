@@ -1,6 +1,8 @@
 .venv/
 node_modules/
 .next/
+.next-static-demo/
+frontend/out/
 __pycache__/
 .pytest_cache/
 *.db

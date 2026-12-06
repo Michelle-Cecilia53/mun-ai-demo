@@ -86,7 +86,10 @@
 }
 
 .avatar-illustration {
-  background-image: url("/images/delegate-portraits-v2.png");
+  background-image: var(
+    --preset-portraits,
+    url("/images/delegate-portraits-v2.png")
+  );
   background-repeat: no-repeat;
   background-size: 300% 100%;
   background-position: 0 50%;
@@ -332,7 +335,10 @@
 }
 
 .avatar-portrait[data-character="custom"] .avatar-illustration {
-  background-image: url("/images/delegate-custom-v3.png");
+  background-image: var(
+    --custom-portraits,
+    url("/images/delegate-custom-v3.png")
+  );
   background-size: 300% 200%;
   background-position: var(--cell-x) var(--cell-y);
 }
