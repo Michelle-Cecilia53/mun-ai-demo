@@ -47,6 +47,23 @@ export function MeetingStage({
   const speech = useRef<SpeechSynthesisUtterance | null>(null);
   const [spokenAt, setSpokenAt] = useState<number | null>(null);
   const [voiceError, setVoiceError] = useState(false);
+  const lastSubtitle = useRef(statement);
+  const [outgoingSubtitle, setOutgoingSubtitle] = useState<Message>();
+
+  useEffect(() => {
+    const prior = lastSubtitle.current;
+    lastSubtitle.current = statement;
+    if (
+      !prior ||
+      !statement ||
+      prior.id === statement.id ||
+      prior.text === statement.text
+    )
+      return;
+    setOutgoingSubtitle(prior);
+    const timer = window.setTimeout(() => setOutgoingSubtitle(undefined), 170);
+    return () => window.clearTimeout(timer);
+  }, [statement]);
 
   function stopVoice() {
     if (speech.current) {
@@ -194,12 +211,29 @@ export function MeetingStage({
                 )}
               </strong>
             )}
-            <blockquote dir="auto" className="stage-subtitle">
-              {spokenAt !== null && (
-                <mark>{statement.text.slice(0, spokenAt)}</mark>
+            <div className="stage-subtitle-transition">
+              {outgoingSubtitle && outgoingSubtitle.id !== statement.id && (
+                <blockquote
+                  key={outgoingSubtitle.id}
+                  className="subtitle-outgoing"
+                  dir="auto"
+                  aria-hidden="true"
+                >
+                  {outgoingSubtitle.text}
+                </blockquote>
               )}
-              {statement.text.slice(spokenAt ?? 0)}
-            </blockquote>
+              <blockquote
+                key={statement.id}
+                dir="auto"
+                className="stage-subtitle"
+                aria-live="polite"
+              >
+                {spokenAt !== null && (
+                  <mark>{statement.text.slice(0, spokenAt)}</mark>
+                )}
+                {statement.text.slice(spokenAt ?? 0)}
+              </blockquote>
+            </div>
             {statement.evidence && (
               <p className="stage-evidence" dir="auto">
                 <strong>{tx("Reference or evidence")}</strong>{" "}

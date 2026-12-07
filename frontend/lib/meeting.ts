@@ -47,6 +47,40 @@ const record = z.object({
 });
 
 export const proceedingsSchema = z.object({
+  prepared: z.boolean().optional(),
+  briefing: z.string().max(12000).optional(),
+  agentSetup: z
+    .array(
+      z.object({
+        id: z.string(),
+        name: z.string(),
+        color: z.string(),
+        region: z.string(),
+        priority: z.string(),
+        cooperation: z.number().min(0).max(100),
+        compromise: z.number().min(0).max(100),
+        national: z.number().min(0).max(100),
+      }),
+    )
+    .length(6)
+    .optional(),
+  rehearsal: z
+    .object({
+      seed: z.number().int().min(0).max(999999),
+      revision: z.number().int().positive(),
+      ballotClosedAt: z.string(),
+      points: z
+        .array(
+          z.object({
+            round: z.number().int().min(0).max(60),
+            cooperation: z.number(),
+            baseline: z.number(),
+            stability: z.number(),
+          }),
+        )
+        .length(61),
+    })
+    .optional(),
   speaker: z.string().nullable().default(null),
   deadline: z.number().nullable().default(null),
   motion: motion.nullable().default(null),

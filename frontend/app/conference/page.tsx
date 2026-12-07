@@ -1,6 +1,7 @@
 import { ConferenceRoom } from "@/components/conference-room";
 import { StaticConference } from "@/components/static-conference";
 import { Suspense } from "react";
+import { conferenceStep } from "@/lib/conference-flow";
 export default async function Page({
   searchParams,
 }: {
@@ -18,13 +19,8 @@ export default async function Page({
     <ConferenceRoom
       key={JSON.stringify([conferenceId, tab])}
       conferenceId={conferenceId}
-      initialTab={
-        tab === "delegate"
-          ? "AI delegate"
-          : tab === "activity"
-            ? "Activity"
-            : "Debate chamber"
-      }
+      initialTab={tab === "activity" ? "Activity" : "Debate chamber"}
+      flowStep={conferenceStep(tab)}
     />
   );
 }

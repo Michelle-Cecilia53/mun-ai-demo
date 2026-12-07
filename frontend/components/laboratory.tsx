@@ -33,6 +33,7 @@ export function Laboratory() {
     [eventFilter, setEventFilter] = useState("all"),
     [crisis, setCrisis] = useState(false),
     [configuration, setConfiguration] = useState(false),
+    [agentSetupOpen, setAgentSetupOpen] = useState(false),
     [newSeed, setNewSeed] = useState(state.seed),
     [eventType, setEventType] = useState(
       "Severe flooding disrupts regional infrastructure",
@@ -50,32 +51,36 @@ export function Laboratory() {
     key: "cooperation" | "compromise" | "national",
     value: number,
   ) {
-    update((s) => ({
-      ...s,
-      agents: s.agents.map((a) =>
-        a.id === selected ? { ...a, [key]: value } : a,
-      ),
-      events: [
-        ...s.events,
-        {
-          id: crypto.randomUUID(),
-          round: s.round,
-          country: "USER",
-          type: "intervention",
-          text: tx("{{country}}: {{parameter}} changed to {{value}}%.", {
-            country: agent.name,
-            parameter: tx(
-              {
-                cooperation: "Cooperation tendency",
-                compromise: "Compromise willingness",
-                national: "National interest priority",
-              }[key],
+    update((s) =>
+      s.round !== 0 || running
+        ? s
+        : {
+            ...s,
+            agents: s.agents.map((a) =>
+              a.id === selected ? { ...a, [key]: value } : a,
             ),
-            value,
-          }),
-        },
-      ],
-    }));
+            events: [
+              ...s.events,
+              {
+                id: crypto.randomUUID(),
+                round: s.round,
+                country: "USER",
+                type: "intervention",
+                text: tx("{{country}}: {{parameter}} changed to {{value}}%.", {
+                  country: agent.name,
+                  parameter: tx(
+                    {
+                      cooperation: "Cooperation tendency",
+                      compromise: "Compromise willingness",
+                      national: "National interest priority",
+                    }[key],
+                  ),
+                  value,
+                }),
+              },
+            ],
+          },
+    );
   }
   function reset() {
     setRunning(false);
@@ -101,20 +106,14 @@ export function Laboratory() {
   }
   return (
     <Shell>
-      <div className="page-topline">
-        <span>
-          {tx("RESEARCH EXPERIMENT ZONE ")}
-          <span className="topline-slash">/</span> {tx("AI × AI")}
-        </span>
-        <span className="top-status">
-          <span className="status-dot" />
-          {tx("Deterministic local simulation")}
-        </span>
-      </div>
       <div className="page-heading lab-heading">
         <div>
-          <h1>{tx("Ideas meet consequences.")}</h1>
-          <p>{tx("Design the conditions. Observe the diplomacy.")}</p>
+          <h1>{tx("Simulation lab")}</h1>
+          <p>
+            {tx(
+              "Adjust delegate parameters, run scenarios and compare results.",
+            )}
+          </p>
         </div>
         <div className="heading-actions">
           <button
@@ -287,82 +286,99 @@ export function Laboratory() {
           </div>
         </section>
         <aside className="lab-inspector">
-          <div className="inspector-header">
-            <Label>{tx("Agent parameters")}</Label>
-            <SlidersHorizontal size={13} />
-          </div>
-          <div className="agent-select">
-            <Nation id={agent.id} color={agent.color} />
-            <select
-              aria-label={tx("Select agent")}
-              value={selected}
-              onChange={(e) => setSelected(e.target.value)}
+          {!running && state.round === 0 && (
+            <button
+              className="button small"
+              aria-expanded={agentSetupOpen}
+              aria-controls="lab-agent-setup"
+              onClick={() => setAgentSetupOpen(!agentSetupOpen)}
             >
-              {state.agents.map((a) => (
-                <option value={a.id} key={a.id}>
-                  {a.name}
-                </option>
-              ))}
-            </select>
-          </div>
-          <p className="agent-priority">{tx(agent.priority)}</p>
-          <span className="assumption-label">
-            {tx("ILLUSTRATIVE POLICY ASSUMPTION")}
-          </span>
-          <div className="parameter-sliders">
-            {[
-              {
-                key: "cooperation" as const,
-                label: "Cooperation tendency",
-                left: "Independent",
-                right: "Cooperative",
-              },
-              {
-                key: "compromise" as const,
-                label: "Compromise willingness",
-                left: "Firm",
-                right: "Flexible",
-              },
-              {
-                key: "national" as const,
-                label: "National interest priority",
-                left: "Shared interests",
-                right: "National interests",
-              },
-            ].map((p) => (
-              <div
-                className={`parameter ${p.key === "national" ? "gold" : ""}`}
-                key={p.key}
-              >
-                <label htmlFor={p.key}>
-                  {tx(p.label)}
-                  <span>
-                    {formatNumber(agent[p.key] / 100, {
-                      minimumFractionDigits: 2,
-                      maximumFractionDigits: 2,
-                    })}
-                  </span>
-                </label>
-                <input
-                  id={p.key}
-                  type="range"
-                  min="0"
-                  max="100"
-                  value={agent[p.key]}
-                  onChange={(e) => setParameter(p.key, Number(e.target.value))}
-                  style={
-                    {
-                      "--range-progress": `${agent[p.key]}%`,
-                    } as React.CSSProperties
-                  }
-                />
-                <div>
-                  <span>{tx(p.left)}</span>
-                  <span>{tx(p.right)}</span>
-                </div>
+              <SlidersHorizontal size={15} />
+              {tx("Agent parameters")}
+            </button>
+          )}
+          {!running && state.round === 0 && agentSetupOpen && (
+            <div id="lab-agent-setup">
+              <div className="inspector-header">
+                <Label>{tx("Agent parameters")}</Label>
+                <SlidersHorizontal size={13} />
               </div>
-            ))}
-          </div>
+              <div className="agent-select">
+                <Nation id={agent.id} color={agent.color} />
+                <select
+                  aria-label={tx("Select agent")}
+                  value={selected}
+                  onChange={(e) => setSelected(e.target.value)}
+                >
+                  {state.agents.map((a) => (
+                    <option value={a.id} key={a.id}>
+                      {a.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <p className="agent-priority">{tx(agent.priority)}</p>
+              <span className="assumption-label">
+                {tx("ILLUSTRATIVE POLICY ASSUMPTION")}
+              </span>
+              <div className="parameter-sliders">
+                {[
+                  {
+                    key: "cooperation" as const,
+                    label: "Cooperation tendency",
+                    left: "Independent",
+                    right: "Cooperative",
+                  },
+                  {
+                    key: "compromise" as const,
+                    label: "Compromise willingness",
+                    left: "Firm",
+                    right: "Flexible",
+                  },
+                  {
+                    key: "national" as const,
+                    label: "National interest priority",
+                    left: "Shared interests",
+                    right: "National interests",
+                  },
+                ].map((p) => (
+                  <div
+                    className={`parameter ${p.key === "national" ? "gold" : ""}`}
+                    key={p.key}
+                  >
+                    <label htmlFor={p.key}>
+                      {tx(p.label)}
+                      <span>
+                        {formatNumber(agent[p.key] / 100, {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })}
+                      </span>
+                    </label>
+                    <input
+                      id={p.key}
+                      type="range"
+                      min="0"
+                      max="100"
+                      value={agent[p.key]}
+                      onChange={(e) =>
+                        setParameter(p.key, Number(e.target.value))
+                      }
+                      style={
+                        {
+                          "--range-progress": `${agent[p.key]}%`,
+                        } as React.CSSProperties
+                      }
+                    />
+                    <div>
+                      <span>{tx(p.left)}</span>
+                      <span>{tx(p.right)}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
           <div className="scenario-tools">
             <Label>{tx("Change the context")}</Label>
             <button
@@ -404,7 +420,7 @@ export function Laboratory() {
             </button>
             <p className="note">
               {tx(
-                "Runs are bounded at 60 rounds. Same seed and parameters produce the same sequence. Adjustments are recorded as interventions.",
+                "Set delegate parameters before the exercise starts. The run ends after 60 rounds.",
               )}
             </p>
           </div>

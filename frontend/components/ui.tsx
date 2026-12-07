@@ -4,20 +4,15 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { ArrowUpRight, Globe2, X } from "lucide-react";
 import Link from "next/link";
 export function Brand({ compact = false }: { compact?: boolean }) {
-  const { tx, locale } = useLocale();
-
   return (
     <Link
       href="/"
-      dir="ltr" className={`brand ${compact ? "compact" : ""}`}
-      aria-label={tx("MUN.AI home")}
+      dir="ltr"
+      className={`brand ${compact ? "compact" : ""}`}
+      aria-label="模联云智"
     >
       <Globe2 strokeWidth={1} />
-      <span>
-        {tx("MUN")}
-        <span className="brand-dot">.</span>
-        {tx("AI")}
-      </span>
+      <span lang="zh-CN">模联云智</span>
     </Link>
   );
 }
@@ -91,7 +86,8 @@ export function Nation({
 }) {
   return (
     <span
-      dir="ltr" className={`nation ${size}`}
+      dir="ltr"
+      className={`nation ${size}`}
       style={{ background: color ?? "#284e68" }}
     >
       {id}

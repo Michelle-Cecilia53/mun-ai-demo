@@ -20,11 +20,9 @@ export function Profile() {
   useEffect(() => setName(user?.display_name ?? ""), [user?.display_name]);
   return (
     <Shell>
-      <div className="page-topline">{tx("YOUR ACCOUNT / PROFILE")}</div>
       <div className="page-heading">
         <div>
-          <h1>{tx("Your perspective. Your identity.")}</h1>
-          <p>{tx("Manage the details of your diplomatic workspace.")}</p>
+          <h1>{tx("Profile")}</h1>
         </div>
       </div>
       <div className="profile-layout">

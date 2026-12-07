@@ -77,12 +77,6 @@ export function LocaleProvider({
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dir = localeDirection(locale);
-    document.title = String(
-      instance.t(
-        reverse.get("MUN.AI — The world is your conference room") ??
-          "MUN.AI — The world is your conference room",
-      ),
-    );
     const description = document.querySelector('meta[name="description"]');
     const source =
       "An independent educational diplomacy simulation. Negotiate, explore perspectives, and understand the world.";

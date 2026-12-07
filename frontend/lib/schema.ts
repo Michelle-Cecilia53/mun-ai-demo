@@ -31,6 +31,7 @@ const baseSchema = z.object({
           .optional(),
         joinCode: z.string().optional(),
         sample: z.boolean().optional(),
+        guided: z.boolean().optional(),
         id: z.string(),
         title: z.string(),
         committee: z.string(),

@@ -1,8 +1,8 @@
 "use client";
 import { useLocale } from "@/lib/i18n";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -21,21 +21,40 @@ import { Nation, Label, Empty, Modal } from "./ui";
 import { useDemo } from "@/lib/store";
 import { countries, modes } from "@/lib/data";
 import { CreateConference } from "./create-conference";
-import { conferenceService, authError } from "@/lib/api";
+import { api, conferenceService, authError } from "@/lib/api";
 import { activateConference } from "@/lib/conferences";
+import { conferenceEntry } from "@/lib/conference-flow";
 export function Dashboard() {
   const { tx, locale } = useLocale();
   const router = useRouter();
+  const [matching, setMatching] = useState(false);
+  const params = useSearchParams();
+  const createdHistory = params.get("history") === "created";
+  const mode = params.get("mode");
+  const selectedMode = modes.find(({ id }) => id === mode);
+  const filter = selectedMode?.id ?? "all";
+  const action =
+    filter === "human" && !createdHistory ? params.get("action") : null;
+  const matchDialog = action === "match";
 
   const { state, update, notify } = useDemo(),
     [create, setCreate] = useState(false),
-    [filter, setFilter] = useState("all"),
     [search, setSearch] = useState(""),
     [join, setJoin] = useState(false),
     [code, setCode] = useState(""),
     [joining, setJoining] = useState(false),
     [joinError, setJoinError] = useState("");
+  const [matchError, setMatchError] = useState("");
+  function closeAction() {
+    const next = new URLSearchParams(params.toString());
+    next.delete("action");
+    router.replace(`/dashboard?${next}`, { scroll: false });
+  }
   const active =
+      state.conferences.find(
+        (c) => c.mode === filter && c.status === "active",
+      ) ??
+      state.conferences.find((c) => c.mode === filter) ??
       state.conferences.find((c) => c.status === "active") ??
       state.conferences[0],
     country = countries.find((c) => c.id === active.country)!;
@@ -44,35 +63,75 @@ export function Dashboard() {
       ? state.proceedings
       : state.sessions[active.id]?.proceedings
   )?.records.at(-1);
-  useEffect(() => {
-    const initialMode = new URLSearchParams(window.location.search).get("mode");
-    if (initialMode && modes.some((m) => m.id === initialMode))
-      setFilter(initialMode);
-  }, []);
+  const proceedingsFor = (id: string) =>
+    id === state.activeConferenceId
+      ? state.proceedings
+      : state.sessions[id]?.proceedings;
+  const featuredPath = conferenceEntry(active, proceedingsFor(active.id));
+  const showFeatured =
+    !createdHistory && (!selectedMode || active.mode === selectedMode.id);
+  const featuredMessages =
+    active.id === state.activeConferenceId
+      ? state.messages
+      : (state.sessions[active.id]?.messages ?? []);
   const filtered = state.conferences.filter(
     (c) =>
+      (!createdHistory || (c.role === "organizer" && !c.sample)) &&
       (filter === "all" || c.mode === filter) &&
       `${c.sample ? tx(c.title) : c.title} ${c.committee} ${tx(c.agenda)}`
         .toLowerCase()
         .includes(search.toLowerCase()),
   );
+  async function quickMatch() {
+    if (matching) return;
+    setMatching(true);
+    setMatchError("");
+    try {
+      const { id } = await api<{ id: string }>("/match", {
+        method: "POST",
+        body: "{}",
+      });
+      router.push(`/conference?id=${encodeURIComponent(id)}&tab=meeting`);
+    } catch (error) {
+      if (matchDialog) setMatchError(authError(error));
+      else notify(tx(authError(error)));
+      setMatching(false);
+    }
+  }
   return (
     <Shell>
-      <div className="page-topline">
-        <span>{tx("YOUR DIPLOMATIC WORKSPACE")}</span>
-        <span className="top-status">
-          <span className="status-dot" />
-          {tx("A space to practice perspective")}
-        </span>
-      </div>
       <div className="page-heading">
         <div>
-          <h1>{tx("The world is waiting.")}</h1>
-          <p>{tx("Return to the conversation. Or begin a new one.")}</p>
+          <h1>
+            {tx(
+              createdHistory
+                ? "Conference history"
+                : (selectedMode?.label ?? "My conferences"),
+            )}
+          </h1>
         </div>
         <div className="heading-actions">
+          {filter === "human" &&
+            !createdHistory &&
+            process.env.NEXT_PUBLIC_STATIC_DEMO !== "1" && (
+              <button
+                className="button navy"
+                disabled={matching}
+                onClick={() => void quickMatch()}
+              >
+                {tx(matching ? "Finding a match…" : "Quick match")}
+              </button>
+            )}
+          {filter !== "all" && !createdHistory && (
+            <Link
+              className="button"
+              href={`/conference-preview?mode=${filter}`}
+            >
+              {tx("Try the interactive chamber")}
+            </Link>
+          )}
           <button className="button" onClick={() => setJoin(true)}>
-            {tx("Explore a session")}
+            {tx("Join conference")}
             <ArrowUpRight size={14} />
           </button>
           <button className="button gold" onClick={() => setCreate(true)}>
@@ -81,60 +140,78 @@ export function Dashboard() {
           </button>
         </div>
       </div>
-      <section className="dashboard-feature">
-        <div className="feature-main">
-          <div className="feature-overline">
-            <span className="live-dot" />
-            {tx("YOUR CURRENT SESSION ")}
-            <span>
+      {showFeatured && (
+        <section className="dashboard-feature">
+          <div className="feature-main">
+            <div className="feature-overline">
+              <span className="live-dot" />
+              <span>
+                {tx(
+                  active.status === "active"
+                    ? "In progress"
+                    : active.status === "completed"
+                      ? "Completed"
+                      : "Ready to explore",
+                )}
+              </span>
+            </div>
+            <h2>{active.sample ? tx(active.title) : active.title}</h2>
+            <p>{tx(active.agenda)}</p>
+            <div className="feature-meta">
+              <span>
+                <Landmark size={13} />
+                {tx(active.committee)}
+              </span>
+              <span>
+                <Clock3 size={13} />
+                {tx(active.phase)}
+              </span>
+            </div>
+            <Link className="button ivory" href={featuredPath}>
               {tx(
-                active.status === "active"
-                  ? "In progress"
-                  : active.status === "completed"
-                    ? "Completed"
-                    : "Ready to explore",
+                featuredPath.endsWith("tab=report")
+                  ? "Final report"
+                  : active.phase === "Closed"
+                    ? "Resolution exercise"
+                    : featuredPath.endsWith("tab=prepare")
+                      ? "Conference lobby"
+                      : "Return to the chamber",
               )}
-            </span>
+              <ArrowRight size={16} />
+            </Link>
           </div>
-          <h2>{active.sample ? tx(active.title) : active.title}</h2>
-          <p>{tx(active.agenda)}</p>
-          <div className="feature-meta">
-            <span>
-              <Landmark size={13} />
-              {tx(active.committee)}
-            </span>
-            <span>
-              <Clock3 size={13} />
-              {tx(active.phase)}
-            </span>
+          <div className="feature-assignment">
+            <Globe2 className="feature-globe" size={180} strokeWidth={0.4} />
+            <Label>{tx("Your delegation")}</Label>
+            <Nation id={country.id} color={country.color} size="large" />
+            <h3>{country.name}</h3>
+            <p>
+              {tx(country.region)} /{" "}
+              {tx(modes.find((m) => m.id === active.mode)?.label ?? "")}
+            </p>
+            <Link href={`/research?country=${country.id}`}>
+              {tx("Review your position")}
+              <ArrowUpRight size={14} />
+            </Link>
           </div>
-          <Link className="button ivory" href={`/conference?id=${active.id}`}>
-            {tx("Return to the chamber")}
-            <ArrowRight size={16} />
-          </Link>
-        </div>
-        <div className="feature-assignment">
-          <Globe2 className="feature-globe" size={180} strokeWidth={0.4} />
-          <Label>{tx("Your delegation")}</Label>
-          <Nation id={country.id} color={country.color} size="large" />
-          <h3>{country.name}</h3>
-          <p>
-            {tx(country.region)} /{" "}
-            {tx(modes.find((m) => m.id === active.mode)?.label ?? "")}
-          </p>
-          <Link href={`/research?country=${country.id}`}>
-            {tx("Review your position")}
-            <ArrowUpRight size={14} />
-          </Link>
-        </div>
-      </section>
-      <div className="dashboard-layout">
+        </section>
+      )}
+      <div
+        className={
+          createdHistory
+            ? "dashboard-layout dashboard-history"
+            : "dashboard-layout"
+        }
+      >
         <section className="conference-directory">
           <div className="section-heading">
-            <h2>{tx("Your conferences")}</h2>
+            <h2>
+              {tx(
+                createdHistory ? "Conferences you created" : "Your conferences",
+              )}
+            </h2>
             <span>
-              {state.conferences.length.toString().padStart(2, "0")}{" "}
-              {tx("sessions")}
+              {filtered.length.toString().padStart(2, "0")} {tx("sessions")}
             </span>
           </div>
           <div className="directory-controls">
@@ -149,7 +226,16 @@ export function Dashboard() {
                 <button
                   key={f.id}
                   className={filter === f.id ? "active" : ""}
-                  onClick={() => setFilter(f.id)}
+                  aria-pressed={filter === f.id}
+                  onClick={() => {
+                    const next = new URLSearchParams(params.toString());
+                    if (f.id === "all") next.delete("mode");
+                    else next.set("mode", f.id);
+                    router.push(
+                      next.size ? `/dashboard?${next}` : "/dashboard",
+                      { scroll: false },
+                    );
+                  }}
                 >
                   {tx(f.label)}
                 </button>
@@ -169,9 +255,7 @@ export function Dashboard() {
             {filtered.length ? (
               filtered.map((c) => (
                 <Link
-                  href={
-                    c.mode === "research" ? "/lab" : `/conference?id=${c.id}`
-                  }
+                  href={conferenceEntry(c, proceedingsFor(c.id))}
                   key={c.id}
                   className="conference-row"
                 >
@@ -207,7 +291,13 @@ export function Dashboard() {
                 </Link>
               ))
             ) : (
-              <Empty title={tx("A new perspective awaits.")}>
+              <Empty
+                title={tx(
+                  createdHistory
+                    ? "No created conferences found"
+                    : "A new perspective awaits.",
+                )}
+              >
                 {tx(
                   "No conferences match this filter. Try another mode or create a session.",
                 )}
@@ -215,102 +305,145 @@ export function Dashboard() {
             )}
           </div>
         </section>
-        <aside className="dashboard-aside">
-          <section className="next-step">
-            <Label>{tx("Your next move")}</Label>
-            <h3>
-              {tx("A stronger position")}
-              <br />
-              {tx("starts with context.")}
-            </h3>
+        {!createdHistory && (
+          <aside className="dashboard-aside">
+            <section className="next-step">
+              <h3>{tx("Research")}</h3>
+              <p>
+                {tx(
+                  "Explore Kenya’s simulated priorities and find common ground before your next intervention.",
+                )}
+              </p>
+              <Link className="text-link" href="/research?country=KEN">
+                {tx("Open research notebook")}
+                <ArrowRight size={15} />
+              </Link>
+              <div className="next-step-foot">
+                <BookOpen size={14} />
+                <span>{tx("Country notebook / 5 min read")}</span>
+              </div>
+            </section>
+            {showFeatured && (
+              <section className="recent-activity">
+                <div className="section-heading">
+                  <h2>{tx("From the chamber")}</h2>
+                  <span>{tx("DEMO ACTIVITY")}</span>
+                </div>
+                {featuredRecord && (
+                  <div>
+                    <span className="timeline-dot" />
+                    <div>
+                      <strong>{tx(featuredRecord.label)}</strong>
+                      <p dir="auto">
+                        {featuredRecord.label === "Meeting phase changed"
+                          ? tx(featuredRecord.detail)
+                          : featuredRecord.detail}
+                      </p>
+                      <span>
+                        {new Date(featuredRecord.at).toLocaleDateString(locale)}
+                      </span>
+                    </div>
+                  </div>
+                )}
+                {[...featuredMessages]
+                  .reverse()
+                  .slice(0, 3)
+                  .map((m) => (
+                    <div key={m.id}>
+                      <span className="timeline-dot" />
+                      <div>
+                        <strong>
+                          {countries.find((c) => c.id === m.country)?.name}
+                        </strong>
+                        <p>{m.text.slice(0, 90)}…</p>
+                        <span>
+                          {m.time} ·{" "}
+                          {m.source === "rule-based"
+                            ? tx("Simulated statement")
+                            : tx("Local statement")}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                <Link
+                  href={`/conference?id=${active.id}&tab=activity`}
+                  className="text-button"
+                >
+                  {tx("View meeting record")}
+                  <ArrowRight size={13} />
+                </Link>
+              </section>
+            )}
+          </aside>
+        )}
+      </div>
+      {!createdHistory && (
+        <section className="dashboard-lab-invitation">
+          <span className="lab-invitation-icon">
+            <SlidersHorizontal size={23} strokeWidth={1} />
+          </span>
+          <div>
+            <h3>{tx("Simulation lab")}</h3>
             <p>
               {tx(
-                "Explore Kenya’s simulated priorities and find common ground before your next intervention.",
+                "Adjust six agents’ diplomatic behavior and follow the effects in the simulation laboratory.",
               )}
             </p>
-            <Link className="text-link" href="/research?country=KEN">
-              {tx("Open research notebook")}
-              <ArrowRight size={15} />
-            </Link>
-            <div className="next-step-foot">
-              <BookOpen size={14} />
-              <span>{tx("Country notebook / 5 min read")}</span>
-            </div>
-          </section>
-          <section className="recent-activity">
-            <div className="section-heading">
-              <h2>{tx("From the chamber")}</h2>
-              <span>{tx("DEMO ACTIVITY")}</span>
-            </div>
-            {featuredRecord && (
-              <div>
-                <span className="timeline-dot" />
-                <div>
-                  <strong>{tx(featuredRecord.label)}</strong>
-                  <p dir="auto">
-                    {featuredRecord.label === "Meeting phase changed"
-                      ? tx(featuredRecord.detail)
-                      : featuredRecord.detail}
-                  </p>
-                  <span>
-                    {new Date(featuredRecord.at).toLocaleDateString(locale)}
-                  </span>
-                </div>
-              </div>
-            )}
-            {[...state.messages]
-              .reverse()
-              .slice(0, 3)
-              .map((m) => (
-                <div key={m.id}>
-                  <span className="timeline-dot" />
-                  <div>
-                    <strong>
-                      {countries.find((c) => c.id === m.country)?.name}
-                    </strong>
-                    <p>{m.text.slice(0, 90)}…</p>
-                    <span>
-                      {m.time} ·{" "}
-                      {m.source === "rule-based"
-                        ? tx("Simulated statement")
-                        : tx("Local statement")}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            <Link
-              href={`/conference?id=${active.id}&tab=activity`}
-              className="text-button"
-            >
-              {tx("View meeting record")}
-              <ArrowRight size={13} />
-            </Link>
-          </section>
-        </aside>
-      </div>
-      <section className="dashboard-lab-invitation">
-        <span className="lab-invitation-icon">
-          <SlidersHorizontal size={23} strokeWidth={1} />
-        </span>
-        <div>
-          <Label>{tx("A question worth exploring")}</Label>
-          <h3>{tx("What changes when nations choose to cooperate?")}</h3>
+          </div>
+          <Link className="button" href="/lab">
+            {tx("Design an experiment")}
+            <ArrowUpRight size={15} />
+          </Link>
+        </section>
+      )}
+      {matchDialog && (
+        <Modal
+          title={tx("Quick match")}
+          onClose={() => {
+            setMatchError("");
+            closeAction();
+          }}
+        >
           <p>
             {tx(
-              "Adjust six agents’ diplomatic behavior and follow the effects in the simulation laboratory.",
+              process.env.NEXT_PUBLIC_STATIC_DEMO === "1"
+                ? "Online matching requires the connected meeting server."
+                : "Find another player for a two-delegate meeting.",
             )}
           </p>
-        </div>
-        <Link className="button" href="/lab">
-          {tx("Design an experiment")}
-          <ArrowUpRight size={15} />
-        </Link>
-      </section>
-      {create && <CreateConference onClose={() => setCreate(false)} />}
-      {join && (
+          {matchError && (
+            <p className="field-error" role="alert">
+              {tx(matchError)}
+            </p>
+          )}
+          <div className="modal-footer">
+            <button
+              className="button navy"
+              disabled={matching || process.env.NEXT_PUBLIC_STATIC_DEMO === "1"}
+              onClick={() => void quickMatch()}
+            >
+              {tx(matching ? "Finding a match…" : "Start matching")}
+            </button>
+          </div>
+        </Modal>
+      )}
+      {(create || action === "create") && (
+        <CreateConference
+          initialMode={modes.find((mode) => mode.id === filter)?.id}
+          onClose={() => {
+            setCreate(false);
+            if (action === "create") closeAction();
+          }}
+        />
+      )}
+      {(join || action === "join") && (
         <Modal
-          title={tx("Find your next conversation.")}
-          onClose={() => setJoin(false)}
+          title={tx("Join by invitation code")}
+          onClose={() => {
+            setJoin(false);
+            setJoinError("");
+            if (action === "join") closeAction();
+          }}
         >
           <p>
             {tx(
@@ -338,7 +471,8 @@ export function Dashboard() {
                   ),
                 );
                 setJoin(false);
-                router.push(`/conference?id=${conference.id}`);
+                setJoining(false);
+                router.push(conferenceEntry(conference));
               } catch (e) {
                 setJoinError(authError(e));
                 setJoining(false);

@@ -6,6 +6,9 @@ import "./international.css";
 import "./assembly.css";
 import "./avatar.css";
 import "./hearing.css";
+import "./site.css";
+import "./guided-meeting.css";
+import { SiteNav } from "@/components/site-nav";
 import { DemoProvider } from "@/lib/store";
 import { LocaleProvider } from "@/lib/i18n";
 import { AuthProvider } from "@/lib/auth";
@@ -22,10 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await pageLocale();
   const messages = await loadLocaleMessages(locale);
   return {
-    title: localizedMessage(
-      messages,
-      "MUN.AI — The world is your conference room",
-    ),
+    title: "模联云智",
     description: localizedMessage(
       messages,
       "An independent educational diplomacy simulation. Negotiate, explore perspectives, and understand the world.",
@@ -62,7 +62,10 @@ export default async function RootLayout({
         )}
         <LocaleProvider initialLocale={locale} initialMessages={messages}>
           <AuthProvider>
-            <DemoProvider>{children}</DemoProvider>
+            <DemoProvider>
+              <SiteNav />
+              {children}
+            </DemoProvider>
           </AuthProvider>
         </LocaleProvider>
       </body>

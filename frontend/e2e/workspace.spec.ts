@@ -276,19 +276,17 @@ test("protected destinations, validation, persistent session and logout/login", 
     .click();
   await expect(page).toHaveURL("/lab");
   await expect(
-    page.getByRole("heading", { name: "Ideas meet consequences." }),
+    page.getByRole("heading", { name: "Simulation lab" }),
   ).toBeVisible();
   await page.reload();
   await expect(
-    page.getByRole("heading", { name: "Ideas meet consequences." }),
+    page.getByRole("heading", { name: "Simulation lab" }),
   ).toBeVisible();
   await page
-    .locator(".sidebar")
+    .locator(".site-nav")
     .getByLabel("Interface language")
     .selectOption("zh-CN");
-  await expect(
-    page.getByRole("heading", { name: "让想法遇见结果。" }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "模拟实验室" })).toBeVisible();
   await page.getByRole("button", { name: "账户菜单" }).click();
   await page.getByRole("button", { name: "退出登录", exact: true }).click();
   await expect(page).toHaveURL("/login");
@@ -302,14 +300,10 @@ test("protected destinations, validation, persistent session and logout/login", 
   await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Log in", exact: true }).click();
   await expect(page).toHaveURL("/dashboard");
-  await expect(
-    page.getByRole("heading", { name: "世界，正等待您的声音。" }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "我的会议" })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
   await page.reload();
-  await expect(
-    page.getByRole("heading", { name: "世界，正等待您的声音。" }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "我的会议" })).toBeVisible();
 });
 
 test("conference advisor, server phases, private paper and invitation joining", async ({
@@ -356,7 +350,7 @@ test("conference advisor, server phases, private paper and invitation joining", 
   const context = await browser.newContext();
   const guest = await context.newPage();
   await signup(guest, "guest");
-  await guest.getByRole("button", { name: "Explore a session" }).click();
+  await guest.getByRole("button", { name: "Join conference" }).click();
   await guest.getByLabel("Invitation code", { exact: true }).fill(code);
   await guest
     .getByRole("button", { name: "Join conference", exact: true })
@@ -386,7 +380,7 @@ test("conference advisor, server phases, private paper and invitation joining", 
     )
     .toBe("User-authored English paper.");
   await page
-    .locator(".sidebar")
+    .locator(".site-nav")
     .getByLabel("Interface language")
     .selectOption("zh-CN");
   await expect(page.getByLabel("立场文件", { exact: true })).toHaveValue(
@@ -413,6 +407,24 @@ test("create conference validates, persists ownership and configuration", async 
   await page
     .getByRole("button", { name: "Create conference", exact: true })
     .click();
+  await expect(
+    page.getByRole("heading", { name: "Conference lobby", exact: true }),
+  ).toBeVisible();
+  const opened = new URL(page.url());
+  const metadata = await page.request.get(
+    `/api/v1/conferences/${opened.searchParams.get("id")}`,
+  );
+  expect((await metadata.json()).status).toBe("upcoming");
+  await page.getByRole("link", { name: "AI setup", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "AI setup", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Save configuration" }).click();
+  await expect(
+    page.getByText("Configuration saved.", { exact: true }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Topic research", exact: true }).click();
+  await page.getByRole("button", { name: "Enter formal meeting" }).click();
   await expect(
     page.getByRole("heading", { name: "Digital cooperation summit", level: 1 }),
   ).toBeVisible();
@@ -450,7 +462,7 @@ test("lab controls work in Chinese with stable option values", async ({
 }) => {
   await signup(page, "lab", "/lab");
   await page
-    .locator(".sidebar")
+    .locator(".site-nav")
     .getByLabel("Interface language")
     .selectOption("zh-CN");
   await page.getByRole("button", { name: "单步推进模拟", exact: true }).click();
@@ -523,7 +535,7 @@ test("all routes render bilingually on desktop, tablet and mobile without overfl
   for (const language of ["en", "zh-CN"]) {
     await page.goto("/dashboard");
     await page
-      .locator(".sidebar")
+      .locator(".site-nav")
       .getByLabel(/Interface language|界面语言/)
       .selectOption(language);
     for (const [name, width, height] of [
@@ -638,8 +650,17 @@ test("private proceeding follows the floor, caucus, revision and final ballot", 
 }) => {
   test.setTimeout(75000);
   await signup(page, "proceeding", "/conference");
-  await page.getByRole("button", { name: "Request the floor" }).click();
-  await page.getByRole("button", { name: "Invite next delegate" }).click();
+  const seats = page.getByRole("region", { name: "Speaking queue" });
+  const phaseGuide = page.getByRole("region", { name: "Meeting phase" });
+  await expect(phaseGuide).toContainText("Moderated debate");
+  await expect(phaseGuide).toContainText("Next: Caucus");
+  await expect(seats.locator(".delegate").first()).toContainText("Brazil");
+  await seats.getByRole("button", { name: "Request the floor" }).click();
+  await seats.getByRole("button", { name: "Invite next delegate" }).click();
+  await expect(seats.locator('[aria-current="step"]')).toContainText("Brazil");
+  await expect(
+    phaseGuide.getByRole("button", { name: "Open caucus" }),
+  ).toBeDisabled();
   const stage = page.locator(".assembly-stage");
   await expect(stage.getByRole("heading")).toHaveText("Brazil");
   await page.locator(".delegate").filter({ hasText: "Kenya" }).click();
@@ -694,11 +715,8 @@ test("private proceeding follows the floor, caucus, revision and final ballot", 
     "Emergency adaptation finance",
   );
 
-  const controls = page.getByRole("button", { name: "Session controls" });
-  await controls.click();
-  await page.getByRole("button", { name: "Next phase" }).click();
-  await expect(page.locator(".phase-track .current")).toHaveText(/Drafting/);
-  await page.getByRole("button", { name: "Close dialog" }).click();
+  await phaseGuide.getByRole("button", { name: "Start drafting" }).click();
+  await expect(phaseGuide).toContainText("Next: Voting");
   await page.getByRole("tab", { name: "Resolutions" }).click();
   await page.getByRole("button", { name: "Sponsor draft" }).click();
   await expect(
@@ -717,10 +735,10 @@ test("private proceeding follows the floor, caucus, revision and final ballot", 
     /transparent quarterly review/,
   );
   await page.getByLabel("Revision history").selectOption("");
-  await controls.click();
-  await page.getByRole("button", { name: "Next phase" }).click();
-  await expect(page.locator(".phase-track .current")).toHaveText(/Voting/);
-  await page.getByRole("button", { name: "Close dialog" }).click();
+  await phaseGuide.getByRole("button", { name: "Open voting" }).click();
+  await expect(
+    phaseGuide.getByRole("button", { name: "Close meeting" }),
+  ).toBeDisabled();
   await page.getByRole("button", { name: "In favor", exact: true }).click();
   await page
     .getByRole("button", { name: "Simulate other delegate votes" })
@@ -735,10 +753,8 @@ test("private proceeding follows the floor, caucus, revision and final ballot", 
   ).toBeDisabled();
   if (shotDir)
     await page.screenshot({ path: `${shotDir}/meeting-ballot-desktop.png` });
-  await controls.click();
-  await page.getByRole("button", { name: "Next phase" }).click();
-  await expect(page.locator(".phase-track .current")).toHaveText(/Closed/);
-  await page.getByRole("button", { name: "Close dialog" }).click();
+  await phaseGuide.getByRole("button", { name: "Close meeting" }).click();
+  await expect(phaseGuide).toContainText("The meeting is closed.");
   await expect
     .poll(async () => {
       const response = await page.request.get("/api/v1/workspace");
@@ -765,6 +781,62 @@ test("private proceeding follows the floor, caucus, revision and final ballot", 
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
   }
+  await page
+    .getByRole("link", { name: "Resolution exercise", exact: true })
+    .click();
+  await page.getByText("Submitted draft", { exact: true }).click();
+  await expect(page.locator(".conference-draft")).toContainText(
+    "transparent quarterly review",
+  );
+  await page.getByRole("button", { name: "Run resolution exercise" }).click();
+  await expect(page.getByText(/After 60 rounds/)).toBeVisible();
+  await page.getByRole("link", { name: "Final report", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Final report", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Export report" }),
+  ).toBeVisible();
+});
+
+test("conference lobby opens AI setup as a page before research and keeps it out of the chamber", async ({
+  page,
+}) => {
+  await signup(page, "conference-flow", "/dashboard?mode=research");
+  await page
+    .locator("#site-destinations")
+    .getByRole("link", { name: "AI × AI", exact: true })
+    .click();
+  await page
+    .locator(".conference-row")
+    .filter({ hasText: "Toward resilience" })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Conference lobby" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "AI setup", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "AI setup", exact: true }),
+  ).toBeVisible();
+  const setup = page.locator(".conference-agent-setup");
+  await expect(setup).toBeVisible();
+  await setup
+    .getByRole("slider", { name: /Cooperation tendency/ })
+    .press("ArrowRight");
+  await page.getByRole("link", { name: "Topic research" }).click();
+  await page
+    .getByLabel("Position paper", { exact: true })
+    .fill("My delegation will propose a common reporting period.");
+  await page.getByRole("button", { name: "Enter formal meeting" }).click();
+  const stage = page.locator(".assembly-stage");
+  await expect(stage).toBeVisible();
+  await expect(
+    stage.getByRole("button", { name: "Start microphone" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Delegate configuration" }),
+  ).toHaveCount(0);
+  await expect(page.getByRole("tab", { name: "Resolutions" })).toBeVisible();
 });
 
 test("profile edits, mobile navigation, Chinese validation and session expiry", async ({
@@ -784,17 +856,15 @@ test("profile edits, mobile navigation, Chinese validation and session expiry", 
   );
   await page.setViewportSize({ width: 390, height: 844 });
   await page
-    .locator(".mobile-app-header")
+    .locator(".site-nav")
     .getByLabel("Interface language")
     .selectOption("zh-CN");
-  await page.getByRole("button", { name: "切换工作空间导航" }).click();
+  await page.getByRole("button", { name: "切换导航" }).click();
   await page
-    .locator(".sidebar")
-    .getByRole("link", { name: "研究与结果", exact: true })
+    .locator(".site-nav")
+    .getByRole("link", { name: "研究", exact: true })
     .click();
-  await expect(
-    page.getByRole("heading", { name: "理解视角，从背景开始。" }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "研究" })).toBeVisible();
   await page.route("**/api/v1/workspace", (route) =>
     route.fulfill({ status: 401, json: { code: "session_expired" } }),
   );
@@ -841,20 +911,20 @@ test("a delayed anonymous session check cannot undo successful registration", as
   release();
   await settled;
   await expect(
-    page.getByRole("heading", { name: "The world is waiting." }),
+    page.getByRole("heading", { name: "My conferences" }),
   ).toBeVisible();
   await expect(
-    page.locator(".sidebar").getByRole("button", { name: "Account menu" }),
+    page.locator(".site-nav").getByRole("button", { name: "Account menu" }),
   ).toBeVisible();
   await expect
     .poll(async () => (await page.request.get("/api/v1/auth/me")).status())
     .toBe(200);
   await page
-    .locator(".sidebar")
+    .locator(".site-nav")
     .getByRole("link", { name: "Simulation lab", exact: true })
     .click();
   await expect(
-    page.getByRole("heading", { name: "Ideas meet consequences." }),
+    page.getByRole("heading", { name: "Simulation lab" }),
   ).toBeVisible();
 });
 

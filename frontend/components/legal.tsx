@@ -1,20 +1,11 @@
 "use client";
 import { useLocale } from "@/lib/i18n";
 import Link from "next/link";
-import { Brand } from "./ui";
-import { LanguageSelector } from "./language-selector";
 export function Legal({ kind }: { kind: "terms" | "privacy" | "reset" }) {
   const { tx, locale } = useLocale();
   return (
     <main className="legal-page">
-      <header>
-        <Brand />
-        <LanguageSelector />
-      </header>
       <article>
-        <span className="section-label">
-          {tx("MUN.AI / SERVICE INFORMATION")}
-        </span>
         {kind === "terms" ? (
           <>
             <h1>{tx("Terms of Service")}</h1>

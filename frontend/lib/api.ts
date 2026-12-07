@@ -110,7 +110,7 @@ export const conferenceService = {
     data: Pick<
       Conference,
       "title" | "committee" | "agenda" | "mode" | "country"
-    >,
+    > & { guided?: boolean },
   ) =>
     api<Conference>("/conferences", {
       method: "POST",

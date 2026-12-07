@@ -15,7 +15,93 @@
   min-width: 0;
 }
 
-.hearing-tools {
+.meeting-next,
+.meeting-seats {
+  background: #fcfaf5;
+  border: 1px solid #b1a388;
+  margin-block-end: 14px;
+  padding: 12px clamp(12px, 2vw, 20px);
+}
+.meeting-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  border-inline-start: 3px solid #a58a56;
+}
+.meeting-next p {
+  margin: 0 0 3px;
+  font-size: 14px;
+}
+.meeting-phase-status,
+.meeting-next-actions,
+.meeting-seats-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.meeting-next .meeting-phase-status {
+  margin-bottom: 6px;
+}
+.meeting-phase-status strong {
+  font-size: 17px;
+}
+.delegate-roster.meeting-seats {
+  display: block;
+  padding: 12px clamp(12px, 2vw, 20px);
+}
+.meeting-seats .section-heading {
+  display: flex;
+  margin-bottom: 5px;
+}
+.meeting-seats .delegate-list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  padding: 0;
+}
+.meeting-seats .delegate {
+  min-width: 0;
+  width: 100%;
+  padding: 7px;
+  gap: 6px;
+  flex-wrap: wrap;
+  white-space: normal;
+  flex-direction: row;
+}
+.meeting-seats .delegate strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.meeting-seats .delegate small {
+  display: block;
+  font-size: 11px;
+}
+.meeting-seats .delegate[aria-current="step"] {
+  outline: 1px solid #378196;
+}
+.meeting-queue-status {
+  color: #44565a;
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+.meeting-seats-actions:not(:empty) {
+  margin-block-start: 8px;
+}
+@media (max-width: 870px) {
+  .meeting-seats .delegate-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 390px) {
+  .meeting-seats .delegate-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.hearing-side {
   min-width: 0;
   border: 1px solid #978867;
   border-block-start: 3px double #90794f;
@@ -23,57 +109,57 @@
   padding: 10px;
 }
 
-.hearing-tools .hearing-tool-tabs {
+.hearing-side .hearing-side-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 10px;
   margin: 10px 0;
 }
 
-.hearing-tools .hearing-tool-tabs button {
+.hearing-side .hearing-side-tabs button {
   padding: 6px 2px;
   white-space: normal;
 }
 
-.hearing-tools .document-layout,
-.hearing-tools .delegate-workbench {
+.hearing-side .document-layout,
+.hearing-side .delegate-workbench {
   display: block;
 }
-.hearing-tools .delegate-content {
+.hearing-side .delegate-content {
   margin-block-start: 10px;
   min-width: 0;
 }
-.hearing-tools .delegate-ratings {
+.hearing-side .delegate-ratings {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.hearing-tools .document-layout > aside {
+.hearing-side .document-layout > aside {
   margin-block-start: 12px;
 }
-.hearing-tools .document-toolbar,
-.hearing-tools .section-heading {
+.hearing-side .document-toolbar,
+.hearing-side .section-heading {
   flex-wrap: wrap;
 }
-.hearing-tools .resolution-editor {
+.hearing-side .resolution-editor {
   min-height: 245px;
   height: 245px;
   padding: 12px;
 }
-.hearing-tools .activity-row {
+.hearing-side .activity-row {
   grid-template-columns: auto auto minmax(0, 1fr);
   gap: 6px;
 }
-.hearing-tools .activity-row > .pill {
+.hearing-side .activity-row > .pill {
   grid-column: 3;
   justify-self: start;
 }
-.hearing-tools :is(.offer-row, .activity-row) {
+.hearing-side :is(.offer-row, .activity-row) {
   overflow-wrap: anywhere;
 }
-.hearing-tools .offer-row {
+.hearing-side .offer-row {
   display: block;
 }
-.hearing-tools [role="tabpanel"] {
+.hearing-side [role="tabpanel"] {
   min-width: 0;
 }
 
@@ -165,6 +251,138 @@
 .stage-voice .text-button,
 .live-captions .text-button {
   color: #f2d7aa;
+}
+.assembly-stage .stage-line {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  position: relative;
+  z-index: 1;
+}
+.assembly-stage .stage-subtitle,
+.assembly-stage .caption-output {
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: pretty;
+  max-width: 56ch;
+}
+.assembly-stage .stage-subtitle,
+.assembly-stage .translated-caption {
+  animation: meeting-subtitle-in 360ms ease-out both;
+}
+@keyframes meeting-subtitle-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.stage-subtitle-transition {
+  position: relative;
+}
+.hearing-room .stage-line .subtitle-outgoing {
+  position: absolute;
+  inset: 0;
+  margin-inline: auto;
+  max-width: 56ch;
+  text-align: center;
+  pointer-events: none;
+  animation: meeting-subtitle-out 170ms ease-in both;
+}
+@keyframes meeting-subtitle-out {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.025);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hearing-room .stage-line .subtitle-outgoing {
+    display: none;
+  }
+}
+.meeting-mic {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block: 9px;
+}
+.meeting-mic .button {
+  color: #fff1d4;
+  border-color: #a78754;
+  background: #172c39;
+}
+.meeting-mic [aria-pressed="true"] {
+  color: #fff8e9;
+  background: #79424a;
+}
+.meeting-mic-error {
+  text-align: center;
+}
+
+.conference-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px clamp(10px, 3vw, 28px);
+  margin: 0 0 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid #baad94;
+  list-style: none;
+  color: #526266;
+  font-size: 13px;
+}
+.conference-progress li + li::before {
+  content: "›";
+  margin-inline-end: 9px;
+  color: #836d4a;
+}
+.conference-progress [aria-current="step"] {
+  color: #142832;
+  font-weight: 750;
+}
+.conference-flow-card {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  max-width: 900px;
+  padding: clamp(16px, 3vw, 30px);
+  border: 1px solid #ab9c7e;
+  background: #fcfaf5;
+  font-size: 15px;
+}
+.conference-flow-card :is(p, h2) {
+  margin: 0;
+}
+.conference-flow-card .field textarea {
+  width: 100%;
+  padding: 9px 12px;
+  resize: vertical;
+  border: 1px solid #ab9c7e;
+  background: #fff;
+}
+.conference-agent-setup .delegate-workbench {
+  display: block;
+}
+.conference-agent-setup .delegate-settings {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.conference-flow-card .conference-draft {
+  margin-top: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 28rem;
+  overflow: auto;
 }
 .stage-subtitle mark {
   color: #ffd18f;
@@ -411,6 +629,9 @@
   font: 600 clamp(1.07rem, 2.05vw, 1.95rem)/1.38 var(--serif);
   max-height: 7.2em;
 }
+.hearing-room .stage-line .stage-subtitle {
+  margin-inline: auto;
+}
 
 .stage-rebuttal,
 .stage-evidence {
@@ -569,92 +790,4 @@
   .stage-avatar[data-speaking="true"] .avatar-portrait {
     animation: none;
   }
-}
-.dove-trigger {
-  position: fixed;
-  z-index: 40;
-  right: 20px;
-  bottom: 20px;
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  border: 1px solid #bf9c60;
-  border-radius: 50%;
-  color: #fff6df;
-  background: #222638;
-  box-shadow: 0 4px 18px #13142345;
-  touch-action: none;
-  cursor: grab;
-}
-.dove-panel {
-  position: fixed;
-  z-index: 41;
-  right: 16px;
-  bottom: 90px;
-  width: min(380px, calc(100vw - 32px));
-  max-height: calc(100dvh - 110px);
-  overflow: auto;
-  padding: 14px;
-  background: #fbf7ee;
-  color: #222638;
-  border: 1px solid #b79763;
-  box-shadow: 0 12px 35px #13142335;
-}
-.dove-panel header,
-.dove-buttons {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.dove-panel label {
-  display: grid;
-  gap: 5px;
-  margin: 8px 0;
-}
-.dove-panel textarea,
-.dove-panel select {
-  border: 1px solid #b5aa96;
-  padding: 6px;
-}
-.dove-history {
-  max-height: 215px;
-  overflow: auto;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.dove-history > div {
-  padding-block: 7px;
-  border-bottom: 1px solid #e0d8c7;
-}
-
-.conference-shell .workspace {
-  width: min(100%, 1440px);
-  margin-inline: auto;
-}
-.conference-top-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px 18px;
-  padding: 10px 22px;
-  background: #142433;
-  color: #fff4db;
-}
-.conference-top-nav nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-}
-.conference-top-nav [aria-current="page"] {
-  color: #f4cf91;
-}
-.conference-console {
-  grid-template-columns: minmax(0, 1fr);
-}
-.conference-console .hearing-room {
-  position: static;
 }

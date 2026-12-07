@@ -87,10 +87,14 @@ export function DelegatePanel({
   id,
   phase,
   notes,
+  setupOnly = false,
+  onSetupSaved,
 }: {
   id: string;
   phase: string;
   notes: string;
+  setupOnly?: boolean;
+  onSetupSaved?: (behavior: Behavior) => void;
 }) {
   const { tx, locale, formatNumber } = useLocale();
   const endpoint = `/conferences/${encodeURIComponent(id)}/delegate`;
@@ -184,6 +188,7 @@ export function DelegatePanel({
     });
   }
 
+  const Settings = setupOnly ? "section" : "aside";
   return (
     <section className="delegate-workbench" aria-busy={busy}>
       {error && (
@@ -195,7 +200,7 @@ export function DelegatePanel({
         !error && <p>{tx("Loading your private workspace…")}</p>
       ) : (
         <>
-          <aside className="panel delegate-settings">
+          <Settings className="panel delegate-settings">
             <Label>{tx("Delegate configuration")}</Label>
             <h2>{state.identity.country}</h2>
             <p>
@@ -273,264 +278,270 @@ export function DelegatePanel({
               onClick={() =>
                 void run(async () => {
                   await save();
+                  if (behavior) onSetupSaved?.(behavior);
                   setStatus("Configuration saved.");
                 })
               }
             >
               {tx("Save configuration")}
             </button>
-          </aside>
-          <div className="delegate-content">
-            <form
-              className="panel"
-              onSubmit={(e) => {
-                e.preventDefault();
-                void generate();
-              }}
-            >
-              <Label>{tx("AI delegate")}</Label>
-              <h2>
-                {tx("Meeting phase")} · {tx(phase)}
-              </h2>
-              <label className="field">
-                {tx("Diplomatic action")}
-                <select
-                  value={action}
-                  disabled={busy || !state.actions.length}
-                  onChange={(e) => setAction(e.target.value)}
-                >
-                  {!state.actions.length && (
-                    <option value="">{tx("Closed")}</option>
-                  )}
-                  {state.actions.map((value) => (
-                    <option key={value} value={value}>
-                      {tx(actions[value])}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="field">
-                {tx("Statement or proposal")}
-                <textarea
-                  dir="auto"
-                  rows={3}
-                  maxLength={3000}
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                />
-              </label>
-              <p className="note">
-                {tx(
-                  state.mode === "demo"
-                    ? "Demo responses are scripted in English."
-                    : "Live generation sends your input and recent conference context to the configured provider.",
-                )}
-              </p>
-              <button
-                type="submit"
-                className="button navy"
-                disabled={busy || !action}
+          </Settings>
+          {setupOnly && status && <p role="status">{tx(status)}</p>}
+          {!setupOnly && (
+            <div className="delegate-content">
+              <form
+                className="panel"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void generate();
+                }}
               >
-                <Send size={14} />
-                {tx(busy ? "Generating…" : "Generate response")}
-              </button>
-            </form>
-            {!!state.history.length && (
-              <section className="panel">
+                <Label>{tx("AI delegate")}</Label>
+                <h2>
+                  {tx("Meeting phase")} · {tx(phase)}
+                </h2>
                 <label className="field">
-                  {tx("Delegate history")}
+                  {tx("Diplomatic action")}
                   <select
-                    value={selected}
-                    onChange={(e) =>
-                      choose(
-                        state.history.find(
-                          (item) => item.id === e.target.value,
-                        ),
-                      )
-                    }
+                    value={action}
+                    disabled={busy || !state.actions.length}
+                    onChange={(e) => setAction(e.target.value)}
                   >
-                    {state.history.map((item, i) => (
-                      <option key={item.id} value={item.id}>
-                        {formatNumber(state.history.length - i)} ·{" "}
-                        {tx(actions[item.result.action])} · {tx(item.phase)}
+                    {!state.actions.length && (
+                      <option value="">{tx("Closed")}</option>
+                    )}
+                    {state.actions.map((value) => (
+                      <option key={value} value={value}>
+                        {tx(actions[value])}
                       </option>
                     ))}
                   </select>
                 </label>
-                {turn && (
-                  <>
-                    <Label>
-                      {tx(
-                        turn.result.mode === "demo"
-                          ? "Rule-based demo"
-                          : "Live model",
+                <label className="field">
+                  {tx("Statement or proposal")}
+                  <textarea
+                    dir="auto"
+                    rows={3}
+                    maxLength={3000}
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                  />
+                </label>
+                <p className="note">
+                  {tx(
+                    state.mode === "demo"
+                      ? "Demo responses are scripted in English."
+                      : "Live generation sends your input and recent conference context to the configured provider.",
+                  )}
+                </p>
+                <button
+                  type="submit"
+                  className="button navy"
+                  disabled={busy || !action}
+                >
+                  <Send size={14} />
+                  {tx(busy ? "Generating…" : "Generate response")}
+                </button>
+              </form>
+              {!!state.history.length && (
+                <section className="panel">
+                  <label className="field">
+                    {tx("Delegate history")}
+                    <select
+                      value={selected}
+                      onChange={(e) =>
+                        choose(
+                          state.history.find(
+                            (item) => item.id === e.target.value,
+                          ),
+                        )
+                      }
+                    >
+                      {state.history.map((item, i) => (
+                        <option key={item.id} value={item.id}>
+                          {formatNumber(state.history.length - i)} ·{" "}
+                          {tx(actions[item.result.action])} · {tx(item.phase)}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  {turn && (
+                    <>
+                      <Label>
+                        {tx(
+                          turn.result.mode === "demo"
+                            ? "Rule-based demo"
+                            : "Live model",
+                        )}
+                      </Label>
+                      {turn.input && (
+                        <p className="note" dir="auto">
+                          {turn.input}
+                        </p>
                       )}
-                    </Label>
-                    {turn.input && (
-                      <p className="note" dir="auto">
-                        {turn.input}
+                      <p className="delegate-response" dir="auto">
+                        {turn.result.text}
                       </p>
-                    )}
-                    <p className="delegate-response" dir="auto">
-                      {turn.result.text}
-                    </p>
-                    <p dir="auto">
-                      <strong>{tx("Decision summary")}</strong>{" "}
-                      {turn.result.summary}
-                    </p>
-                    <p dir="auto">
-                      <strong>{tx("Suggested next action")}</strong>{" "}
-                      {turn.result.next_action}
-                    </p>
-                    {turn.result.sources.map((source) => (
-                      <p key={source.id}>
-                        <a href={source.url} target="_blank" rel="noreferrer">
-                          {source.publisher} · {source.title} ↗
-                        </a>
+                      <p dir="auto">
+                        <strong>{tx("Decision summary")}</strong>{" "}
+                        {turn.result.summary}
                       </p>
-                    ))}
-                    <button
-                      className="button small"
-                      disabled={busy || turn.phase !== phase}
-                      onClick={() => void generate(turn)}
-                    >
-                      {tx("Generate comparison")}
-                    </button>
-                    {alternatives.length > 0 && (
-                      <details>
-                        <summary>{tx("Compare responses")}</summary>
-                        {alternatives.map((item) => (
-                          <p key={item.id} dir="auto">
-                            {item.result.text}
-                          </p>
-                        ))}
-                      </details>
-                    )}
-                    <form
-                      className="delegate-review"
-                      onSubmit={(e) => {
-                        e.preventDefault();
-                        void run(async () => {
-                          const reviewed = await api<Turn>(
-                            `${endpoint}/turns/${turn.id}/review`,
-                            {
-                              method: "PUT",
-                              body: JSON.stringify({
-                                scores,
-                                comment,
-                                preferred_over: preferred || null,
-                              }),
-                            },
-                          );
-                          setState((current) =>
-                            current
-                              ? {
-                                  ...current,
-                                  history: current.history.map((item) =>
-                                    item.id === reviewed.id ? reviewed : item,
-                                  ),
+                      <p dir="auto">
+                        <strong>{tx("Suggested next action")}</strong>{" "}
+                        {turn.result.next_action}
+                      </p>
+                      {turn.result.sources.map((source) => (
+                        <p key={source.id}>
+                          <a href={source.url} target="_blank" rel="noreferrer">
+                            {source.publisher} · {source.title} ↗
+                          </a>
+                        </p>
+                      ))}
+                      <button
+                        className="button small"
+                        disabled={busy || turn.phase !== phase}
+                        onClick={() => void generate(turn)}
+                      >
+                        {tx("Generate comparison")}
+                      </button>
+                      {alternatives.length > 0 && (
+                        <details>
+                          <summary>{tx("Compare responses")}</summary>
+                          {alternatives.map((item) => (
+                            <p key={item.id} dir="auto">
+                              {item.result.text}
+                            </p>
+                          ))}
+                        </details>
+                      )}
+                      <form
+                        className="delegate-review"
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          void run(async () => {
+                            const reviewed = await api<Turn>(
+                              `${endpoint}/turns/${turn.id}/review`,
+                              {
+                                method: "PUT",
+                                body: JSON.stringify({
+                                  scores,
+                                  comment,
+                                  preferred_over: preferred || null,
+                                }),
+                              },
+                            );
+                            setState((current) =>
+                              current
+                                ? {
+                                    ...current,
+                                    history: current.history.map((item) =>
+                                      item.id === reviewed.id ? reviewed : item,
+                                    ),
+                                  }
+                                : current,
+                            );
+                            setStatus("Review saved.");
+                          });
+                        }}
+                      >
+                        <Label>{tx("Human review")}</Label>
+                        <div className="delegate-ratings">
+                          {Object.entries(criteria).map(([key, label]) => (
+                            <label key={key}>
+                              {tx(label)}
+                              <select
+                                value={scores[key as keyof Scores]}
+                                onChange={(e) =>
+                                  setScores({
+                                    ...scores,
+                                    [key]: Number(e.target.value),
+                                  })
                                 }
-                              : current,
-                          );
-                          setStatus("Review saved.");
-                        });
-                      }}
-                    >
-                      <Label>{tx("Human review")}</Label>
-                      <div className="delegate-ratings">
-                        {Object.entries(criteria).map(([key, label]) => (
-                          <label key={key}>
-                            {tx(label)}
+                              >
+                                {[1, 2, 3, 4, 5].map((n) => (
+                                  <option key={n} value={n}>
+                                    {formatNumber(n)}
+                                  </option>
+                                ))}
+                              </select>
+                            </label>
+                          ))}
+                        </div>
+                        {!!alternatives.length && (
+                          <label className="field">
+                            {tx("Prefer this response over")}
                             <select
-                              value={scores[key as keyof Scores]}
-                              onChange={(e) =>
-                                setScores({
-                                  ...scores,
-                                  [key]: Number(e.target.value),
-                                })
-                              }
+                              value={preferred}
+                              onChange={(e) => setPreferred(e.target.value)}
                             >
-                              {[1, 2, 3, 4, 5].map((n) => (
-                                <option key={n} value={n}>
-                                  {formatNumber(n)}
+                              <option value="">{tx("No preference")}</option>
+                              {alternatives.map((item) => (
+                                <option key={item.id} value={item.id}>
+                                  {item.result.text.slice(0, 70)}…
                                 </option>
                               ))}
                             </select>
                           </label>
-                        ))}
-                      </div>
-                      {!!alternatives.length && (
+                        )}
                         <label className="field">
-                          {tx("Prefer this response over")}
-                          <select
-                            value={preferred}
-                            onChange={(e) => setPreferred(e.target.value)}
-                          >
-                            <option value="">{tx("No preference")}</option>
-                            {alternatives.map((item) => (
-                              <option key={item.id} value={item.id}>
-                                {item.result.text.slice(0, 70)}…
-                              </option>
-                            ))}
-                          </select>
+                          {tx("Review notes")}
+                          <textarea
+                            dir="auto"
+                            rows={2}
+                            maxLength={1000}
+                            value={comment}
+                            onChange={(e) => setComment(e.target.value)}
+                          />
                         </label>
-                      )}
-                      <label className="field">
-                        {tx("Review notes")}
-                        <textarea
-                          dir="auto"
-                          rows={2}
-                          maxLength={1000}
-                          value={comment}
-                          onChange={(e) => setComment(e.target.value)}
-                        />
-                      </label>
-                      <button
-                        type="submit"
-                        className="button navy small"
-                        disabled={busy}
-                      >
-                        {tx("Save review")}
-                      </button>
-                    </form>
-                  </>
-                )}
-                <button
-                  className="button small"
-                  disabled={busy || !state.history.some((item) => item.review)}
-                  onClick={() =>
-                    void run(async () => {
-                      if (process.env.NEXT_PUBLIC_STATIC_DEMO === "1") {
+                        <button
+                          type="submit"
+                          className="button navy small"
+                          disabled={busy}
+                        >
+                          {tx("Save review")}
+                        </button>
+                      </form>
+                    </>
+                  )}
+                  <button
+                    className="button small"
+                    disabled={
+                      busy || !state.history.some((item) => item.review)
+                    }
+                    onClick={() =>
+                      void run(async () => {
+                        if (process.env.NEXT_PUBLIC_STATIC_DEMO === "1") {
+                          downloadFile(
+                            "mun-delegate-reviewed.jsonl",
+                            state.history
+                              .filter((item) => item.review)
+                              .map((item) => JSON.stringify(item))
+                              .join("\n"),
+                            "application/x-ndjson",
+                          );
+                          return;
+                        }
+                        const response = await fetch(
+                          `/api/v1${endpoint}/export`,
+                          { cache: "no-store" },
+                        );
+                        if (!response.ok) throw Error("Export failed");
                         downloadFile(
                           "mun-delegate-reviewed.jsonl",
-                          state.history
-                            .filter((item) => item.review)
-                            .map((item) => JSON.stringify(item))
-                            .join("\n"),
+                          await response.text(),
                           "application/x-ndjson",
                         );
-                        return;
-                      }
-                      const response = await fetch(
-                        `/api/v1${endpoint}/export`,
-                        { cache: "no-store" },
-                      );
-                      if (!response.ok) throw Error("Export failed");
-                      downloadFile(
-                        "mun-delegate-reviewed.jsonl",
-                        await response.text(),
-                        "application/x-ndjson",
-                      );
-                    })
-                  }
-                >
-                  <Download size={14} />
-                  {tx("Export reviewed interactions")}
-                </button>
-              </section>
-            )}
-            {status && <p role="status">{tx(status)}</p>}
-          </div>
+                      })
+                    }
+                  >
+                    <Download size={14} />
+                    {tx("Export reviewed interactions")}
+                  </button>
+                </section>
+              )}
+              {status && <p role="status">{tx(status)}</p>}
+            </div>
+          )}
         </>
       )}
     </section>

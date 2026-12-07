@@ -29,8 +29,14 @@ import { voteResult } from "@/lib/simulation";
 import type { Mode, Phase } from "@/lib/types";
 import { activateConference } from "@/lib/conferences";
 import { conferenceService, authError } from "@/lib/api";
-import { DelegatePanel } from "./delegate-panel";
-import { PeaceDove } from "./peace-dove";
+import Link from "next/link";
+import { ConferenceFlow, ConferenceProgress } from "./conference-flow";
+import { GuidedMeeting } from "./guided-meeting";
+import {
+  canPrepareAgents,
+  conferencePath,
+  type ConferenceStep,
+} from "@/lib/conference-flow";
 import { ConferenceAccess } from "./conference-access";
 import { MeetingStage, remainingSeconds } from "./meeting-stage";
 import { defaultAvatar, delegatePortrait } from "@/lib/avatar";
@@ -77,16 +83,25 @@ const conferenceTabs = [
   "Resolutions",
   "Negotiations",
   "Activity",
-  "AI delegate",
 ] as const;
 type ConferenceTab = (typeof conferenceTabs)[number];
+
+const phaseAction: Record<Exclude<Phase, "Closed">, string> = {
+  Opening: "Open formal debate",
+  "Moderated debate": "Open caucus",
+  Caucus: "Start drafting",
+  Drafting: "Open voting",
+  Voting: "Close meeting",
+};
 
 export function ConferenceRoom({
   initialTab = "Debate chamber",
   conferenceId,
+  flowStep = "meeting",
 }: {
-  initialTab?: "Debate chamber" | "AI delegate" | "Activity";
+  initialTab?: "Debate chamber" | "Activity";
   conferenceId?: string;
+  flowStep?: ConferenceStep;
 }) {
   const { tx, locale, wordCount } = useLocale();
 
@@ -165,7 +180,37 @@ export function ConferenceRoom({
   );
   const isVoting = state.phase === "Voting" && !ballot;
   const isMotionPhase = state.phase === "Moderated debate";
+  const nextPhase = phases[phases.indexOf(state.phase) + 1];
+  const nextAction = state.phase === "Closed" ? null : phaseAction[state.phase];
+  const queuedIds = new Set(state.queue);
+  const seats = [
+    ...new Set([
+      ...(speaker ? [speaker.id] : []),
+      ...state.queue,
+      ...countries.map(({ id }) => id),
+    ]),
+  ].flatMap((id) => countries.filter((entry) => entry.id === id));
+  const phaseHint =
+    state.phase === "Closed"
+      ? "The meeting is closed. Use the final ballot to start the resolution exercise."
+      : state.phase === "Voting"
+        ? ballot
+          ? "The ballot is final. The chair can close the meeting."
+          : "Cast your vote in Resolutions. The chair must finalize the ballot before closing the meeting."
+        : state.phase === "Drafting"
+          ? "Edit and save the draft in Resolutions. The chair opens voting when the text is ready."
+          : state.phase === "Caucus"
+            ? "Use Negotiations to discuss terms. The chair starts drafting when talks end."
+            : state.phase === "Moderated debate"
+              ? "Request the floor to speak. The chair can open caucus after debate or approve a caucus motion."
+              : "Request the floor for an opening statement. The chair opens formal debate after the opening statements.";
   const expectedId = conferenceId ?? state.activeConferenceId;
+  const visibleStep =
+    flowStep === "meeting" &&
+    initialTab !== "Activity" &&
+    canPrepareAgents(conf, state.proceedings)
+      ? "agents"
+      : flowStep;
   const editable = ["Drafting", "Caucus", "Moderated debate"].includes(
     state.phase,
   );
@@ -339,14 +384,20 @@ export function ConferenceRoom({
     }
     showRecord(null);
     const record = makeRecord("Floor", "Floor granted");
-    update((s) => grantFloor(s, record));
+    update((s) =>
+      s.activeConferenceId === conf.id && !s.proceedings.speaker
+        ? grantFloor(s, record)
+        : s,
+    );
     notify(tx("The next delegation has the floor."));
   }
   function releaseFloor() {
     showRecord(null);
     const record = makeRecord("Floor", "Floor released", floor ?? "");
     update((s) =>
-      s.proceedings.speaker
+      s.activeConferenceId === conf.id &&
+      s.proceedings.speaker === floor &&
+      floor
         ? addRecord(
             {
               ...s,
@@ -372,7 +423,10 @@ export function ConferenceRoom({
       notify(tx("Delegate statements are not allowed in this phase."));
       return;
     }
-    const a = state.agents[(state.messages.length + 2) % 6];
+    const agents = (state.proceedings.agentSetup ?? state.agents).filter(
+      (agent) => mode === "research" || agent.id !== country,
+    );
+    const a = agents[(state.messages.length + 2) % agents.length];
     const latest = state.messages.at(-1);
     const reply = tx(
       "Regarding {{previous}}’s statement, {{country}} {{position}} {{context}}",
@@ -493,7 +547,9 @@ export function ConferenceRoom({
       if (approvedMotion) {
         setTab("Negotiations");
         reactWith("discussion");
-      }
+      } else if (p === "Caucus") setTab("Negotiations");
+      else if (p === "Drafting" || p === "Voting") setTab("Resolutions");
+      else if (p === "Closed") setTab("Activity");
       notify(tx("Meeting advanced to {{v0}}.", { v0: tx(p) }));
     } catch (e) {
       notify(tx(authError(e)));
@@ -534,7 +590,7 @@ export function ConferenceRoom({
     }
   }
   return (
-    <Shell singleColumn>
+    <Shell>
       {accessError ? (
         <div className="empty" role="alert">
           <h2>{tx("Conference unavailable")}</h2>
@@ -547,8 +603,17 @@ export function ConferenceRoom({
         <p className="note" role="status">
           {tx("Loading conference…")}
         </p>
+      ) : conf.guided ? (
+        <GuidedMeeting key={conf.id} conference={conf} />
+      ) : visibleStep !== "meeting" ? (
+        <ConferenceFlow
+          key={conf.id + visibleStep}
+          conference={conf}
+          step={visibleStep}
+        />
       ) : (
         <>
+          <ConferenceProgress step="meeting" mode={conf.mode} />
           <div className="page-topline">
             <span>
               {tx(conf.committee)} <span className="topline-slash">/</span>{" "}
@@ -573,6 +638,15 @@ export function ConferenceRoom({
               <p>{tx(conf.agenda)}</p>
             </div>
             <div className="heading-actions">
+              {state.phase === "Closed" && state.proceedings.ballot && (
+                <Link
+                  className="button navy"
+                  href={conferencePath(conf.id, "rehearsal")}
+                >
+                  {tx("Resolution exercise")}
+                  <ArrowRight size={15} />
+                </Link>
+              )}
               {canManage && (
                 <button
                   className="icon-button"
@@ -582,7 +656,6 @@ export function ConferenceRoom({
                   <Users size={16} />
                 </button>
               )}
-              <span className="pill cyan">{tx(state.phase)}</span>
               <button
                 className="button gold"
                 onClick={() => setControls(true)}
@@ -618,69 +691,169 @@ export function ConferenceRoom({
               </button>
             </div>
           )}
+          <section className="meeting-next" aria-label={tx("Meeting phase")}>
+            <div>
+              <p className="meeting-phase-status" role="status">
+                <strong>{tx(state.phase)}</strong>
+                {nextPhase && (
+                  <>
+                    <ArrowRight size={14} aria-hidden="true" />{" "}
+                    <span>
+                      {tx("Next")}: {tx(nextPhase)}
+                    </span>
+                  </>
+                )}
+              </p>
+              <p>{tx(phaseHint)}</p>
+              {!canManage && nextPhase && (
+                <p className="note">{tx("The chair advances the meeting.")}</p>
+              )}
+            </div>
+            <div className="meeting-next-actions">
+              {state.phase === "Caucus" && tab !== "Negotiations" && (
+                <button
+                  className="button small"
+                  onClick={() => setTab("Negotiations")}
+                >
+                  {tx("Negotiations")}
+                </button>
+              )}
+              {(state.phase === "Drafting" ||
+                (state.phase === "Voting" && !ballot)) &&
+                tab !== "Resolutions" && (
+                  <button
+                    className="button small"
+                    onClick={() => setTab("Resolutions")}
+                  >
+                    {tx("Resolutions")}
+                  </button>
+                )}
+              {canManage && nextPhase && nextAction && (
+                <button
+                  className="button navy small"
+                  onClick={() => void changePhase(nextPhase)}
+                  disabled={
+                    phaseBusy ||
+                    !!speaker ||
+                    (state.phase === "Drafting" && !state.document.trim()) ||
+                    (state.phase === "Voting" && !ballot)
+                  }
+                >
+                  {tx(nextAction)}
+                  <ArrowRight size={15} />
+                </button>
+              )}
+            </div>
+          </section>
+          <section
+            className="delegate-roster meeting-seats"
+            aria-label={tx("Speaking queue")}
+          >
+            <div className="section-heading">
+              <h2>{tx("Speaking queue")}</h2>
+              <Users size={14} />
+            </div>
+            <p className="meeting-queue-status" role="status">
+              {!canSpeak(state.phase)
+                ? tx("The speaking queue is closed in this phase.")
+                : speaker
+                  ? tx(
+                      "{{country}} has the floor. End this turn before calling the next delegate.",
+                      { country: tx(speaker.name) },
+                    )
+                  : state.queue.length
+                    ? tx("The next delegate is ready to speak.")
+                    : tx("The floor is open. Request a speaking slot.")}
+            </p>
+            <div className="delegate-list">
+              {seats.map((c) => {
+                const position = state.queue.indexOf(c.id);
+                return (
+                  <button
+                    className={`delegate ${selected === c.id ? "selected" : ""} ${floor === c.id ? "at-floor" : ""}`}
+                    aria-pressed={selected === c.id}
+                    aria-current={speaker?.id === c.id ? "step" : undefined}
+                    key={c.id}
+                    onClick={() => setSelected(c.id)}
+                  >
+                    {c.id === country && state.avatar && (
+                      <span className="roster-avatar">
+                        <AvatarPortrait avatar={state.avatar} />
+                      </span>
+                    )}
+                    <Nation id={c.id} color={c.color} />
+                    <span>
+                      <strong>{tx(c.name)}</strong>
+                      <small>
+                        {c.id === floor
+                          ? tx("Has the floor")
+                          : queuedIds.has(c.id)
+                            ? position === 0
+                              ? tx("Next")
+                              : tx("Queue position {{position}}", {
+                                  position: position + 1,
+                                })
+                            : c.id === country
+                              ? tx("Your delegation")
+                              : tx("Simulated delegate")}
+                      </small>
+                    </span>
+                    {c.id === floor && (
+                      <AudioLines size={15} aria-hidden="true" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+            {canSpeak(state.phase) && (
+              <div className="meeting-seats-actions">
+                <button
+                  className="button navy"
+                  onClick={requestFloor}
+                  disabled={
+                    !canSpeak(state.phase) ||
+                    state.queue.includes(country) ||
+                    floor === country
+                  }
+                >
+                  <Hand size={15} />
+                  {tx("Request the floor")}
+                </button>
+
+                {speaker && (
+                  <button className="button small" onClick={releaseFloor}>
+                    {tx("Release the floor")}
+                  </button>
+                )}
+                {!speaker && state.queue.length > 0 && (
+                  <button className="button navy small" onClick={nextSpeaker}>
+                    {tx("Invite next delegate")}
+                    <ChevronRight size={14} />
+                  </button>
+                )}
+              </div>
+            )}
+            {inspected && (
+              <div
+                className={`roster-foot ${inspected ? "roster-detail-open" : ""}`}
+              >
+                <ShieldCheck size={16} />
+                <div>
+                  <strong>
+                    {inspected?.name ?? tx("Illustrative positions.")}
+                  </strong>
+                  <p>
+                    {tx(
+                      inspected?.priority ??
+                        "Select a delegation to review its position.",
+                    )}
+                  </p>
+                </div>
+              </div>
+            )}
+          </section>
           <div className="conference-console">
             <div className="chamber-grid hearing-room">
-              <aside className="delegate-roster">
-                <div className="section-heading">
-                  <h2>
-                    {tx("Delegates ")}
-                    <small>06</small>
-                  </h2>
-                  <Users size={14} />
-                </div>
-                <p className="roster-subtitle">
-                  {tx(modes.find((m) => m.id === mode)?.label ?? "")}{" "}
-                  {tx("· Demo")}
-                </p>
-                <div className="delegate-list">
-                  {countries.map((c) => (
-                    <button
-                      className={`delegate ${selected === c.id ? "selected" : ""} ${floor === c.id ? "at-floor" : ""}`}
-                      aria-pressed={selected === c.id}
-                      key={c.id}
-                      onClick={() => setSelected(c.id)}
-                    >
-                      {c.id === country && state.avatar && (
-                        <span className="roster-avatar">
-                          <AvatarPortrait avatar={state.avatar} />
-                        </span>
-                      )}
-                      <Nation id={c.id} color={c.color} />
-                      <span>
-                        <strong>{c.name}</strong>
-                        <small>
-                          {c.id === floor
-                            ? tx("Has the floor")
-                            : state.queue.includes(c.id)
-                              ? tx("In the speaking queue")
-                              : c.id === country
-                                ? tx("Your delegation")
-                                : tx("Simulated delegate")}
-                        </small>
-                      </span>
-                      {c.id === floor && (
-                        <AudioLines size={15} aria-hidden="true" />
-                      )}
-                    </button>
-                  ))}
-                </div>
-                <div
-                  className={`roster-foot ${inspected ? "roster-detail-open" : ""}`}
-                >
-                  <ShieldCheck size={16} />
-                  <div>
-                    <strong>
-                      {inspected?.name ?? tx("Illustrative positions.")}
-                    </strong>
-                    <p>
-                      {tx(
-                        inspected?.priority ??
-                          "Select a delegation to review its position.",
-                      )}
-                    </p>
-                  </div>
-                </div>
-              </aside>
               <section className="debate-column">
                 <MeetingStage
                   key={conf.id}
@@ -791,18 +964,6 @@ export function ConferenceRoom({
                   )}
                 </div>
                 <div className="floor-actions">
-                  <button
-                    className="button navy"
-                    onClick={requestFloor}
-                    disabled={
-                      !canSpeak(state.phase) ||
-                      state.queue.includes(country) ||
-                      floor === country
-                    }
-                  >
-                    <Hand size={15} />
-                    {tx("Request the floor")}
-                  </button>
                   <button
                     className="button small"
                     disabled={!canIntervene}
@@ -991,15 +1152,9 @@ export function ConferenceRoom({
                 </p>
               </section>
             </div>
-            <section className="hearing-tools" aria-label="会议工具">
-              <DelegateAction
-                key={action.tick}
-                gesture={action.gesture}
-                avatar={state.avatar ?? defaultAvatar}
-                name={myCountry.name}
-              />
+            <aside className="hearing-side">
               <div
-                className="tabs conference-tabs hearing-tool-tabs"
+                className="tabs conference-tabs hearing-side-tabs"
                 role="tablist"
                 aria-label={tx("Conference workspace")}
               >
@@ -1043,73 +1198,21 @@ export function ConferenceRoom({
                   </button>
                 ))}
               </div>
+              {action.gesture !== "ready" && (
+                <DelegateAction
+                  key={action.tick}
+                  gesture={action.gesture}
+                  avatar={state.avatar ?? defaultAvatar}
+                  name={myCountry.name}
+                />
+              )}
               <div
                 role="tabpanel"
                 id="meeting-tabpanel"
                 aria-labelledby={`meeting-tab-${conferenceTabs.indexOf(tab)}`}
               >
-                {tab === "AI delegate" && (
-                  <DelegatePanel
-                    key={conf.id}
-                    id={conf.id}
-                    phase={state.phase}
-                    notes={JSON.stringify({
-                      messages: state.messages.slice(-4),
-                      offers: state.offers.slice(-3),
-                      draft: state.document.slice(-1200),
-                    }).slice(0, 4000)}
-                  />
-                )}
                 {tab === "Debate chamber" && (
                   <div className="chamber-inspector">
-                    <section className="queue-panel">
-                      <div className="section-heading">
-                        <h2>{tx("Speaking queue")}</h2>
-                        <span>
-                          {state.queue.length.toString().padStart(2, "0")}
-                        </span>
-                      </div>
-                      {state.queue.length ? (
-                        state.queue.map((id, i) => {
-                          const c = countries.find((x) => x.id === id);
-                          return (
-                            <div
-                              className={`queue-row ${i === 0 ? "next" : ""}`}
-                              key={id}
-                            >
-                              <span>{i + 1}</span>
-                              <Nation id={id} color={c?.color} size="small" />
-                              <strong>{c?.name ?? id}</strong>
-                              <small>
-                                {i === 0
-                                  ? tx("Next")
-                                  : tx("~ {{minutes}} min", { minutes: i * 2 })}
-                              </small>
-                            </div>
-                          );
-                        })
-                      ) : (
-                        <p className="note">
-                          {tx("The floor is open. Request a speaking slot.")}
-                        </p>
-                      )}
-                      <button
-                        className="text-button queue-next"
-                        onClick={nextSpeaker}
-                        disabled={!canSpeak(state.phase) || !state.queue.length}
-                      >
-                        {tx("Invite next delegate")}
-                        <ChevronRight size={14} />
-                      </button>
-                      {speaker && (
-                        <button
-                          className="text-button queue-next"
-                          onClick={releaseFloor}
-                        >
-                          {tx("Release the floor")}
-                        </button>
-                      )}
-                    </section>
                     <section className="motion-panel assembly-procedure">
                       <Label>{tx("CURRENT MOTION")}</Label>
                       <h3>{tx("Unmoderated caucus")}</h3>
@@ -1804,7 +1907,7 @@ export function ConferenceRoom({
                   </section>
                 )}
               </div>
-            </section>
+            </aside>
           </div>
           {controls && (
             <Modal
@@ -2036,32 +2139,6 @@ export function ConferenceRoom({
               </div>
             </Modal>
           )}
-          <PeaceDove
-            key={`${conf.id}-${conf.mode}-${conf.phase}`}
-            conference={conf}
-            notes={JSON.stringify({
-              messages: state.messages.slice(-6),
-              draft,
-              offers: state.offers.slice(-3),
-            })}
-            onInsert={(suggestion) => {
-              if (state.phase === "Drafting") {
-                setDraft((current) =>
-                  [current, suggestion].filter(Boolean).join("\n\n"),
-                );
-                setTab("Resolutions");
-              } else {
-                setText((current) =>
-                  [current, suggestion]
-                    .filter(Boolean)
-                    .join("\n\n")
-                    .slice(0, 2000),
-                );
-                setDraftLanguage(undefined);
-                setComposing(true);
-              }
-            }}
-          />
           {access && (
             <ConferenceAccess
               conference={conf}

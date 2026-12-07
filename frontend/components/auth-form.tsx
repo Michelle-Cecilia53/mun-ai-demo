@@ -2,16 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  ArrowRight,
-  Eye,
-  EyeOff,
-  LockKeyhole,
-  ShieldCheck,
-} from "lucide-react";
-import { Brand } from "./ui";
-import { LocalizedText } from "./localized-text";
-import { LanguageSelector } from "./language-selector";
+import { ArrowRight, Eye, EyeOff, LockKeyhole } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { useAuth, safeDestination } from "@/lib/auth";
 import { api, authError, type User } from "@/lib/api";
@@ -96,20 +87,6 @@ export function AuthForm({ register = false }: { register?: boolean }) {
   return (
     <main className="auth-page">
       <aside className="auth-story">
-        <Brand />
-        <div>
-          <span className="section-label">
-            {tx("A practice in perspective")}
-          </span>
-          <h1>
-            <LocalizedText source="The conversation starts with <em>you.</em>" />
-          </h1>
-          <p>
-            {tx("Bring your perspective. Discover another.")}
-            <br />
-            {tx("Build a more thoughtful understanding of the world.")}
-          </p>
-        </div>
         <img
           src={
             (process.env.NEXT_PUBLIC_DEMO_BASE ?? "") +
@@ -118,30 +95,10 @@ export function AuthForm({ register = false }: { register?: boolean }) {
           alt=""
           aria-hidden="true"
         />
-        <footer>
-          <ShieldCheck size={15} />
-          <span>{tx("Private accounts. Educational simulations.")}</span>
-        </footer>
       </aside>
       <section className="auth-form-side">
-        <div className="auth-topbar">
-          <Link href="/">{tx("Back to the platform")}</Link>
-          <LanguageSelector />
-        </div>
         <div className="auth-form-wrap">
-          <span className="section-label">
-            {register ? tx("Your seat at the table") : tx("Welcome back")}
-          </span>
-          <h2>
-            {register
-              ? tx("A new perspective awaits.")
-              : tx("Return to the conversation.")}
-          </h2>
-          <p>
-            {register
-              ? tx("Create your private MUN.AI account.")
-              : tx("Sign in to your private diplomatic workspace.")}
-          </p>
+          <h1>{register ? tx("Create account") : tx("Log in")}</h1>
           <form onSubmit={submit} noValidate aria-busy={busy}>
             {register && (
               <div className="field">

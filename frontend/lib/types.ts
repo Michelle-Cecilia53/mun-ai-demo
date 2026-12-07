@@ -31,6 +31,7 @@ export type Conference = {
   role?: "organizer" | "chair" | "delegate" | "researcher";
   joinCode?: string;
   sample?: boolean;
+  guided?: boolean;
   id: string;
   title: string;
   committee: string;

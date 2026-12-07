@@ -6,7 +6,6 @@ export default function NotFound() {
 
   return (
     <main className="error-page">
-      <span className="section-label">{tx("MUN.AI / 404")}</span>
       <h1>
         {tx("A different path")}
         <br />

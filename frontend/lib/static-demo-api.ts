@@ -185,28 +185,6 @@ export function demoRequest<T>(path: string, options: RequestInit): T {
   if (!match || !conference) throw new ApiError("conference_not_found", 404);
   const action = match[2];
   if (!action) return conference as T;
-  if (action === "delegate/assist")
-    return {
-      mode: "demo",
-      text:
-        conference.mode === "practice"
-          ? "练习对手：你的方案如何实施？请说明资金来源和可核查的结果。"
-          : {
-              Opening:
-                "先梳理议题背景、利益相关方，以及需要从联合国正式文件核实的事实。",
-              "Moderated debate":
-                "发言大纲：说明立场、列出依据、提出具体行动。",
-              Caucus:
-                body.stance === "support"
-                  ? "指出你支持的条款，并说明它如何解决共同问题。"
-                  : body.stance === "oppose"
-                    ? "指出难执行的条款、解释原因，并提出替代方案。"
-                    : "请对方澄清资金来源、执行时间以及监督方式。",
-              Drafting: "建议条款：明确责任、执行期限和进展审查机制。",
-              Voting: "比较各方案的收益、代价和执行条件。",
-              Closed: "回顾争议焦点与可继续推进的共识。",
-            }[conference.phase],
-    } as T;
   if (action === "delegate" || action.startsWith("delegate/"))
     return delegateRequest(conference, action, method, body) as T;
   if (action === "configuration") {

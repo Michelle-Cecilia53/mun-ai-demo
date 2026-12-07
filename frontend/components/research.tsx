@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
-  BookOpen,
   Check,
   Download,
   FileText,
@@ -18,6 +17,7 @@ import { Label, Nation } from "./ui";
 import { countries } from "@/lib/data";
 import { useDemo } from "@/lib/store";
 import { downloadFile } from "@/lib/repository";
+import { conferencePath } from "@/lib/conference-flow";
 import dynamic from "next/dynamic";
 const ScenarioChart = dynamic(
   () => import("./scenario-chart").then((m) => m.ScenarioChart),
@@ -39,37 +39,41 @@ export function Research() {
   const { state, update, notify } = useDemo(),
     [tab, setTab] = useState("Country notebook"),
     [selected, setSelected] = useState("KEN"),
+    [conference, setConference] = useState<string | null>(null),
     [query, setQuery] = useState(""),
     [paper, setPaper] = useState(state.paper);
   useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get("country");
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("country");
+    setConference(params.get("conference"));
     if (id && countries.some((c) => c.id === id)) setSelected(id);
   }, []);
-  useEffect(() => setPaper(state.paper), [state.paper]);
+  const withinConference = Boolean(
+    conference && conference === state.activeConferenceId,
+  );
+  const savedPaper = withinConference
+    ? (state.proceedings.briefing ?? "")
+    : state.paper;
+  useEffect(() => setPaper(savedPaper), [savedPaper]);
   const country = countries.find((c) => c.id === selected)!,
     result = voteResult(state.votes),
     last = state.points.at(-1)!;
   return (
     <Shell>
-      <div className="page-topline">
-        <span>
-          {tx("RESEARCH & INSIGHT ")}
-          <span className="topline-slash">/</span>
-          {tx("THE CONTEXT BEHIND THE CONVERSATION")}
-        </span>
-        <span className="top-status">
-          <BookOpen size={12} />
-          {tx("A notebook, not a verdict")}
-        </span>
-      </div>
       <div className="page-heading">
         <div>
-          <h1>{tx("Perspective begins with context.")}</h1>
-          <p>
-            {tx("Prepare thoughtfully. Read critically. Follow the evidence.")}
-          </p>
+          <h1>{tx("Research")}</h1>
         </div>
         <div className="heading-actions">
+          {conference &&
+            state.conferences.some((item) => item.id === conference) && (
+              <Link
+                className="button navy"
+                href={conferencePath(conference, "briefing")}
+              >
+                {tx("Return to preparation")}
+              </Link>
+            )}
           <button
             className="button"
             onClick={() =>
@@ -322,7 +326,17 @@ export function Research() {
               <button
                 className="button navy small"
                 onClick={() => {
-                  update((s) => ({ ...s, paper }));
+                  update((s) =>
+                    withinConference && s.activeConferenceId === conference
+                      ? {
+                          ...s,
+                          proceedings: {
+                            ...s.proceedings,
+                            briefing: paper.slice(0, 12000),
+                          },
+                        }
+                      : { ...s, paper },
+                  );
                   notify(tx("Position paper saved to your workspace."));
                 }}
               >
@@ -332,7 +346,8 @@ export function Research() {
             </div>
           </div>
           <div className="paper-layout">
-            <textarea dir="auto"
+            <textarea
+              dir="auto"
               className="resolution-editor"
               aria-label={tx("Position paper")}
               value={paper}

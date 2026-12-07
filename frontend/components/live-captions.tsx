@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { languageNames, locales, type Locale } from "@/lib/locales";
 import { useLocale } from "@/lib/i18n";
 import type { Message } from "@/lib/types";
+import { Mic, MicOff } from "lucide-react";
 
 type RecognitionResult = { isFinal: boolean; 0: { transcript: string } };
 type Recognition = {
@@ -217,11 +218,46 @@ export function LiveCaptions({
           {matching &&
             translated?.target === target &&
             translated.source === original && (
-              <p className="translated-caption" lang={target} dir="auto">
+              <p
+                key={original}
+                className="translated-caption"
+                lang={target}
+                dir="auto"
+              >
                 <span>{languageNames[target]}</span> {translated.output}
               </p>
             )}
         </div>
+      )}
+      {canDictate && (
+        <div className="meeting-mic">
+          <button
+            type="button"
+            aria-pressed={listening}
+            className="button small"
+            onClick={listening ? stopCapture : startCapture}
+          >
+            {listening ? <MicOff size={17} /> : <Mic size={17} />}
+            {tx(listening ? "Stop microphone" : "Start microphone")}
+          </button>
+          {!listening && final && (
+            <button
+              type="button"
+              className="button small"
+              onClick={() => {
+                onUseTranscript(final, source);
+                setFinal("");
+              }}
+            >
+              {tx("Use transcript as draft")}
+            </button>
+          )}
+        </div>
+      )}
+      {recognitionError && (
+        <p className="meeting-mic-error" role="status">
+          {tx(recognitionError)}
+        </p>
       )}
       <details>
         <summary>{tx("Live captions")}</summary>
@@ -253,14 +289,6 @@ export function LiveCaptions({
               ))}
             </select>
           </label>
-          {canDictate && (
-            <button
-              className="button small"
-              onClick={listening ? stopCapture : startCapture}
-            >
-              {tx(listening ? "Stop microphone" : "Start microphone")}
-            </button>
-          )}
           <button
             className="button small"
             disabled={preparing || matching || from === target}
@@ -276,16 +304,6 @@ export function LiveCaptions({
           </button>
           {dictating && !listening && (
             <>
-              <button
-                className="button small"
-                disabled={!final}
-                onClick={() => {
-                  onUseTranscript(final, source);
-                  setFinal("");
-                }}
-              >
-                {tx("Use transcript as draft")}
-              </button>
               <button className="text-button" onClick={() => setFinal("")}>
                 {tx("Clear transcript")}
               </button>
@@ -295,7 +313,6 @@ export function LiveCaptions({
         <p className="caption-note">
           {tx("Microphone recognition may use your browser’s speech service.")}
         </p>
-        {recognitionError && <p role="status">{tx(recognitionError)}</p>}
         {translationError && <p role="status">{tx(translationError)}</p>}
       </details>
     </section>

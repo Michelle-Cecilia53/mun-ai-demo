@@ -1,6 +1,7 @@
 "use client";
 import { useSearchParams } from "next/navigation";
 import { ConferenceRoom } from "./conference-room";
+import { conferenceStep } from "@/lib/conference-flow";
 
 export function StaticConference() {
   const params = useSearchParams();
@@ -10,13 +11,8 @@ export function StaticConference() {
     <ConferenceRoom
       key={JSON.stringify([id, tab])}
       conferenceId={id}
-      initialTab={
-        tab === "delegate"
-          ? "AI delegate"
-          : tab === "activity"
-            ? "Activity"
-            : "Debate chamber"
-      }
+      initialTab={tab === "activity" ? "Activity" : "Debate chamber"}
+      flowStep={conferenceStep(tab)}
     />
   );
 }

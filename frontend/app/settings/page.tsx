@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Download, RotateCcw, ShieldCheck, UserRound } from "lucide-react";
 import { Shell } from "@/components/shell";
-import { Label, Modal } from "@/components/ui";
+import { Modal } from "@/components/ui";
 import { useDemo } from "@/lib/store";
 import { downloadFile } from "@/lib/repository";
 import { LanguageSelector } from "@/components/language-selector";
@@ -14,11 +14,9 @@ export default function Settings() {
     [confirm, setConfirm] = useState(false);
   return (
     <Shell>
-      <div className="page-topline">{tx("WORKSPACE / ACCOUNT SETTINGS")}</div>
       <div className="page-heading">
         <div>
-          <h1>{tx("A space you can understand.")}</h1>
-          <p>{tx("Your account, your preferences, and honest boundaries.")}</p>
+          <h1>{tx("Account settings")}</h1>
         </div>
         <Link href="/profile" className="button">
           <UserRound size={15} />
@@ -28,8 +26,7 @@ export default function Settings() {
       <div className="settings-layout">
         <section>
           <div id="language" className="settings-language">
-            <Label>{tx("01 / Language preferences")}</Label>
-            <h2>{tx("A conversation in your language.")}</h2>
+            <h2>{tx("Language preferences")}</h2>
             <LanguageSelector />
             <p>
               {tx(
@@ -38,8 +35,7 @@ export default function Settings() {
             </p>
           </div>
           <div className="divider" />
-          <Label>{tx("02 / Your private workspace")}</Label>
-          <h2>{tx("Associated with your account.")}</h2>
+          <h2>{tx("Export workspace")}</h2>
           <p>
             {tx(
               "Conferences, memberships, and workspace data are stored on the server. Your private notes and experiments are available only to your signed-in account. A session cookie keeps you signed in until it expires or you log out.",
@@ -64,8 +60,7 @@ export default function Settings() {
             </button>
           </div>
           <div className="divider" />
-          <Label>{tx("03 / Educational simulation")}</Label>
-          <h2>{tx("Useful questions. Honest boundaries.")}</h2>
+          <h2>{tx("Educational use")}</h2>
           <p>
             {tx(
               "Conference invitations grant real membership. Live debate, negotiations, voting practice, and country agents are still educational simulations rather than networked multiplayer or live language-model output.",
@@ -82,8 +77,7 @@ export default function Settings() {
             )}
           </p>
           <div className="divider" />
-          <Label>{tx("04 / Account recovery")}</Label>
-          <h2>{tx("No pretend emails.")}</h2>
+          <h2>{tx("Password reset information")}</h2>
           <p>
             {tx(
               "Email delivery is not configured. Password-reset and verification emails are unavailable; no message will be claimed as sent.",
@@ -95,7 +89,7 @@ export default function Settings() {
         </section>
         <aside className="settings-note">
           <ShieldCheck size={26} strokeWidth={1} />
-          <h3>{tx("Practice with perspective.")}</h3>
+          <h3>{tx("Privacy Policy")}</h3>
           <p>
             {tx(
               "Use reliable primary sources. Treat simulated content critically. Avoid storing sensitive personal information.",

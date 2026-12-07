@@ -8,6 +8,7 @@ import { Modal } from "./ui";
 import { countries, modes } from "@/lib/data";
 import { useDemo } from "@/lib/store";
 import { useRouter } from "next/navigation";
+import { conferenceEntry } from "@/lib/conference-flow";
 import { activateConference } from "@/lib/conferences";
 import { conferenceService, authError } from "@/lib/api";
 import { useState } from "react";
@@ -23,7 +24,13 @@ const schema = z.object({
   mode: z.enum(["human", "practice", "research"]),
 });
 type Fields = z.infer<typeof schema>;
-export function CreateConference({ onClose }: { onClose: () => void }) {
+export function CreateConference({
+  onClose,
+  initialMode = "practice",
+}: {
+  onClose: () => void;
+  initialMode?: Fields["mode"];
+}) {
   const { tx, locale } = useLocale();
 
   const [error, setError] = useState("");
@@ -41,12 +48,12 @@ export function CreateConference({ onClose }: { onClose: () => void }) {
       committee: "General Assembly",
       agenda: "Climate resilience & an equitable transition",
       country: "FRA",
-      mode: "practice",
+      mode: initialMode,
     },
   });
   const mode = watch("mode");
   return (
-    <Modal title={tx("Make room for a new idea.")} onClose={onClose}>
+    <Modal title={tx("New conference")} onClose={onClose}>
       <p>
         {tx(
           "Create a private conference associated with your account. Invitations grant membership; debate remains an educational simulation.",
@@ -57,7 +64,15 @@ export function CreateConference({ onClose }: { onClose: () => void }) {
         onSubmit={handleSubmit(async (data) => {
           setError("");
           try {
-            const created = await conferenceService.create(data);
+            const created = await conferenceService.create({
+              ...data,
+              ...(process.env.NEXT_PUBLIC_STATIC_DEMO !== "1" &&
+                (data.mode === "human" ||
+                  (data.mode === "practice" &&
+                    process.env.NEXT_PUBLIC_GUIDED_MEETINGS === "1")) && {
+                  guided: true,
+                }),
+            });
             const id = created.id;
             update((s) =>
               activateConference(
@@ -71,9 +86,7 @@ export function CreateConference({ onClose }: { onClose: () => void }) {
             );
             onClose();
             notify(tx("Your conference has been created."));
-            router.push(
-              data.mode === "research" ? "/lab" : `/conference?id=${id}`,
-            );
+            router.push(conferenceEntry(created));
           } catch (e) {
             setError(authError(e));
           }
