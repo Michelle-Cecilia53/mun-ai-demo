@@ -1,0 +1,77 @@
+.dove-trigger {
+  position: fixed;
+  z-index: 50;
+  inset: auto 22px 20px auto;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid #bf9e60;
+  outline: 1px solid #bf9e6050;
+  outline-offset: 3px;
+  border-radius: 50%;
+  color: #f8e7c2;
+  background: #142633;
+  box-shadow: 0 6px 20px #14263338;
+  cursor: grab;
+  touch-action: none;
+}
+.dove-trigger:active {
+  cursor: grabbing;
+}
+.dove-trigger:hover,
+.dove-trigger[aria-expanded="true"] {
+  background: #203747;
+  color: #fff4d9;
+}
+.dove-trigger:focus-visible {
+  outline: 2px solid #bb8a44;
+}
+.dove-panel {
+  position: fixed;
+  z-index: 51;
+  inset: auto 16px 88px auto;
+  width: min(370px, calc(100vw - 32px));
+  max-height: calc(100dvh - 110px);
+  overflow: auto;
+  padding: 15px;
+  background: #f9f5ea;
+  color: #182935;
+  border: 1px solid #bfa776;
+  border-top: 3px solid #aa854b;
+  box-shadow: 0 12px 32px #18293536;
+}
+.dove-panel header,
+.dove-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dove-panel header {
+  border-bottom: 1px solid #dfd3b9;
+  padding-bottom: 7px;
+}
+.dove-panel label {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0;
+}
+.dove-panel textarea,
+.dove-panel select {
+  width: 100%;
+  border: 1px solid #baad93;
+  padding: 6px;
+  background: #fffdf6;
+}
+.dove-history {
+  max-height: 210px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.dove-history > div {
+  padding-block: 7px;
+  border-bottom: 1px solid #e0d8c7;
+}

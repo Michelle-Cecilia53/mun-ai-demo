@@ -970,6 +970,23 @@ export function GuidedMeeting({
 
   return (
     <div className="guided-room" data-stage={room.stage} dir="auto">
+      {preview && !spectator && (
+        <PeaceDove
+          preview
+          conference={{
+            ...conference,
+            phase:
+              room.stage === "debate"
+                ? "Moderated debate"
+                : room.stage === "vote"
+                  ? "Voting"
+                  : room.stage === "review"
+                    ? "Closed"
+                    : "Opening",
+          }}
+          notes=""
+        />
+      )}
       <header className="guided-heading">
         <div>
           <h1>{conference.title}</h1>
@@ -1493,3 +1510,4 @@ function GuidedComposer({
     </form>
   );
 }
+import { PeaceDove } from "./peace-dove";

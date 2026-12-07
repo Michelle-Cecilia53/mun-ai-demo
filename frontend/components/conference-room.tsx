@@ -32,6 +32,7 @@ import { conferenceService, authError } from "@/lib/api";
 import Link from "next/link";
 import { ConferenceFlow, ConferenceProgress } from "./conference-flow";
 import { GuidedMeeting } from "./guided-meeting";
+import { PeaceDove } from "./peace-dove";
 import {
   canPrepareAgents,
   conferencePath,
@@ -2139,6 +2140,32 @@ export function ConferenceRoom({
               </div>
             </Modal>
           )}
+          <PeaceDove
+            key={`${conf.id}-${conf.mode}-${conf.phase}`}
+            conference={conf}
+            notes={JSON.stringify({
+              messages: state.messages.slice(-6),
+              draft,
+              offers: state.offers.slice(-3),
+            })}
+            onInsert={(suggestion) => {
+              if (state.phase === "Drafting") {
+                setDraft((current) =>
+                  [current, suggestion].filter(Boolean).join("\n\n"),
+                );
+                setTab("Resolutions");
+              } else {
+                setText((current) =>
+                  [current, suggestion]
+                    .filter(Boolean)
+                    .join("\n\n")
+                    .slice(0, 2000),
+                );
+                setDraftLanguage(undefined);
+                setComposing(true);
+              }
+            }}
+          />
           {access && (
             <ConferenceAccess
               conference={conf}

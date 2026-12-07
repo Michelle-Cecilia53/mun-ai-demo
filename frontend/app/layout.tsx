@@ -8,6 +8,7 @@ import "./avatar.css";
 import "./hearing.css";
 import "./site.css";
 import "./guided-meeting.css";
+import "./peace-dove.css";
 import { SiteNav } from "@/components/site-nav";
 import { DemoProvider } from "@/lib/store";
 import { LocaleProvider } from "@/lib/i18n";

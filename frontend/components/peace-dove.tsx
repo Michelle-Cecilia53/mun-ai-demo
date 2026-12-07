@@ -18,10 +18,12 @@ export function PeaceDove({
   conference,
   notes,
   onInsert,
+  preview = false,
 }: {
   conference: Conference;
   notes: string;
-  onInsert: (text: string) => void;
+  onInsert?: (text: string) => void;
+  preview?: boolean;
 }) {
   const { locale, tx } = useLocale();
   const practice = conference.mode === "practice";
@@ -51,26 +53,35 @@ export function PeaceDove({
     setBusy(true);
     setError("");
     try {
-      const result = await api<{ text: string; mode: "demo" | "live" }>(
-        `/conferences/${encodeURIComponent(conference.id)}/delegate/assist`,
-        {
-          method: "POST",
-          body: JSON.stringify({
-            text: input,
-            stance,
-            language: locale,
-            notes: notes.slice(0, 6000),
-            history: practice
-              ? history
-                  .slice(-4)
-                  .flatMap((turn) => [
-                    { user: turn.input },
-                    { assistant: turn.reply },
-                  ])
-              : [],
-          }),
-        },
-      );
+      const result = preview
+        ? {
+            mode: "demo" as const,
+            text: practice
+              ? "练习对手：你的提案需要哪些资源？能否提出一项可检验的结果？"
+              : conference.phase === "Opening"
+                ? "先梳理议题背景、各方利益，以及需要核实的事实。"
+                : "请明确立场、依据和可执行的下一步。",
+          }
+        : await api<{ text: string; mode: "demo" | "live" }>(
+            `/conferences/${encodeURIComponent(conference.id)}/delegate/assist`,
+            {
+              method: "POST",
+              body: JSON.stringify({
+                text: input,
+                stance,
+                language: locale,
+                notes: notes.slice(0, 6000),
+                history: practice
+                  ? history
+                      .slice(-4)
+                      .flatMap((turn) => [
+                        { user: turn.input },
+                        { assistant: turn.reply },
+                      ])
+                  : [],
+              }),
+            },
+          );
       if (id !== request.current) return;
       setHistory((turns) => [...turns, { input, reply: result.text }]);
       setMode(result.mode);
@@ -154,6 +165,7 @@ export function PeaceDove({
                     : "获取当前阶段建议"}
               </button>
               {!practice &&
+                onInsert &&
                 history.length > 0 &&
                 ["Moderated debate", "Caucus", "Drafting"].includes(
                   conference.phase,
@@ -161,7 +173,7 @@ export function PeaceDove({
                   <button
                     className="button small"
                     type="button"
-                    onClick={() => onInsert(history.at(-1)!.reply)}
+                    onClick={() => onInsert?.(history.at(-1)!.reply)}
                   >
                     加入可编辑草稿
                   </button>

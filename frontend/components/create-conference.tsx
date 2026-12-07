@@ -64,15 +64,7 @@ export function CreateConference({
         onSubmit={handleSubmit(async (data) => {
           setError("");
           try {
-            const created = await conferenceService.create({
-              ...data,
-              ...(process.env.NEXT_PUBLIC_STATIC_DEMO !== "1" &&
-                (data.mode === "human" ||
-                  (data.mode === "practice" &&
-                    process.env.NEXT_PUBLIC_GUIDED_MEETINGS === "1")) && {
-                  guided: true,
-                }),
-            });
+            const created = await conferenceService.create(data);
             const id = created.id;
             update((s) =>
               activateConference(
