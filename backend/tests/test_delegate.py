@@ -4,6 +4,19 @@ from test_accounts import app, client, register, create
 from app.delegate import Behavior, PRESETS, identity, retrieve, tactics
 from app.llm import ChatCompletions, ProviderError
 
+def test_peace_dove_uses_conference_mode_and_requires_membership(client, monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "demo")
+    register(client)
+    conference = create(client)
+    base = f"/api/v1/conferences/{conference['id']}"
+    endpoint = base + "/delegate/assist"
+    assert client.patch(base + "/configuration", json={"mode": "human", "country": "FRA"}).status_code == 200
+    assert "议题" in client.post(endpoint, json={}).json()["text"]
+    assert client.patch(base + "/configuration", json={"mode": "practice", "country": "FRA"}).status_code == 200
+    assert "练习对手" in client.post(endpoint, json={"text": "设立基金"}).json()["text"]
+    client.cookies.clear()
+    assert client.post(endpoint, json={}).status_code == 401
+
 def test_tactics_and_evidence():
     strong = Behavior(**PRESETS["Assertive Negotiator"])
     gentle = Behavior(**PRESETS["Conciliatory Diplomat"])

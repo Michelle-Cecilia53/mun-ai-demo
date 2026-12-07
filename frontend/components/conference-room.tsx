@@ -30,6 +30,7 @@ import type { Mode, Phase } from "@/lib/types";
 import { activateConference } from "@/lib/conferences";
 import { conferenceService, authError } from "@/lib/api";
 import { DelegatePanel } from "./delegate-panel";
+import { PeaceDove } from "./peace-dove";
 import { ConferenceAccess } from "./conference-access";
 import { MeetingStage, remainingSeconds } from "./meeting-stage";
 import { defaultAvatar, delegatePortrait } from "@/lib/avatar";
@@ -533,7 +534,7 @@ export function ConferenceRoom({
     }
   }
   return (
-    <Shell>
+    <Shell singleColumn>
       {accessError ? (
         <div className="empty" role="alert">
           <h2>{tx("Conference unavailable")}</h2>
@@ -990,7 +991,7 @@ export function ConferenceRoom({
                 </p>
               </section>
             </div>
-            <aside className="hearing-side">
+            <section className="hearing-tools" aria-label="会议工具">
               <DelegateAction
                 key={action.tick}
                 gesture={action.gesture}
@@ -998,7 +999,7 @@ export function ConferenceRoom({
                 name={myCountry.name}
               />
               <div
-                className="tabs conference-tabs hearing-side-tabs"
+                className="tabs conference-tabs hearing-tool-tabs"
                 role="tablist"
                 aria-label={tx("Conference workspace")}
               >
@@ -1803,7 +1804,7 @@ export function ConferenceRoom({
                   </section>
                 )}
               </div>
-            </aside>
+            </section>
           </div>
           {controls && (
             <Modal
@@ -2035,6 +2036,32 @@ export function ConferenceRoom({
               </div>
             </Modal>
           )}
+          <PeaceDove
+            key={`${conf.id}-${conf.mode}-${conf.phase}`}
+            conference={conf}
+            notes={JSON.stringify({
+              messages: state.messages.slice(-6),
+              draft,
+              offers: state.offers.slice(-3),
+            })}
+            onInsert={(suggestion) => {
+              if (state.phase === "Drafting") {
+                setDraft((current) =>
+                  [current, suggestion].filter(Boolean).join("\n\n"),
+                );
+                setTab("Resolutions");
+              } else {
+                setText((current) =>
+                  [current, suggestion]
+                    .filter(Boolean)
+                    .join("\n\n")
+                    .slice(0, 2000),
+                );
+                setDraftLanguage(undefined);
+                setComposing(true);
+              }
+            }}
+          />
           {access && (
             <ConferenceAccess
               conference={conf}
