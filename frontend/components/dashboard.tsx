@@ -189,10 +189,6 @@ export function Dashboard() {
               {tx(country.region)} /{" "}
               {tx(modes.find((m) => m.id === active.mode)?.label ?? "")}
             </p>
-            <Link href={`/research?country=${country.id}`}>
-              {tx("Review your position")}
-              <ArrowUpRight size={14} />
-            </Link>
           </div>
         </section>
       )}

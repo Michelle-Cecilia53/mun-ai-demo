@@ -1050,5 +1050,9 @@
   "design_sample_agenda": "区域洪涝预警与信息共享",
   "design_sample_match": "自动寻找另一位玩家",
   "design_sample_create": "邀请好友，支持 2–6 人",
-  "design_sample_join": "输入好友分享的邀请码"
+  "design_sample_join": "输入好友分享的邀请码",
+  "lab_world_reaction_0": "因财政承压，建议分阶段拨款。",
+  "lab_world_reaction_1": "危机导致公共服务覆盖面收缩，呼吁向受影响地区提供定向援助。",
+  "lab_world_reaction_2": "因外交信任偏低，要求公开履约进度。",
+  "lab_world_reaction_3": "随着公共服务覆盖改善，建议扩大试点。"
 }

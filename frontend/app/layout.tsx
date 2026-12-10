@@ -52,6 +52,7 @@ export default async function RootLayout({
             ? ({
                 "--preset-portraits": `url("${process.env.NEXT_PUBLIC_DEMO_BASE ?? ""}/images/delegate-portraits-v2.png")`,
                 "--custom-portraits": `url("${process.env.NEXT_PUBLIC_DEMO_BASE ?? ""}/images/delegate-custom-v3.png")`,
+                "--meeting-globe": `url("${process.env.NEXT_PUBLIC_DEMO_BASE ?? ""}/images/diplomatic-globe.png")`,
               } as CSSProperties)
             : undefined
         }

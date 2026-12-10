@@ -76,6 +76,13 @@ export const proceedingsSchema = z.object({
             cooperation: z.number(),
             baseline: z.number(),
             stability: z.number(),
+            world: z
+              .object({
+                trust: z.number(),
+                fiscalSpace: z.number(),
+                coverage: z.number(),
+              })
+              .optional(),
           }),
         )
         .length(61),

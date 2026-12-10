@@ -36,20 +36,9 @@ export function conferencePath(id: string, step: ConferenceStep) {
 
 export function conferenceEntry(
   conference: Conference,
-  proceedings?: Proceedings,
+  _proceedings?: Proceedings,
 ) {
-  if (conference.guided) return conferencePath(conference.id, "meeting");
-  return conferencePath(
-    conference.id,
-    conference.phase === "Closed"
-      ? proceedings?.rehearsal
-        ? "report"
-        : "rehearsal"
-      : (conference.status === "upcoming" && !proceedings?.prepared) ||
-          canPrepareAgents(conference, proceedings)
-        ? "prepare"
-        : "meeting",
-  );
+  return conferencePath(conference.id, "meeting");
 }
 
 export function rehearseResolution(state: DemoState) {

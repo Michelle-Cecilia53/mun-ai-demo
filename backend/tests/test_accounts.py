@@ -183,3 +183,36 @@ def test_rate_limiter_enforces_bound():
     assert all(limiter.allow('address',limit=2) for _ in range(2))
     assert not limiter.allow('address',limit=2)
     assert limiter.allow('another-address',limit=2)
+
+
+def test_human_amendment_excludes_proposer_and_reopens_for_every_member(client, app):
+    register(client, "proposer@example.test")
+    conference = create(client, mode="human")
+    path = f'/api/v1/conferences/{conference["id"]}/amendments'
+    assert client.post(path, json={"text": "Add a joint flood alert protocol."}).status_code == 409
+    with (
+        TestClient(app, headers={"Origin": ORIGIN}) as voter1,
+        TestClient(app, headers={"Origin": ORIGIN}) as voter2,
+        TestClient(app, headers={"Origin": ORIGIN}) as late,
+    ):
+        for i, voter in enumerate((voter1, voter2)):
+            register(voter, f"voter{i}@example.test")
+            assert voter.post("/api/v1/conferences/join", json={"code": conference["joinCode"]}).status_code == 200
+        response = client.post(path, json={"text": "Add a joint flood alert protocol."})
+        assert response.status_code == 200
+        motion = response.json()["motion"]
+        assert motion["eligible"] == 2 and motion["is_proposer"] and not motion["can_vote"]
+        vote_path = f'{path}/{motion["id"]}/vote'
+        assert client.post(vote_path, json={"approve": True}).status_code == 403
+        assert voter1.get(path).json()["motion"]["can_vote"]
+        assert voter1.post(vote_path, json={"approve": True}).json()["motion"]["status"] == "pending"
+        assert voter1.post(vote_path, json={"approve": False}).json()["motion"]["in_favor"] == 1
+        register(late, "late@example.test")
+        assert late.get(path).status_code == 404
+        late.post("/api/v1/conferences/join", json={"code": conference["joinCode"]})
+        assert not late.get(path).json()["motion"]["can_vote"]
+        assert voter2.post(vote_path, json={"approve": True}).json()["motion"]["status"] == "accepted"
+        for delegate in (client, voter1, voter2):
+            result = delegate.get(path).json()
+            assert result["accepted"]["id"] == motion["id"]
+            assert delegate.get(f'/api/v1/conferences/{conference["id"]}').json()["phase"] == "Caucus"

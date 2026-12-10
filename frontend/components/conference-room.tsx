@@ -259,16 +259,20 @@ export function ConferenceRoom({
       .then((c) => {
         if (ignore) return;
         update((s) =>
-          activateConference(
-            {
-              ...s,
-              conferences: s.conferences.some((x) => x.id === c.id)
-                ? s.conferences.map((x) => (x.id === c.id ? c : x))
-                : [...s.conferences, c],
-            },
-            c.id,
-            tx,
-          ),
+          s.activeConferenceId === c.id &&
+          JSON.stringify(s.conferences.find((item) => item.id === c.id)) ===
+            JSON.stringify(c)
+            ? s
+            : activateConference(
+                {
+                  ...s,
+                  conferences: s.conferences.some((x) => x.id === c.id)
+                    ? s.conferences.map((x) => (x.id === c.id ? c : x))
+                    : [...s.conferences, c],
+                },
+                c.id,
+                tx,
+              ),
         );
         setCheckedId(c.id);
       })
@@ -604,8 +608,19 @@ export function ConferenceRoom({
         <p className="note" role="status">
           {tx("Loading conference…")}
         </p>
-      ) : conf.guided ? (
-        <GuidedMeeting key={conf.id} conference={conf} />
+      ) : shouldUseUnifiedRoom(conf, visibleStep) ? (
+        <GuidedMeeting
+          key={conf.id}
+          conference={conf}
+          preview={!conf.guided}
+          localWorkspace={!conf.guided}
+          previewSetup={{
+            firstCountry: conf.country,
+            secondCountry: conf.country === "KEN" ? "FRA" : "KEN",
+            firstModel: "rules",
+            secondModel: "rules",
+          }}
+        />
       ) : visibleStep !== "meeting" ? (
         <ConferenceFlow
           key={conf.id + visibleStep}
@@ -991,7 +1006,7 @@ export function ConferenceRoom({
                     </button>
                   )}
                 </div>
-                <details className="hearing-transcript">
+                <details className="hearing-transcript" open>
                   <summary className="debate-context">
                     {tx("Transcript")}{" "}
                     <span>
@@ -2176,4 +2191,8 @@ export function ConferenceRoom({
       )}
     </Shell>
   );
+}
+
+function shouldUseUnifiedRoom(conference: { guided?: boolean }, step: string) {
+  return Boolean(conference.guided) || step === "meeting";
 }

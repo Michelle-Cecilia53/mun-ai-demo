@@ -1,16 +1,19 @@
 "use client";
 import { useLocale } from "@/lib/i18n";
+import { PreviewFlag } from "./preview-flag";
 import type { Country } from "@/lib/types";
 export function Coalition({
   agents,
   selected,
   onSelect,
   round = 0,
+  focused = false,
 }: {
   agents: Country[];
   selected: string;
   onSelect: (id: string) => void;
   round?: number;
+  focused?: boolean;
 }) {
   const { tx, locale } = useLocale();
 
@@ -20,7 +23,7 @@ export function Coalition({
   }));
   return (
     <svg
-      viewBox="0 0 620 410"
+      viewBox={focused ? "105 8 410 394" : "0 0 620 410"}
       direction="ltr"
       className="coalition-map"
       role="group"
@@ -107,7 +110,7 @@ export function Coalition({
         textAnchor="middle"
         fill="#8aa09f"
         fontFamily="Arial"
-        fontSize="8"
+        fontSize="14"
         letterSpacing="2"
       >
         {tx("SHARED INTERESTS")}
@@ -124,7 +127,7 @@ export function Coalition({
           agents.reduce((v, a) => v + a.cooperation, 0) / agents.length +
             round * 0.15,
         )}
-        <tspan fontSize="10" fill="#829895">
+        <tspan fontSize="14" fill="#829895">
           {" "}
           / 100
         </tspan>
@@ -162,26 +165,24 @@ export function Coalition({
               strokeOpacity=".2"
             />
           )}
+          <foreignObject
+            x={positions[i].x - 23}
+            y={positions[i].y - 15}
+            width="46"
+            height="30"
+            pointerEvents="none"
+          >
+            <PreviewFlag country={a.id} />
+          </foreignObject>
           <text
             x={positions[i].x}
-            y={positions[i].y + 2}
+            y={positions[i].y + 26}
             textAnchor="middle"
             fill={a.id === selected ? "#7ed9d4" : "#e8e1d1"}
             fontFamily="Georgia"
-            fontSize="18"
+            fontSize="10"
           >
             {a.id}
-          </text>
-          <text
-            x={positions[i].x}
-            y={positions[i].y + 16}
-            textAnchor="middle"
-            fill="#82979e"
-            fontFamily="Arial"
-            fontSize="6"
-          >
-            {a.cooperation}
-            {tx("% COOPERATIVE")}
           </text>
         </g>
       ))}

@@ -53,6 +53,7 @@ export type SimPoint = {
   cooperation: number;
   baseline: number;
   stability: number;
+  world?: { trust: number; fiscalSpace: number; coverage: number };
 };
 export type Offer = {
   id: string;

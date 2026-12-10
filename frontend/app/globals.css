@@ -6145,3 +6145,18 @@ svg {
     display: none;
   }
 }
+
+.landing-lab-network {
+  min-width: 0;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .coalition-map line {
+    transition: stroke-opacity 240ms ease;
+  }
+
+  .coalition-map g circle {
+    transition: stroke 240ms ease, stroke-width 240ms ease;
+  }
+}

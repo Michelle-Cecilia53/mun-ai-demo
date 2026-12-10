@@ -203,12 +203,15 @@ export function useDemo() {
   if (!c) throw Error("Missing DemoProvider");
   return c;
 }
-export function useSimulation(running: boolean) {
+export function useSimulation(running: boolean, speed = 1, roundLimit = 60) {
   const { update } = useDemo();
   const { tx } = useLocale();
   useEffect(() => {
     if (!running) return;
-    const timer = setInterval(() => update((s) => stepSimulation(s, tx)), 1600);
+    const timer = setInterval(
+      () => update((s) => stepSimulation(s, tx, roundLimit)),
+      1600 / speed,
+    );
     return () => clearInterval(timer);
-  }, [running, update, tx]);
+  }, [running, speed, roundLimit, update, tx]);
 }

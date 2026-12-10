@@ -2,20 +2,29 @@
 import { useLocale } from "@/lib/i18n";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Brand, ArrowLink } from "@/components/ui";
-import { modes } from "@/lib/data";
+import { initialState, modes } from "@/lib/data";
 import { HeroGlobe } from "@/components/hero-globe";
+import { MeetingGuide } from "@/components/meeting-guide";
+import { PeaceDove } from "@/components/peace-dove";
+import { ChamberShowcase } from "@/components/chamber-showcase";
+import { Coalition } from "@/components/coalition";
+
+const labAgents = initialState().agents;
 const modeSummary = {
   human:
     "Create a meeting or join by invitation. Debate and voting practice are private to each account.",
   practice: "Practice speaking and negotiating with simulated delegates.",
-  research: "Adjust delegate parameters, run scenarios and compare results.",
+  research: "Watch AI delegates debate and vote.",
 };
 
 export default function Landing() {
-  const { tx } = useLocale();
+  const { tx, locale } = useLocale();
+  const zh = locale === "zh-CN";
 
+  const [selectedAgent, setSelectedAgent] = useState(labAgents[0].id);
+  const [guideRequest, setGuideRequest] = useState(0);
   const landingRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -49,6 +58,11 @@ export default function Landing() {
 
   return (
     <main className="landing" ref={landingRef}>
+      <MeetingGuide home requested={guideRequest} />
+      <PeaceDove
+        notes=""
+        onOpenGuide={() => setGuideRequest((count) => count + 1)}
+      />
       <section className="landing-dark">
         <div className="hero">
           <div className="hero-art" aria-hidden="true">
@@ -65,7 +79,10 @@ export default function Landing() {
               <ArrowLink href="/conference-preview" className="ivory">
                 {tx("Try the interactive chamber")}
               </ArrowLink>
-              <Link className="text-link light" href="/dashboard?mode=practice">
+              <Link
+                className="text-link light"
+                href="/conference-preview?mode=practice&start=1"
+              >
                 {tx("Start practicing")}
                 <ArrowRight size={16} />
               </Link>
@@ -80,14 +97,18 @@ export default function Landing() {
         <div className="experience-index">
           {modes.map((mode, i) => (
             <Link
-              href={`/dashboard?mode=${mode.id}`}
+              href={`/conference-preview?mode=${mode.id}&start=1`}
               key={mode.id}
               data-landing-reveal="right"
             >
               <span>0{i + 1}</span>
               <div>
                 <h3>{tx(mode.label)}</h3>
-                <p>{tx(modeSummary[mode.id])}</p>
+                <p>
+                  {zh && mode.id === "research"
+                    ? "观看 AI 代表辩论和表决。"
+                    : tx(modeSummary[mode.id])}
+                </p>
               </div>
               <ArrowRight size={25} />
             </Link>
@@ -98,22 +119,60 @@ export default function Landing() {
         <div className="preview-heading" data-landing-reveal="up">
           <h2>{tx("Inside the chamber")}</h2>
           <p>
-            {tx("Try raising your hand, speaking and voting without signing in.")}
+            {tx(
+              "Try raising your hand, speaking and voting without signing in.",
+            )}
           </p>
           <Link className="button navy" href="/conference-preview">
             {tx("Try the interactive chamber")}
             <ArrowRight size={16} />
           </Link>
         </div>
-        <div className="chamber-video" data-landing-reveal="up">
-          <video
-            controls
-            playsInline
-            preload="metadata"
-            aria-label={tx("Conference demo")}
-            src={`${process.env.NEXT_PUBLIC_DEMO_BASE ?? ""}/videos/conference-demo.webm`}
-          />
+        <ChamberShowcase />
+      </section>
+      <section className="landing-preview" id="simulation-lab">
+        <div className="preview-heading" data-landing-reveal="up">
+          <h2>{tx("Simulation lab")}</h2>
+          <p>
+            {tx(
+              "Adjust delegate parameters, run scenarios and compare results.",
+            )}
+          </p>
+          <Link className="button navy" href="/lab">
+            {zh ? "进入模拟实验室" : "Open simulation lab"}
+            <ArrowRight size={16} />
+          </Link>
         </div>
+        <figure
+          className="network-canvas landing-lab-network"
+          data-landing-reveal="up"
+        >
+          <div className="network-topline">
+            <span>
+              {zh ? "代表团利益关系网" : "Delegation interests network"}
+            </span>
+          </div>
+          <div className="network-legend">
+            <span>
+              <i />
+              {tx("Shared priorities")}
+            </span>
+            <span>
+              <i />
+              {tx("Conditional alignment")}
+            </span>
+          </div>
+          <Coalition
+            agents={labAgents}
+            selected={selectedAgent}
+            onSelect={setSelectedAgent}
+          />
+          <figcaption className="network-bottom">
+            {zh
+              ? "点击代表团，高亮它的利益关系。"
+              : "Select a delegation to highlight its relationships."}
+          </figcaption>
+        </figure>
       </section>
       <footer className="marketing-footer">
         <Brand />

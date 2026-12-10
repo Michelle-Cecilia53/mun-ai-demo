@@ -188,23 +188,19 @@ export function demoRequest<T>(path: string, options: RequestInit): T {
   if (action === "delegate/assist")
     return {
       mode: "demo",
-      text:
-        conference.mode === "practice"
-          ? "练习对手：请说明你的方案如何执行，以及如何验证它有效。"
-          : {
-              Opening: "梳理议题背景、利益相关方和待核实的资料。",
-              "Moderated debate":
-                "发言大纲：陈述立场、列出依据、提出一项行动。",
-              Caucus:
-                body.stance === "support"
-                  ? "指出支持的条款及其作用。"
-                  : body.stance === "oppose"
-                    ? "解释难以执行的条款并提出替代方案。"
-                    : "追问资金来源、期限和监督方式。",
-              Drafting: "建议条款：明确责任、执行期限及进展审查机制。",
-              Voting: "比较方案的收益、代价和执行条件。",
-              Closed: "回顾争议焦点与后续可推进的共识。",
-            }[conference.phase],
+      text: {
+        Opening: "梳理议题背景、利益相关方和待核实的资料。",
+        "Moderated debate": "发言大纲：陈述立场、列出依据、提出一项行动。",
+        Caucus:
+          body.stance === "support"
+            ? "指出支持的条款及其作用。"
+            : body.stance === "oppose"
+              ? "解释难以执行的条款并提出替代方案。"
+              : "追问资金来源、期限和监督方式。",
+        Drafting: "建议条款：明确责任、执行期限及进展审查机制。",
+        Voting: "比较方案的收益、代价和执行条件。",
+        Closed: "回顾争议焦点与后续可推进的共识。",
+      }[conference.phase],
     } as T;
   if (action === "delegate" || action.startsWith("delegate/"))
     return delegateRequest(conference, action, method, body) as T;

@@ -2,13 +2,15 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { shareResolutionWithLab } from "@/lib/draft-lab";
 import {
   ArrowRight,
   ArrowUpRight,
   Check,
   Clock3,
   Hand,
+  Folder,
   Landmark,
   Radio,
 } from "lucide-react";
@@ -18,11 +20,18 @@ import { useLocale } from "@/lib/i18n";
 import { downloadFile } from "@/lib/repository";
 import { saveDemoConference } from "@/lib/conference-history";
 import { useDemo } from "@/lib/store";
+import { useOnlineAmendments } from "@/lib/online-amendments";
+import { useAuth } from "@/lib/auth";
 import { delegatePortrait } from "@/lib/avatar";
 import { AvatarPortrait } from "./avatar-portrait";
 import type { Conference } from "@/lib/types";
+import { PreviewFlag } from "./preview-flag";
+import { CountryBriefs } from "./country-briefs";
+import { PreparationDossier } from "./preparation-dossier";
+import { MeetingGuide } from "./meeting-guide";
 import { LiveCaptions } from "./live-captions";
 import { Nation } from "./ui";
+import { DraftProjection } from "./draft-projection";
 
 type Stage = "lobby" | "opening" | "debate" | "vote" | "review";
 type Vote = "favor" | "against" | "abstain";
@@ -78,6 +87,8 @@ type Room = {
   draft: string;
   my_vote: Vote | null;
   vote_count: number;
+  amendment_ends?: number;
+  ballot_ends?: number;
   review: {
     adopted: boolean;
     counts: Record<Vote, number>;
@@ -151,15 +162,6 @@ function TypedStatement({ text }: { text: string }) {
       <span aria-hidden="true" data-typing={length < characters.length}>
         {characters.slice(0, length).join("")}
       </span>
-    </span>
-  );
-}
-
-function PreviewFlag({ country }: { country: string }) {
-  const hasFlag = ["FRA", "KEN", "BRA", "IND", "CHN", "USA"].includes(country);
-  return (
-    <span className="preview-flag" data-country={country} aria-hidden="true">
-      {hasFlag ? <i /> : country}
     </span>
   );
 }
@@ -242,48 +244,122 @@ export function GuidedMeetingPreview() {
       : "practice";
   const zh = locale === "zh-CN";
   const designSample = mode === "human" && params.get("design") === "1";
+  const quickStart = params.get("start") === "1";
+  const liveMatch =
+    quickStart &&
+    mode === "human" &&
+    process.env.NEXT_PUBLIC_STATIC_DEMO !== "1";
   return (
     <main className="guided-preview-page">
-      <PreviewSession
-        key={mode + locale + designSample}
-        designSample={designSample}
-        conference={{
-          id: "chamber-preview",
-          mode,
-          country: "FRA",
-          phase: "Moderated debate",
-          status: "active",
-          title: zh
-            ? "沿海城市气候适应会议"
-            : "Climate adaptation in coastal cities",
-          agenda: zh
-            ? "联合议题 · 区域洪涝预警与信息共享"
-            : "Agenda · Regional flood alerts and shared reporting",
-          committee: "General Assembly",
-        }}
-      />
+      {liveMatch ? (
+        <DirectMatch />
+      ) : (
+        <PreviewSession
+          quickStart={quickStart}
+          key={mode + locale + designSample}
+          designSample={designSample}
+          conference={{
+            id: "chamber-preview",
+            mode,
+            country: "FRA",
+            phase: "Moderated debate",
+            status: "active",
+            title: zh
+              ? "沿海城市气候适应会议"
+              : "Climate adaptation in coastal cities",
+            agenda: zh
+              ? "联合议题 · 区域洪涝预警与信息共享"
+              : "Agenda · Regional flood alerts and shared reporting",
+            committee: "General Assembly",
+          }}
+        />
+      )}
     </main>
+  );
+}
+
+function DirectMatch() {
+  const { status } = useAuth();
+  const { tx } = useLocale();
+  const router = useRouter();
+  const [error, setError] = useState("");
+  const inFlight = useRef(false);
+  const returnPath = "/conference-preview?mode=human&start=1";
+
+  useEffect(() => {
+    if (status !== "authenticated" || inFlight.current || error) return;
+    inFlight.current = true;
+    void api<{ id: string }>("/match", { method: "POST", body: "{}" })
+      .then(({ id }) =>
+        router.replace(`/conference?id=${encodeURIComponent(id)}&tab=meeting`),
+      )
+      .catch((failure) => {
+        inFlight.current = false;
+        setError(authError(failure));
+      });
+  }, [status, error, router]);
+
+  return (
+    <section className="guided-panel guided-room">
+      <h1>{tx("Quick match")}</h1>
+      {error ? (
+        <>
+          <p role="alert">{tx(error)}</p>
+          <button
+            type="button"
+            className="button navy"
+            onClick={() => setError("")}
+          >
+            {tx("Start matching")}
+          </button>
+        </>
+      ) : status === "unauthenticated" ? (
+        <Link
+          className="button navy"
+          href={`/login?next=${encodeURIComponent(returnPath)}`}
+        >
+          {tx("Log in")}
+        </Link>
+      ) : (
+        <p role="status">
+          {tx(
+            status === "unavailable"
+              ? "Online matching requires the connected meeting server."
+              : "Finding a match…",
+          )}
+        </p>
+      )}
+    </section>
   );
 }
 
 function PreviewSession({
   conference,
   designSample,
+  quickStart,
 }: {
   conference: Conference;
+  quickStart: boolean;
   designSample: boolean;
 }) {
   const { tx, locale } = useLocale();
   const [setup, setSetup] = useState(defaultPreviewSetup);
   const [started, setStarted] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
   if (started) {
     return (
-      <GuidedMeeting
-        preview
-        previewSetup={setup}
-        onPrepare={() => setStarted(false)}
-        conference={{ ...conference, country: setup.firstCountry }}
-      />
+      <>
+        {quickStart && conference.mode === "human" && (
+          <p className="guided-panel">公开演示 · 其他席位由系统模拟</p>
+        )}
+        <GuidedMeeting
+          preview
+          previewSetup={setup}
+          onPrepare={() => setStarted(false)}
+          conference={{ ...conference, country: setup.firstCountry }}
+        />
+      </>
     );
   }
 
@@ -370,7 +446,11 @@ function PreviewSession({
                 {chooseCountry}
               </span>
             </label>
-            <button type="submit" className="meeting-design-solo">
+            <button
+              type="submit"
+              className="meeting-design-solo"
+              disabled={!hydrated}
+            >
               {tx("Start solo demo")}
               <ArrowRight size={18} aria-hidden="true" />
             </button>
@@ -389,14 +469,31 @@ function PreviewSession({
             {conference.title} · {conference.agenda}
           </p>
         </div>
-        <Link className="button" href={`/dashboard?mode=${conference.mode}`}>
-          {tx(
-            spectator
-              ? "Open AI research workspace"
-              : "Open conference workspace",
-          )}
+        <Link
+          className="button"
+          href={spectator ? "/lab" : "/conference-history"}
+        >
+          {tx(spectator ? "Open AI research workspace" : "Conference history")}
         </Link>
       </header>
+      <nav className="guided-actions" aria-label="会议模式">
+        {(
+          [
+            ["human", "真人 × 真人"],
+            ["practice", "真人 × AI"],
+            ["research", "AI × AI"],
+          ] as const
+        ).map(([mode, label]) => (
+          <Link
+            className={`button${conference.mode === mode ? " navy" : ""}`}
+            key={mode}
+            aria-current={conference.mode === mode ? "page" : undefined}
+            href={`/conference-preview?mode=${mode}`}
+          >
+            {label}
+          </Link>
+        ))}
+      </nav>
       {!hasAI && (
         <section
           className="preview-online-actions"
@@ -494,7 +591,7 @@ function PreviewSession({
               )}
             </p>
           )}
-          <button className="button navy" type="submit">
+          <button className="button navy" type="submit" disabled={!hydrated}>
             {tx(hasAI ? "Start meeting" : "Start solo demo")}
           </button>
         </div>
@@ -502,6 +599,10 @@ function PreviewSession({
     </div>
   );
 }
+
+const amendmentSeconds = 90;
+const ballotSeconds = 30;
+const ballotWarningSeconds = 10;
 
 function previewRoom(
   stage: Stage,
@@ -574,6 +675,7 @@ function previewRoom(
       : "Draft resolution on shared flood alerts\n\nThe participating delegations discussed coastal flood risks and proposed sharing water-level data, launching a warning pilot and publishing progress.\n\n1. Set up a regional warning pilot with an agreed reporting cadence, alert thresholds and named contacts.\n2. Prioritize technical support for cities with fewer resources.\n3. Publish a six-month review of response times, coverage and data completeness.",
     my_vote: null,
     vote_count: stage === "review" ? seats.length : 0,
+    amendment_ends: stage === "vote" ? now + amendmentSeconds : undefined,
     review:
       stage === "review"
         ? {
@@ -640,7 +742,7 @@ function spectatorTimeline(start: number, zh: boolean, setup: PreviewSetup) {
   });
   return [
     ...turns,
-    { ends: debateEnds + 7, room: { ...vote, statements } },
+    { ends: debateEnds + 18, room: { ...vote, statements } },
     {
       ends: Infinity,
       room: {
@@ -665,27 +767,41 @@ export function GuidedMeeting({
   preview = false,
   previewSetup = defaultPreviewSetup,
   onPrepare,
+  localWorkspace = false,
 }: {
   conference: Conference;
   preview?: boolean;
   previewSetup?: PreviewSetup;
   onPrepare?: () => void;
+  localWorkspace?: boolean;
 }) {
   const { tx, locale } = useLocale();
   const { update } = useDemo();
+  const router = useRouter();
+  const { user } = useAuth();
+  const roomKey =
+    localWorkspace && user ? `mun-guided-room:${user.id}:${conference.id}` : "";
   const endpoint = `/conferences/${encodeURIComponent(conference.id)}/room`;
   const zh = locale === "zh-CN";
   const spectator = preview && conference.mode === "research";
   const [interactiveRoom, setRoom] = useState<Room | undefined>(() =>
-    preview && !spectator
-      ? previewRoom("opening", conference.mode, zh, 1000, previewSetup)
+    preview
+      ? previewRoom(
+          "lobby",
+          conference.mode,
+          zh,
+          1000,
+          localWorkspace
+            ? { ...previewSetup, firstCountry: conference.country }
+            : previewSetup,
+        )
       : undefined,
   );
   const [now, setNow] = useState(() => (preview ? 1000 : Date.now() / 1000));
-  const [spectatorStart, setSpectatorStart] = useState(1000);
+  const [spectatorStart, setSpectatorStart] = useState<number>();
   const timeline = useMemo(
     () =>
-      spectator
+      spectator && spectatorStart !== undefined
         ? spectatorTimeline(spectatorStart, zh, previewSetup)
         : undefined,
     [spectator, spectatorStart, zh, previewSetup],
@@ -696,6 +812,7 @@ export function GuidedMeeting({
   useEffect(() => {
     if (
       !preview ||
+      localWorkspace ||
       !room?.review ||
       (!spectator && !room.my_vote) ||
       savedReview.current === room.review
@@ -724,6 +841,7 @@ export function GuidedMeeting({
     conference.mode,
     conference.title,
     preview,
+    localWorkspace,
     previewSetup,
     room,
     spectator,
@@ -734,6 +852,319 @@ export function GuidedMeeting({
   const [error, setError] = useState("");
   const [cooperation, setCooperation] = useState<number>();
   const [copyState, setCopyState] = useState(false);
+  const [stageClock, setStageClock] = useState<{
+    stage: Stage;
+    started: number;
+    elapsed: Partial<Record<Stage, number>>;
+  }>();
+  const [sessionStart, setSessionStart] = useState(now);
+  const [localLoaded, setLocalLoaded] = useState(false);
+  const [resumeClock, setResumeClock] = useState(1000);
+  const [guideRequest, setGuideRequest] = useState(0);
+  const openGuide = () => setGuideRequest((request) => request + 1);
+  const [doveSuggestion, setDoveSuggestion] = useState<{ text: string }>();
+  const onlineHuman =
+    conference.mode === "human" &&
+    (localWorkspace || !preview) &&
+    process.env.NEXT_PUBLIC_STATIC_DEMO !== "1";
+  const online = useOnlineAmendments(conference.id, onlineHuman);
+  const onlineMotion = online.ballot?.motion;
+  const onlineVoteDialog = useRef<HTMLDialogElement>(null);
+  const [appliedMotion, setAppliedMotion] = useState("");
+  const [dismissedMotion, setDismissedMotion] = useState("");
+  const [preparationNotes, setPreparationNotes] = useState("");
+  const [loadedDossierKey, setLoadedDossierKey] = useState("");
+  const dossierKey =
+    conference.mode === "human" && !roomKey
+      ? `mun-dossier:${user?.id ?? "guest"}:${conference.id}`
+      : "";
+  useEffect(() => {
+    if (!dossierKey) return;
+    try {
+      setPreparationNotes(localStorage.getItem(dossierKey) ?? "");
+    } catch {}
+    setLoadedDossierKey(dossierKey);
+  }, [dossierKey]);
+  useEffect(() => {
+    if (!dossierKey || loadedDossierKey !== dossierKey) return;
+    try {
+      localStorage.setItem(dossierKey, preparationNotes);
+    } catch {}
+  }, [dossierKey, loadedDossierKey, preparationNotes]);
+  const [pendingStage, setPendingStage] = useState<Stage>();
+  const stageDialog = useRef<HTMLDialogElement>(null);
+  const stageSnapshots = useRef<
+    Partial<Record<Stage, { room: Room; left: number }>>
+  >({});
+  const [draftNotes, setDraftNotes] = useState<string>();
+  const [amendment, setAmendment] = useState("");
+  const amendmentDialog = useRef<HTMLDialogElement>(null);
+  const ballotButton = useRef<HTMLButtonElement>(null);
+  const [topic, setTopic] = useState("");
+  const [reviewNotice, setReviewNotice] = useState("");
+  const [finalCommentary, setFinalCommentary] = useState("");
+  const [finalError, setFinalError] = useState("");
+  const [finalBusy, setFinalBusy] = useState(false);
+
+  useEffect(() => {
+    if (!roomKey) return;
+    try {
+      const raw = localStorage.getItem(roomKey);
+      if (raw) {
+        const saved = JSON.parse(raw) as {
+          room?: Room;
+          now?: number;
+          draftNotes?: string;
+          preparationNotes?: string;
+          appliedMotion?: string;
+          stageClock?: typeof stageClock;
+          snapshots?: typeof stageSnapshots.current;
+          sessionStart?: number;
+          topic?: string;
+        };
+        if (
+          saved.room &&
+          Array.isArray(saved.room.seats) &&
+          Number.isFinite(saved.now)
+        ) {
+          setRoom(saved.room);
+          setNow(saved.now!);
+          setResumeClock(saved.now!);
+          setDraftNotes(saved.draftNotes);
+          setPreparationNotes(saved.preparationNotes ?? "");
+          setAppliedMotion(saved.appliedMotion ?? "");
+          setStageClock(saved.stageClock);
+          stageSnapshots.current = saved.snapshots ?? {};
+          setSessionStart(saved.sessionStart ?? saved.now!);
+          setTopic(saved.topic ?? "");
+        }
+      }
+    } catch {
+      /* The local meeting is usable without storage. */
+    }
+    setLocalLoaded(true);
+  }, [roomKey]);
+  useEffect(() => {
+    if (!roomKey || !localLoaded || !interactiveRoom) return;
+    try {
+      localStorage.setItem(
+        roomKey,
+        JSON.stringify({
+          room: interactiveRoom,
+          now,
+          draftNotes,
+          preparationNotes,
+          appliedMotion,
+          stageClock,
+          snapshots: stageSnapshots.current,
+          sessionStart,
+          topic,
+        }),
+      );
+    } catch {
+      /* Stay usable when browser storage is unavailable. */
+    }
+  }, [
+    roomKey,
+    localLoaded,
+    interactiveRoom,
+    draftNotes,
+    preparationNotes,
+    appliedMotion,
+    stageClock,
+    sessionStart,
+    topic,
+    Math.floor(now),
+  ]);
+
+  useEffect(() => {
+    const dialog = onlineVoteDialog.current;
+    if (!dialog) return;
+    if (onlineMotion?.can_vote && onlineMotion.id !== dismissedMotion) {
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) dialog.close();
+  }, [onlineMotion, dismissedMotion, Boolean(room)]);
+
+  useEffect(() => {
+    const accepted = online.ballot?.accepted;
+    if (
+      !accepted ||
+      !room ||
+      (roomKey && !localLoaded) ||
+      appliedMotion === accepted.id
+    )
+      return;
+    setAppliedMotion(accepted.id);
+    // An old result already seen in another browsing session must not rewind the meeting.
+    if (
+      (online.ballot?.server_now ?? accepted.resolved_at) -
+        accepted.resolved_at >
+        120 &&
+      room.stage !== "vote"
+    )
+      return;
+    const elapsed = Math.max(
+      0,
+      (online.ballot?.server_now ?? accepted.resolved_at) -
+        accepted.resolved_at,
+    );
+    const reopened = previewRoom(
+      "debate",
+      conference.mode,
+      zh,
+      now - elapsed,
+      previewSetup,
+    );
+    setTopic(`修订动议：${accepted.text}`);
+    setReviewNotice("");
+    amendmentDialog.current?.close();
+    setStageClock((clock) => ({
+      stage: "debate",
+      started: now - elapsed,
+      elapsed: { ...clock?.elapsed, debate: 0 },
+    }));
+    setRoom({
+      ...room,
+      stage: "debate",
+      turn: null,
+      debate_ends: reopened.debate_ends,
+      end_agreements: [],
+      end_reason: undefined,
+      review: null,
+      my_vote: null,
+      vote_count: 0,
+      amendment_ends: undefined,
+      ballot_ends: undefined,
+    });
+  }, [
+    online.ballot,
+    room,
+    appliedMotion,
+    roomKey,
+    localLoaded,
+    conference.mode,
+    zh,
+    now,
+    previewSetup,
+  ]);
+
+  function openBallot(current: Room, started: number) {
+    amendmentDialog.current?.close();
+    setRoom({
+      ...current,
+      ballot_ends: started + ballotSeconds,
+      vote_count: current.seats.length - 1,
+    });
+  }
+
+  async function submitAmendment(current: Room) {
+    if (onlineHuman) {
+      if (await online.propose(amendment.trim())) {
+        setAmendment("");
+        amendmentDialog.current?.close();
+      }
+      return;
+    }
+    amendmentDialog.current?.close();
+    if (current.ballot_ends || now >= (current.amendment_ends ?? Infinity))
+      return;
+    const eligible = current.seats.filter((seat) => seat.id !== current.me);
+    const yes = eligible.filter(
+      (_, index) => current.ai_cooperation >= 60 + index * 5,
+    ).length;
+    const tally = `其他代表：${yes} / ${eligible.length} 票赞成重开辩论。`;
+    if (yes * 2 <= eligible.length) {
+      setReviewNotice(`${tally} 未过半，继续审阅草案。`);
+      return;
+    }
+    setReviewNotice(`${tally} 动议通过。`);
+    setTopic(`${tally} 修订动议：${amendment.trim()}`);
+    setAmendment("");
+    setRoom({
+      ...previewRoom("debate", conference.mode, zh, now, previewSetup),
+      ai_cooperation: current.ai_cooperation,
+      draft: draftNotes ?? current.draft,
+      statements: current.statements,
+      seats: current.seats,
+      end_reason: undefined,
+    });
+  }
+
+  function finishBallot(current: Room, choice: Vote) {
+    const counts = { favor: current.seats.length - 1, against: 0, abstain: 0 };
+    counts[choice] += 1;
+    const result = previewRoom(
+      "review",
+      conference.mode,
+      zh,
+      now,
+      previewSetup,
+    );
+    if (!result.review) return;
+    setRoom({
+      ...current,
+      stage: "review",
+      my_vote: choice,
+      vote_count: current.seats.length,
+      draft: draftNotes ?? current.draft,
+      review: {
+        ...result.review,
+        adopted: counts.favor * 3 > current.seats.length * 2,
+        counts,
+        delegations: current.seats.map((seat) => {
+          const speeches = current.statements.filter(
+            (row) => row.speaker === seat.id,
+          );
+          return {
+            id: seat.id,
+            opening: speeches.some((row) => row.stage === "opening"),
+            debate_turns: speeches.filter((row) => row.stage === "debate")
+              .length,
+            excerpt: speeches.at(-1)?.text ?? "",
+          };
+        }),
+      },
+    });
+  }
+
+  useEffect(() => {
+    if (!preview || spectator || !room || room.stage !== "vote" || room.my_vote)
+      return;
+    if (room.ballot_ends !== undefined) {
+      if (now >= room.ballot_ends) {
+        setReviewNotice("投票时间已到，你的席位已记为弃权。");
+        finishBallot(room, "abstain");
+      }
+      return;
+    }
+    const reviewDeadline =
+      room.amendment_ends ?? room.server_now + amendmentSeconds;
+    if (
+      now >= reviewDeadline &&
+      onlineMotion?.status !== "pending" &&
+      (!online.ballot?.accepted || online.ballot.accepted.id === appliedMotion)
+    ) {
+      setReviewNotice("草案审阅时间已到，现进入正式表决。");
+      openBallot(room, reviewDeadline);
+    }
+  }, [
+    now,
+    room,
+    preview,
+    spectator,
+    onlineMotion?.status,
+    online.ballot?.accepted,
+    appliedMotion,
+  ]);
+
+  useEffect(() => {
+    if (room?.stage === "vote" && room.ballot_ends) {
+      ballotButton.current?.focus({ preventScroll: true });
+      ballotButton.current
+        ?.closest("section")
+        ?.scrollIntoView({ block: "center" });
+    }
+  }, [room?.stage, room?.ballot_ends]);
 
   function accept(value: Room) {
     setRoom((previous) =>
@@ -747,7 +1178,7 @@ export function GuidedMeeting({
     if (preview) {
       const started = Date.now();
       const timer = window.setInterval(
-        () => setNow(1000 + (Date.now() - started) / 1000),
+        () => setNow(resumeClock + (Date.now() - started) / 1000),
         250,
       );
       return () => window.clearInterval(timer);
@@ -770,9 +1201,23 @@ export function GuidedMeeting({
       window.clearTimeout(timer);
       window.clearInterval(clockTimer);
     };
-  }, [endpoint, preview]);
+  }, [endpoint, preview, resumeClock]);
 
   const stage = room?.stage;
+  useLayoutEffect(() => {
+    setDoveSuggestion(undefined);
+  }, [stage, room?.ballot_ends]);
+  useEffect(() => {
+    if (!stage) return;
+    setStageClock((previous) => {
+      if (previous?.stage === stage) return previous;
+      const elapsed = { ...previous?.elapsed };
+      if (previous)
+        elapsed[previous.stage] =
+          (elapsed[previous.stage] ?? 0) + Math.max(0, now - previous.started);
+      return { stage, started: now, elapsed };
+    });
+  }, [stage]);
   useEffect(() => {
     if (!stage || preview) return;
     const phase =
@@ -804,14 +1249,97 @@ export function GuidedMeeting({
     });
   }, [stage, conference.id, update, preview]);
 
+  function jumpStage(target: Stage, restart: boolean) {
+    if (
+      !room ||
+      target === room.stage ||
+      conference.mode === "human" ||
+      !preview
+    )
+      return;
+    const current = room.stage;
+    const accumulated = {
+      ...stageClock?.elapsed,
+      [current]:
+        (stageClock?.elapsed[current] ?? 0) +
+        Math.max(0, now - (stageClock?.started ?? now)),
+    };
+    const carriedTime = restart ? 0 : (accumulated[target] ?? 0);
+    stageSnapshots.current[current] = { room, left: now };
+    setStageClock({
+      stage: target,
+      started: now,
+      elapsed: { ...accumulated, [target]: carriedTime },
+    });
+    setCooperation(undefined);
+    setAmendment("");
+    setReviewNotice("");
+    if (spectator) {
+      const offsets = {
+        lobby: 0,
+        opening: 0,
+        debate: 24,
+        vote: 48,
+        review: 66,
+      };
+      const lengths = {
+        lobby: Infinity,
+        opening: 24,
+        debate: 24,
+        vote: 18,
+        review: Infinity,
+      };
+      setSpectatorStart(
+        target === "lobby"
+          ? undefined
+          : now -
+              offsets[target] -
+              Math.min(carriedTime, lengths[target] - 0.5),
+      );
+      return;
+    }
+    const saved = restart ? undefined : stageSnapshots.current[target];
+    const next = previewRoom(target, conference.mode, zh, now, previewSetup);
+    const shift = saved ? now - saved.left : -carriedTime;
+    const source = saved?.room ?? next;
+    setRoom({
+      ...source,
+      statements: room.statements,
+      seats: room.seats,
+      draft: room.draft,
+      ai_cooperation: room.ai_cooperation,
+      turn: source.turn && {
+        ...source.turn,
+        deadline: source.turn.deadline + shift,
+      },
+      debate_ends:
+        source.debate_ends === null ? null : source.debate_ends + shift,
+      amendment_ends:
+        source.amendment_ends === undefined
+          ? undefined
+          : source.amendment_ends + shift,
+      ballot_ends:
+        source.ballot_ends === undefined
+          ? undefined
+          : source.ballot_ends + shift,
+    });
+  }
+
   async function act(
     action: string,
     options: Record<string, string | number> = {},
   ) {
     if (busy || connection) return;
     if (preview && room) {
-      if (action === "start")
-        setRoom(previewRoom("opening", conference.mode, zh, now, previewSetup));
+      if (action === "start") {
+        if (spectator) setSpectatorStart(now);
+        else
+          setRoom({
+            ...previewRoom("opening", conference.mode, zh, now, previewSetup),
+            ai_cooperation: room.ai_cooperation,
+            seats: room.seats,
+          });
+      }
       if (action === "setup") {
         setRoom({ ...room, ai_cooperation: Number(options.cooperation) });
         setCooperation(undefined);
@@ -833,6 +1361,9 @@ export function GuidedMeeting({
           now,
           previewSetup,
         );
+        next.draft = room.draft;
+        next.ai_cooperation = room.ai_cooperation;
+        next.seats = room.seats;
         if (conference.mode === "practice") {
           const previousId = room.statements.at(-1)?.id ?? 0;
           const response = next.statements[0];
@@ -852,37 +1383,35 @@ export function GuidedMeeting({
           setRoom(next);
           return;
         }
+        next.statements = [...room.statements];
         if (action === "statement")
           next.statements.push({
-            id: 4,
+            id: (room.statements.at(-1)?.id ?? 0) + 1,
             speaker: room.me,
             stage: room.stage === "opening" ? "opening" : "debate",
             text: String(options.text),
           });
         setRoom(next);
       }
-      if (action === "end")
+      if (action === "end") {
+        setReviewNotice("");
         setRoom({
-          ...previewRoom("vote", conference.mode, zh, now, previewSetup),
-          statements: room.statements,
+          ...room,
+          stage: "vote",
+          turn: null,
+          queue: [],
+          debate_ends: null,
+          end_reason: "unanimous",
+          amendment_ends: now + amendmentSeconds,
+          ballot_ends: undefined,
+          vote_count: 0,
+          draft: draftNotes ?? room.draft,
         });
-      if (action === "vote") {
-        const result = previewRoom(
-          "review",
-          conference.mode,
-          zh,
-          now,
-          previewSetup,
-        );
-        result.my_vote = options.choice as Vote;
-        result.statements = room.statements;
-        if (result.review && options.choice !== "favor") {
-          result.review.counts.favor -= 1;
-          result.review.counts[options.choice as Vote] += 1;
-          result.review.adopted =
-            result.review.counts.favor * 3 > result.seats.length * 2;
-        }
-        setRoom(result);
+      }
+      if (action === "vote" && room.stage === "vote" && room.ballot_ends) {
+        const expired = now >= room.ballot_ends;
+        if (expired) setReviewNotice("投票时间已到，你的席位已记为弃权。");
+        finishBallot(room, expired ? "abstain" : (options.choice as Vote));
       }
       return;
     }
@@ -938,10 +1467,70 @@ export function GuidedMeeting({
     const country = countries.find(({ id }) => id === seat.country);
     return tx(country?.name ?? seat.country);
   };
+  const reviews = room.seats.map((seat) => {
+    const statements = room.statements.filter(
+      (speech) => speech.speaker === seat.id,
+    );
+    const opening = statements.filter(
+      (speech) => speech.stage === "opening",
+    ).length;
+    const debate = statements.length - opening;
+    return {
+      id: seat.id,
+      name: seatName(seat),
+      opening,
+      debate,
+      takeaway: statements
+        .at(-1)
+        ?.text.match(/^[^。！？.!?\n]+[。！？.!?]?/)?.[0]
+        .slice(0, 160),
+      excerpts: statements.slice(-3).map((speech) => speech.text.slice(0, 260)),
+      suggestion: !statements.length
+        ? "本场没有可供点评的发言。下次可以先提交一条开场立场。"
+        : !opening
+          ? "已参与辩论。下次也可以在立论阶段先交代代表团的基本立场。"
+          : !debate
+            ? "已完成立论。下次可以在自由辩论中引用上一位代表的具体论点并回应。"
+            : "既提出了开场立场，也参与了自由辩论。可进一步说明提案的责任主体、执行期限与评估指标。",
+    };
+  });
+  const canGenerateCommentary =
+    (!preview || localWorkspace) && process.env.NEXT_PUBLIC_STATIC_DEMO !== "1";
+
+  async function generateFinalCommentary() {
+    setFinalBusy(true);
+    setFinalError("");
+    try {
+      const result = await api<{ mode: "demo" | "live"; text: string }>(
+        `/conferences/${encodeURIComponent(conference.id)}/delegate/assist`,
+        {
+          method: "POST",
+          body: JSON.stringify({
+            purpose: "meeting_review",
+            phase: "Closed",
+            language: locale,
+            notes: JSON.stringify(
+              reviews.map(({ name, opening, debate, excerpts }) => ({
+                name,
+                opening,
+                debate,
+                excerpts: excerpts.slice(-2).map((text) => text.slice(0, 160)),
+              })),
+            ).slice(0, 6000),
+          }),
+        },
+      );
+      setFinalCommentary(result.text);
+    } catch (error) {
+      setFinalError(tx(authError(error)));
+    } finally {
+      setFinalBusy(false);
+    }
+  }
   const position = (id: string) => room.queue.indexOf(id);
   const onFloor = room.stage === "opening" || room.stage === "debate";
-  const chamberPreview = preview && onFloor;
-  const last = chamberPreview
+  const chamberOnFloor = onFloor;
+  const last = chamberOnFloor
     ? room.statements
         .filter((statement) => statement.speaker === speaker?.id)
         .at(-1)
@@ -949,6 +1538,15 @@ export function GuidedMeeting({
   const typedSpeech =
     conference.mode === "practice" && ai && last?.speaker === ai.id;
   const disabled = busy || connection;
+  const localVoting = preview && room.stage === "vote" && !spectator;
+  const awaitingAmendments = localVoting && !room.ballot_ends;
+  const ballotRemaining = room.ballot_ends
+    ? Math.max(0, Math.ceil(room.ballot_ends - now))
+    : 0;
+  const ballotUrgent =
+    localVoting &&
+    Boolean(room.ballot_ends) &&
+    ballotRemaining <= ballotWarningSeconds;
   const instruction =
     spectator && onFloor
       ? "The AI delegates take turns automatically."
@@ -969,22 +1567,186 @@ export function GuidedMeeting({
                 : "The vote is complete. Review the decision and the feedback for each delegation.";
 
   return (
-    <div className="guided-room" data-stage={room.stage} dir="auto">
-      {preview && !spectator && (
+    <div
+      className="guided-room guided-meeting-view"
+      data-stage={room.stage}
+      dir="auto"
+    >
+      {onlineHuman && (
+        <>
+          <dialog
+            ref={onlineVoteDialog}
+            className="guided-amendment-dialog"
+            aria-labelledby="online-amendment-title"
+            onCancel={() => setDismissedMotion(onlineMotion?.id ?? "")}
+          >
+            <h2 id="online-amendment-title">是否就这项修改重开自由辩论？</h2>
+            {onlineMotion && (
+              <>
+                <p>{onlineMotion.proposer} 提出</p>
+                <p className="guided-amendment-text">{onlineMotion.text}</p>
+                <p>
+                  {onlineMotion.in_favor} / {onlineMotion.eligible}{" "}
+                  位有权投票的代表赞成。
+                </p>
+                {online.error && <p role="alert">{online.error}</p>}
+                <div className="guided-actions">
+                  <button
+                    type="button"
+                    className="button navy"
+                    disabled={online.busy || !onlineMotion.can_vote}
+                    onClick={() => void online.vote(onlineMotion.id, true)}
+                  >
+                    赞成重开
+                  </button>
+                  <button
+                    type="button"
+                    className="button"
+                    disabled={online.busy || !onlineMotion.can_vote}
+                    onClick={() => void online.vote(onlineMotion.id, false)}
+                  >
+                    反对重开
+                  </button>
+                </div>
+              </>
+            )}
+          </dialog>
+          {onlineMotion && (
+            <section
+              className="guided-panel online-amendment-status"
+              aria-label="修订动议表决结果"
+            >
+              <strong>
+                修订动议 ·{" "}
+                {onlineMotion.status === "pending"
+                  ? "其他代表表决中"
+                  : onlineMotion.status === "accepted"
+                    ? "通过，重开自由辩论"
+                    : "未获过半支持"}
+              </strong>
+              <p className="guided-amendment-text">{onlineMotion.text}</p>
+              <p>
+                赞成 {onlineMotion.in_favor} · 反对 {onlineMotion.against} ·
+                有权投票 {onlineMotion.eligible} 人
+              </p>
+              {onlineMotion.can_vote && dismissedMotion === onlineMotion.id && (
+                <button
+                  type="button"
+                  className="button navy"
+                  onClick={() => setDismissedMotion("")}
+                >
+                  打开投票
+                </button>
+              )}
+            </section>
+          )}
+        </>
+      )}
+      {conference.mode === "human" && (
+        <PreparationDossier
+          notes={preparationNotes}
+          onChange={setPreparationNotes}
+        />
+      )}
+      <dialog
+        ref={stageDialog}
+        className="guided-amendment-dialog"
+        aria-labelledby="guided-stage-dialog-title"
+        onClose={() => setPendingStage(undefined)}
+      >
+        <h2 id="guided-stage-dialog-title">
+          {zh ? "切换会议阶段" : "Switch meeting stage"}
+        </h2>
+        <p>
+          {pendingStage && tx(phases.find(([id]) => id === pendingStage)![1])}
+        </p>
+        <p>
+          {zh
+            ? "继续计时会沿用该阶段已记录的时间。重新计时会从零开始。"
+            : "Continue to keep the elapsed time for this stage, or restart its timer from zero."}
+        </p>
+        <div className="guided-actions">
+          <button
+            type="button"
+            className="button"
+            onClick={() => stageDialog.current?.close()}
+          >
+            {zh ? "取消" : "Cancel"}
+          </button>
+          {[false, true].map((restart) => (
+            <button
+              key={String(restart)}
+              type="button"
+              className={restart ? "button" : "button navy"}
+              onClick={() => {
+                if (pendingStage) jumpStage(pendingStage, restart);
+                stageDialog.current?.close();
+              }}
+            >
+              {restart
+                ? zh
+                  ? "重新计时"
+                  : "Restart timer"
+                : zh
+                  ? "继续计时"
+                  : "Continue timer"}
+            </button>
+          ))}
+        </div>
+      </dialog>
+      <MeetingGuide requested={guideRequest} spectator={spectator} />
+      {room.stage === "debate" && topic && (
+        <section className="guided-panel" aria-label="草案争议小议题">
+          <strong>本轮小议题</strong>
+          <p>{topic}</p>
+        </section>
+      )}
+      {(!spectator || room.stage === "lobby") && (
         <PeaceDove
-          preview
+          onOpenGuide={openGuide}
+          preview={
+            preview &&
+            (!localWorkspace || process.env.NEXT_PUBLIC_STATIC_DEMO === "1")
+          }
+          simulatedPhase={localWorkspace}
           conference={{
             ...conference,
             phase:
               room.stage === "debate"
-                ? "Moderated debate"
+                ? "Caucus"
                 : room.stage === "vote"
-                  ? "Voting"
+                  ? awaitingAmendments
+                    ? "Drafting"
+                    : "Voting"
                   : room.stage === "review"
                     ? "Closed"
-                    : "Opening",
+                    : room.stage === "opening"
+                      ? "Moderated debate"
+                      : "Opening",
           }}
-          notes=""
+          latestStatement={room.statements.at(-1)?.text}
+          notes={JSON.stringify({
+            stage: room.stage,
+            preparation: preparationNotes.slice(0, 2500),
+            statements: room.statements.slice(-6),
+            draft: draftNotes ?? room.draft,
+          }).slice(0, 6000)}
+          onInsert={(suggestion) => {
+            if (room.stage === "lobby")
+              setPreparationNotes((current) =>
+                [current, suggestion]
+                  .filter(Boolean)
+                  .join("\n\n")
+                  .slice(0, 5000),
+              );
+            else if (room.stage === "vote")
+              setDraftNotes((current) =>
+                [current ?? room.draft, suggestion]
+                  .filter(Boolean)
+                  .join("\n\n"),
+              );
+            else setDoveSuggestion({ text: suggestion });
+          }}
         />
       )}
       <header className="guided-heading">
@@ -993,11 +1755,12 @@ export function GuidedMeeting({
           <p>{conference.agenda}</p>
         </div>
         {preview ? (
-          <Link className="button" href={`/dashboard?mode=${conference.mode}`}>
+          <Link
+            className="button"
+            href={spectator ? "/lab" : "/conference-history"}
+          >
             {tx(
-              spectator
-                ? "Open AI research workspace"
-                : "Open conference workspace",
+              spectator ? "Open AI research workspace" : "Conference history",
             )}
           </Link>
         ) : (
@@ -1006,34 +1769,66 @@ export function GuidedMeeting({
           </Link>
         )}
       </header>
-      <ol className="guided-steps" aria-label={tx("Conference progress")}>
-        {phases.map(([id, label]) => (
-          <li key={id} aria-current={room.stage === id ? "step" : undefined}>
-            {preview && (!spectator || id === "lobby") ? (
-              <button
-                aria-pressed={room.stage === id}
-                onClick={() => {
-                  setCooperation(undefined);
-                  if (id === "lobby" && onPrepare) {
-                    onPrepare();
-                  } else {
-                    setRoom(
-                      previewRoom(id, conference.mode, zh, now, previewSetup),
-                    );
-                  }
-                }}
-              >
-                {tx(label)}
-              </button>
-            ) : (
-              <span>{tx(label)}</span>
-            )}
-          </li>
-        ))}
+      {spectator && (
+        <button type="button" className="button" onClick={openGuide}>
+          查看会场攻略
+        </button>
+      )}
+      <div className="guided-progress-summary">
+        <strong>{tx("Conference progress")}</strong>
+        <span>
+          {zh ? "本次会场用时" : "Time in this session"}{" "}
+          <time>{clock(Math.max(0, now - sessionStart), 0)}</time>
+        </span>
+      </div>
+      <ol
+        className="guided-steps guided-progress"
+        aria-label={tx("Conference progress")}
+      >
+        {phases.map(([id, label], index) => {
+          const current = room.stage === id;
+          const elapsed =
+            (stageClock?.elapsed[id] ?? 0) +
+            (stageClock?.stage === id
+              ? Math.max(0, now - stageClock.started)
+              : 0);
+          const visited = current || elapsed > 0;
+          const content = (
+            <>
+              <span className="guided-progress-index">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className="guided-progress-label">{tx(label)}</span>
+              <time>{visited ? clock(elapsed, 0) : "—"}</time>
+            </>
+          );
+          return (
+            <li
+              key={id}
+              aria-current={current ? "step" : undefined}
+              data-visited={visited}
+            >
+              {preview && conference.mode !== "human" ? (
+                <button
+                  aria-pressed={current}
+                  onClick={() => {
+                    if (current) return;
+                    setPendingStage(id);
+                    stageDialog.current?.showModal();
+                  }}
+                >
+                  {content}
+                </button>
+              ) : (
+                <div className="guided-progress-step">{content}</div>
+              )}
+            </li>
+          );
+        })}
       </ol>
       <div
         className={
-          chamberPreview ? "guided-chamber-rail" : "guided-rail-contents"
+          chamberOnFloor ? "guided-chamber-rail" : "guided-rail-contents"
         }
       >
         <section className="guided-status" aria-label={tx("Meeting phase")}>
@@ -1081,10 +1876,10 @@ export function GuidedMeeting({
             .map((seat) => (
               <li
                 key={seat.id}
-                data-delegate-seat={chamberPreview ? seat.id : undefined}
+                data-delegate-seat={chamberOnFloor ? seat.id : undefined}
                 aria-current={speaker?.id === seat.id ? "step" : undefined}
               >
-                {chamberPreview ? (
+                {chamberOnFloor || room.stage === "lobby" ? (
                   <PreviewFlag country={seat.country} />
                 ) : (
                   <Nation
@@ -1160,6 +1955,52 @@ export function GuidedMeeting({
               </button>
             </p>
           )}
+          <CountryBriefs
+            countries={[
+              ...new Map(
+                room.seats.map((seat) => [
+                  seat.country,
+                  { code: seat.country, name: seatName(seat) },
+                ]),
+              ).values(),
+            ]}
+            agenda={conference.agenda}
+            locale={locale}
+            conferenceId={
+              process.env.NEXT_PUBLIC_STATIC_DEMO !== "1" &&
+              (localWorkspace || !preview)
+                ? conference.id
+                : undefined
+            }
+          />
+          <section className="guided-preparation">
+            <h3 className="guided-preparation-heading">
+              <Folder size={25} aria-hidden="true" />{" "}
+              {zh ? "研究会议议题" : "Research the agenda"}
+            </h3>
+            <p>
+              <strong>{conference.agenda}</strong>
+            </p>
+            <p>
+              {zh
+                ? "先想清楚议题影响谁、你的代表团关注什么，再记下一条依据和一项可执行的建议。卡住时，可以请右下角的和平鸽帮你列调研问题或整理立论提纲。"
+                : "Identify who is affected and what your delegation cares about. Note one piece of evidence and one practical proposal. Ask Peace Dove for research questions or an opening outline."}
+            </p>
+            <label className="field">
+              {zh ? "我的准备笔记" : "My preparation notes"}
+              <textarea
+                rows={5}
+                maxLength={5000}
+                value={preparationNotes}
+                placeholder={
+                  zh
+                    ? "代表团立场、待核实的事实、想提出的方案…"
+                    : "Delegation position, facts to verify, proposed action…"
+                }
+                onChange={(event) => setPreparationNotes(event.target.value)}
+              />
+            </label>
+          </section>
           {ai && room.can_start && (
             <div className="guided-ai-setup">
               <h3>{tx("AI setup")}</h3>
@@ -1185,6 +2026,11 @@ export function GuidedMeeting({
             </div>
           )}
           <div className="guided-actions">
+            {onPrepare && (
+              <button type="button" className="button" onClick={onPrepare}>
+                {zh ? "调整席位设置" : "Change delegation setup"}
+              </button>
+            )}
             {room.can_start && (
               <button
                 className="button navy"
@@ -1232,11 +2078,11 @@ export function GuidedMeeting({
       {(room.stage === "opening" || room.stage === "debate") && (
         <>
           <section className="guided-floor" aria-label={tx("Debate chamber")}>
-            {chamberPreview && (
+            {chamberOnFloor && (
               <PreviewFlagMotion speaker={speaker} seats={room.seats} />
             )}
             <div className="guided-floor-speaker" key={speaker?.id ?? "open"}>
-              {!chamberPreview && (
+              {!chamberOnFloor && (
                 <div className="guided-portrait">
                   {speaker ? (
                     <AvatarPortrait
@@ -1290,6 +2136,8 @@ export function GuidedMeeting({
             {ownTurn && room.turn && (
               <GuidedComposer
                 key={room.turn.id}
+                suggestion={doveSuggestion}
+                onUseSuggestion={() => setDoveSuggestion(undefined)}
                 disabled={disabled}
                 onSubmit={(text) =>
                   void act("statement", { text, turn_id: room.turn!.id })
@@ -1331,12 +2179,12 @@ export function GuidedMeeting({
                 </span>
               </div>
             )}
-            {chamberPreview && (
+            {chamberOnFloor && (
               <p className="guided-floor-rules">{tx(instruction)}</p>
             )}
           </div>
           {room.statements.length > 0 && (
-            <details className="guided-panel guided-transcript">
+            <details className="guided-panel guided-transcript" open>
               <summary>{tx("Transcript")}</summary>
               {room.statements.map((row) => (
                 <p key={row.id} dir="auto">
@@ -1354,6 +2202,32 @@ export function GuidedMeeting({
       {(room.stage === "vote" || room.stage === "review") && (
         <section className="guided-panel">
           <h2>{tx("Draft resolution")}</h2>
+          {reviewNotice && <p role="status">{reviewNotice}</p>}
+          {room.stage === "vote" && !spectator && !room.my_vote && (
+            <div className="guided-vote-callout">
+              <div>
+                <strong>
+                  {awaitingAmendments
+                    ? "草案审阅进行中"
+                    : "表决进行中 · 尚未投票"}
+                </strong>
+                <p>
+                  {awaitingAmendments
+                    ? "全员认同当前草案，或审阅倒计时结束后，进入正式投票。"
+                    : "请在投票区选择赞成、反对或弃权。"}
+                </p>
+              </div>
+              <a
+                className="button navy"
+                href={
+                  awaitingAmendments ? "#guided-amendments" : "#guided-ballot"
+                }
+              >
+                {awaitingAmendments ? "前往草案审阅" : "前往投票"}{" "}
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          )}
           {room.end_reason && (
             <p>
               {tx(
@@ -1366,14 +2240,128 @@ export function GuidedMeeting({
           <div className="guided-draft" dir="auto">
             {room.draft}
           </div>
-          <p role="status">
-            {tx("Votes cast: {{count}} / {{total}}", {
-              count: room.vote_count,
-              total: room.seats.length,
-            })}
-          </p>
+          {draftNotes !== undefined && (
+            <label className="field">
+              我的草案修订稿
+              <textarea
+                rows={5}
+                value={draftNotes}
+                onChange={(event) => setDraftNotes(event.target.value)}
+              />
+            </label>
+          )}
+          {awaitingAmendments && (
+            <section
+              className="guided-ballot"
+              id="guided-amendments"
+              aria-labelledby="guided-amendment-title"
+            >
+              <h3 id="guided-amendment-title">对草案提出修改</h3>
+              <p className="guided-ballot-count">
+                审阅剩余{" "}
+                <time>
+                  {clock(
+                    room.amendment_ends ?? room.server_now + amendmentSeconds,
+                    now,
+                  )}
+                </time>
+              </p>
+              <p>
+                {onlineHuman
+                  ? "你可以提出修订，由其他加入会场的代表表决是否重开辩论。"
+                  : "你可以代表自己的席位提出修订，或认同当前草案。本地会场的其他席位由模拟代表操作。"}
+              </p>
+              <form
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  if (amendment.trim()) amendmentDialog.current?.showModal();
+                }}
+              >
+                <label className="field">
+                  修改建议
+                  <textarea
+                    rows={3}
+                    maxLength={400}
+                    value={amendment}
+                    placeholder="写明要修改的条款和建议内容"
+                    onChange={(event) => setAmendment(event.target.value)}
+                  />
+                </label>
+                <div className="guided-actions">
+                  <button
+                    className="button navy"
+                    type="submit"
+                    disabled={
+                      !amendment.trim() ||
+                      (onlineHuman &&
+                        (onlineMotion?.status === "pending" ||
+                          !online.connected))
+                    }
+                  >
+                    提出修改
+                  </button>
+                  <button
+                    className="button"
+                    type="button"
+                    disabled={onlineMotion?.status === "pending"}
+                    onClick={() => {
+                      setReviewNotice(
+                        onlineHuman
+                          ? "已进入正式表决。"
+                          : "全员认同当前草案，现进入正式表决。",
+                      );
+                      openBallot(room, now);
+                    }}
+                  >
+                    认同当前草案
+                  </button>
+                </div>
+              </form>
+              {onlineHuman && !online.connected && (
+                <p role="status">正在重新连接在线表决服务。</p>
+              )}
+              <dialog
+                className="guided-amendment-dialog"
+                ref={amendmentDialog}
+                aria-labelledby="guided-amendment-question"
+              >
+                <h3 id="guided-amendment-question">将修改提交其他代表表决？</h3>
+                <p className="guided-amendment-text">{amendment.trim()}</p>
+                <p>
+                  提案代表不参与这次表决。其他代表超过半数赞成，才会重开自由辩论。
+                </p>
+                <p>
+                  {onlineHuman
+                    ? "其他已加入会场的代表会收到投票弹窗，你可以查看实时票数。"
+                    : "在当前模拟会场，其他席位按模拟规则表态。"}
+                </p>
+                {onlineHuman && online.error && (
+                  <p role="alert">{online.error}</p>
+                )}
+                <div className="guided-actions">
+                  <button
+                    type="button"
+                    className="button"
+                    onClick={() => amendmentDialog.current?.close()}
+                  >
+                    返回修改
+                  </button>
+                  <button
+                    type="button"
+                    className="button navy"
+                    disabled={online.busy}
+                    onClick={() => void submitAmendment(room)}
+                  >
+                    提交其他代表表决
+                  </button>
+                </div>
+              </dialog>
+            </section>
+          )}
+          <DraftProjection draft={draftNotes ?? room.draft} />
           {room.stage === "vote" &&
             !spectator &&
+            !awaitingAmendments &&
             (room.my_vote ? (
               <p>
                 {tx(
@@ -1381,18 +2369,48 @@ export function GuidedMeeting({
                 )}
               </p>
             ) : (
-              <div className="guided-actions">
-                {Object.entries(voteLabels).map(([choice, label]) => (
-                  <button
-                    key={choice}
-                    className={choice === "favor" ? "button navy" : "button"}
-                    disabled={disabled}
-                    onClick={() => void act("vote", { choice })}
-                  >
-                    {tx(label)}
-                  </button>
-                ))}
-              </div>
+              <section
+                className="guided-ballot"
+                id="guided-ballot"
+                aria-labelledby="guided-ballot-title"
+                tabIndex={-1}
+              >
+                <h3 id="guided-ballot-title">决议草案表决</h3>
+                <p role="status" className="guided-ballot-count">
+                  {tx("Votes cast: {{count}} / {{total}}", {
+                    count: room.vote_count,
+                    total: room.seats.length,
+                  })}
+                  {localVoting && (
+                    <>
+                      {" "}
+                      · 投票剩余{" "}
+                      <time>{clock(room.ballot_ends ?? now, now)}</time>
+                    </>
+                  )}
+                </p>
+                {localVoting &&
+                  (ballotUrgent ? (
+                    <p role="alert" className="guided-ballot-warning">
+                      投票即将结束，请现在投票。逾时自动记为弃权。
+                    </p>
+                  ) : (
+                    <p>请在倒计时结束前投票，未投票将记为弃权。</p>
+                  ))}
+                <div className="guided-actions">
+                  {Object.entries(voteLabels).map(([choice, label]) => (
+                    <button
+                      key={choice}
+                      ref={choice === "favor" ? ballotButton : undefined}
+                      className={choice === "favor" ? "button navy" : "button"}
+                      disabled={disabled}
+                      onClick={() => void act("vote", { choice })}
+                    >
+                      {tx(label)}
+                    </button>
+                  ))}
+                </div>
+              </section>
             ))}
         </section>
       )}
@@ -1421,23 +2439,63 @@ export function GuidedMeeting({
               )
               .join(" · ")}
           </p>
-          {room.review.delegations.map((entry) => (
-            <article className="guided-feedback" key={entry.id}>
-              <h4>{seatName(room.seats.find(({ id }) => id === entry.id))}</h4>
-              {entry.excerpt && (
-                <blockquote dir="auto">{entry.excerpt}</blockquote>
-              )}
-              <p>
-                {tx(
-                  !entry.opening
-                    ? "Next time, submit an opening position so the committee can compare proposals."
-                    : entry.debate_turns === 0
-                      ? "Next time, raise your hand to respond to another delegation during free debate."
-                      : "Next time, make your proposal easier to evaluate by specifying who acts, when, and how progress is measured.",
+          <div className="guided-actions">
+            <button
+              className="button navy"
+              type="button"
+              onClick={() => {
+                try {
+                  shareResolutionWithLab(conference.title, room.draft);
+                  router.push("/lab?from=meeting");
+                } catch {
+                  setFinalError("浏览器无法保存草案。请先导出会议报告。");
+                }
+              }}
+            >
+              将决议草案带入推演实验室
+            </button>
+          </div>
+          <section aria-label="和平鸽会议点评">
+            <h3>和平鸽 · 会议点评</h3>
+            {reviews.map((entry) => (
+              <article className="guided-feedback" key={entry.id}>
+                <h4>{entry.name}</h4>
+                <p>
+                  立论 {entry.opening} 次 · 自由辩论 {entry.debate} 次
+                </p>
+                {entry.takeaway && (
+                  <p dir="auto">最近发言要点：「{entry.takeaway}」</p>
                 )}
+                {entry.excerpts.length > 0 && (
+                  <details>
+                    <summary>发言摘要与原文片段</summary>
+                    {entry.excerpts.map((text, index) => (
+                      <blockquote dir="auto" key={index}>
+                        {text}
+                      </blockquote>
+                    ))}
+                  </details>
+                )}
+                <p>{entry.suggestion}</p>
+              </article>
+            ))}
+            {canGenerateCommentary && (
+              <button
+                className="button"
+                type="button"
+                disabled={finalBusy}
+                onClick={() => void generateFinalCommentary()}
+              >
+                {finalBusy ? "和平鸽正在点评…" : "生成和平鸽逐席总结"}
+              </button>
+            )}
+            {finalError && <p role="alert">{finalError}</p>}
+            {finalCommentary && (
+              <p role="status" style={{ whiteSpace: "pre-wrap" }}>
+                {finalCommentary}
               </p>
-            </article>
-          ))}
+            )}
+          </section>
           <button
             className="button navy"
             onClick={() =>
@@ -1449,6 +2507,7 @@ export function GuidedMeeting({
                     draft: room.draft,
                     statements: room.statements,
                     outcome: room.review,
+                    peaceDove: { reviews, commentary: finalCommentary },
                     setup: preview ? previewSetup : undefined,
                   },
                   null,
@@ -1469,13 +2528,24 @@ function GuidedComposer({
   disabled,
   onSubmit,
   onPass,
+  suggestion,
+  onUseSuggestion,
 }: {
   disabled: boolean;
   onSubmit: (text: string) => void;
   onPass: () => void;
+  suggestion?: { text: string };
+  onUseSuggestion: () => void;
 }) {
   const { tx } = useLocale();
   const [text, setText] = useState("");
+  useEffect(() => {
+    if (!suggestion) return;
+    setText((current) =>
+      [current, suggestion.text].filter(Boolean).join("\n\n").slice(0, 2000),
+    );
+    onUseSuggestion();
+  }, [suggestion, onUseSuggestion]);
   return (
     <form
       className="guided-composer"

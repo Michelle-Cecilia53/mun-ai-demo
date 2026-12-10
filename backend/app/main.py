@@ -9,6 +9,7 @@ from sqlalchemy import select, delete, update
 from sqlalchemy.exc import IntegrityError, OperationalError
 from sqlalchemy.orm import Session as DBSession, sessionmaker
 from .config import Settings
+from .amendment_routes import routes as amendment_routes
 from .delegate_routes import routes as delegate_routes
 from .database import make_engine
 from .models import User, Session, Workspace, Conference, Membership
@@ -256,6 +257,7 @@ def create_app(settings: Settings | None=None):
         return {'version':data.version+1}
 
     app.include_router(delegate_routes(db, current_user, member))
+    app.include_router(amendment_routes(db, current_user, member))
     return app
 
 app=create_app()

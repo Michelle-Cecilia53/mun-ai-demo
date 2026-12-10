@@ -56,7 +56,7 @@ export function ConferenceFlow({
   step: Exclude<ConferenceStep, "meeting">;
 }) {
   const { state, update, syncError } = useDemo();
-  const { tx, formatNumber } = useLocale();
+  const { tx, locale, formatNumber } = useLocale();
   const router = useRouter();
   const [invite, setInvite] = useState(false);
   const [country, setCountry] = useState(
@@ -290,6 +290,7 @@ export function ConferenceFlow({
           <form
             onSubmit={(event) => {
               event.preventDefault();
+              if (syncError) return;
               update((current) =>
                 current.activeConferenceId === conference.id
                   ? {
@@ -328,10 +329,22 @@ export function ConferenceFlow({
               >
                 {tx(canSetup ? "AI setup" : "Conference lobby")}
               </Link>
-              <button className="button navy" disabled={!!syncError}>
-                {tx("Enter formal meeting")}
-                <ArrowRight size={15} />
-              </button>
+              {syncError ? (
+                <Link
+                  className="button navy"
+                  href={conferencePath(conference.id, "meeting")}
+                >
+                  {locale === "zh-CN"
+                    ? "暂不保存，进入正式会议"
+                    : "Enter meeting without saving"}
+                  <ArrowRight size={15} />
+                </Link>
+              ) : (
+                <button className="button navy">
+                  {tx("Enter formal meeting")}
+                  <ArrowRight size={15} />
+                </button>
+              )}
             </div>
           </form>
         </div>

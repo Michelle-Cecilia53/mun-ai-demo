@@ -66,3 +66,12 @@ class DelegateTurn(Base):
     result: Mapped[dict] = mapped_column(JSON)
     review: Mapped[dict | None] = mapped_column(JSON, nullable=True)
 
+
+class AmendmentBallot(Base):
+    __tablename__ = "amendment_ballots"
+    conference_id: Mapped[str] = mapped_column(
+        ForeignKey("conferences.id", ondelete="CASCADE"), primary_key=True
+    )
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    motion: Mapped[dict] = mapped_column(JSON)
+    accepted: Mapped[dict | None] = mapped_column(JSON, nullable=True)

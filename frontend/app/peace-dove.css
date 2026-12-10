@@ -29,10 +29,10 @@
 }
 .dove-panel {
   position: fixed;
-  z-index: 51;
+  z-index: 80;
   inset: auto 16px 88px auto;
   width: min(370px, calc(100vw - 32px));
-  max-height: calc(100dvh - 110px);
+  max-height: calc(100dvh - 100px - var(--site-nav-height, 68px));
   overflow: auto;
   padding: 15px;
   background: #f9f5ea;
@@ -74,4 +74,34 @@
 .dove-history > div {
   padding-block: 7px;
   border-bottom: 1px solid #e0d8c7;
+}
+.dove-tuning label span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dove-tuning input[type="range"] {
+  width: 100%;
+  accent-color: #947245;
+}
+.dove-panel .dove-stage-hint {
+  background: #eee5d3;
+  border-inline-start: 3px solid #aa854b;
+  padding: 8px;
+  margin: 8px 0;
+  font-size: 0.85rem;
+}
+.dove-panel textarea::placeholder {
+  color: #66635e;
+  opacity: 1;
+}
+.dove-panel .dove-generate {
+  width: 100%;
+  min-height: 42px;
+  justify-content: center;
+  font-weight: 700;
+}
+.dove-tuning {
+  margin-top: 10px;
 }

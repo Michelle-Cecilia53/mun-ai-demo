@@ -12,7 +12,7 @@ type Recognition = {
   interimResults: boolean;
   lang: string;
   onresult: ((event: { results: ArrayLike<RecognitionResult> }) => void) | null;
-  onerror: (() => void) | null;
+  onerror: ((event: { error: string }) => void) | null;
   onend: (() => void) | null;
   start: () => void;
   stop: () => void;
@@ -185,10 +185,20 @@ export function LiveCaptions({
       setListening(false);
       setPartial("");
     };
-    recognition.onerror = () =>
-      setRecognitionError(
-        "Microphone recognition failed. Check browser permissions or type your statement.",
-      );
+    recognition.onerror = ({ error }) => {
+      const messages: Record<string, string> = {
+        "not-allowed":
+          "浏览器未授予麦克风权限，请在地址栏的站点设置中允许麦克风。",
+        "service-not-allowed": "当前浏览器或系统禁止使用语音识别服务。",
+        "audio-capture": "未检测到可用的麦克风，请检查系统输入设备。",
+        "no-speech": "没有听到讲话，请确认麦克风已开启后重试。",
+        network: "无法连接浏览器的语音识别服务，请检查网络后重试。",
+      };
+      if (error !== "aborted")
+        setRecognitionError(
+          messages[error] ?? "语音识别失败，请检查输入语言或重试。",
+        );
+    };
     try {
       active.current = recognition;
       setFinal("");
@@ -259,7 +269,7 @@ export function LiveCaptions({
           {tx(recognitionError)}
         </p>
       )}
-      <details>
+      <details open>
         <summary>{tx("Live captions")}</summary>
         <div className="caption-settings">
           <label>

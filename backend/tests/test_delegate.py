@@ -13,7 +13,7 @@ def test_peace_dove_uses_conference_mode_and_requires_membership(client, monkeyp
     assert client.patch(base + "/configuration", json={"mode": "human", "country": "FRA"}).status_code == 200
     assert "议题" in client.post(endpoint, json={}).json()["text"]
     assert client.patch(base + "/configuration", json={"mode": "practice", "country": "FRA"}).status_code == 200
-    assert "练习对手" in client.post(endpoint, json={"text": "设立基金"}).json()["text"]
+    assert "议题" in client.post(endpoint, json={"text": "设立基金"}).json()["text"]
     client.cookies.clear()
     assert client.post(endpoint, json={}).status_code == 401
 

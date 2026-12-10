@@ -1,9 +1,17 @@
 import type { DemoState } from "./types";
+export const maxSimulationRounds = 120;
+export const initialWorld = { trust: 55, fiscalSpace: 65, coverage: 40 };
+
+function score(value: number) {
+  return Math.round(Math.max(0, Math.min(100, value)) * 100) / 100;
+}
+
 export function stepSimulation(
   s: DemoState,
   tx: (source: string, options?: Record<string, unknown>) => string = (s) => s,
+  roundLimit = 60,
 ): DemoState {
-  if (s.round >= 60) return s;
+  if (s.round >= roundLimit) return s;
   const round = s.round + 1,
     agent = s.agents[(round - 1) % s.agents.length];
   const noise = ((s.seed + round * 9301) % 233280) / 233280;
@@ -34,16 +42,60 @@ export function stepSimulation(
       previous.stability + (cooperation - 50) * 0.025 - (s.crisis ? 1 : 0),
     ),
   );
+  const priorWorld = previous.world ?? initialWorld;
+  const crisisPressure = s.crisis ? 1 : 0;
+  const fundingShock =
+    s.crisis === "Funding shortfall delays adaptation projects";
+  const floodShock =
+    s.crisis === "Severe flooding disrupts regional infrastructure";
+  const world = {
+    trust: score(
+      priorWorld.trust +
+        (cooperation - 50) * 0.05 +
+        (agent.compromise - 50) * 0.012 -
+        crisisPressure * 0.9,
+    ),
+    fiscalSpace: score(
+      priorWorld.fiscalSpace +
+        (priorWorld.trust - 50) * 0.022 -
+        0.16 -
+        crisisPressure * 1.25 -
+        (fundingShock ? 0.8 : 0),
+    ),
+    coverage: score(
+      priorWorld.coverage +
+        (priorWorld.fiscalSpace - 30) * 0.022 +
+        (cooperation - 50) * 0.021 -
+        crisisPressure * 1.05 -
+        (floodShock ? 0.8 : 0),
+    ),
+  };
   const text =
-    agent.cooperation > 70
-      ? tx(
-          s.crisis
-            ? "proposes a shared adaptation commitment in response to the crisis."
-            : "proposes a shared adaptation commitment.",
-        )
-      : agent.national > 75
-        ? tx("requests safeguards for national implementation.")
-        : tx("offers conditional support for a revised financing clause.");
+    world.fiscalSpace < 45 && (agent.national >= 65 || world.fiscalSpace < 30)
+      ? tx("asks to phase spending because fiscal capacity is under pressure.")
+      : world.coverage < priorWorld.coverage && agent.cooperation >= 65
+        ? tx(
+            "requests targeted aid because the crisis is shrinking public-service coverage.",
+          )
+        : world.trust < 48
+          ? tx(
+              "requests transparent reporting because diplomatic trust is low.",
+            )
+          : world.coverage >= 65 && agent.compromise >= 60
+            ? tx(
+                "proposes expanding the pilot as public-service coverage improves.",
+              )
+            : agent.cooperation > 70
+              ? tx(
+                  s.crisis
+                    ? "proposes a shared adaptation commitment in response to the crisis."
+                    : "proposes a shared adaptation commitment.",
+                )
+              : agent.national > 75
+                ? tx("requests safeguards for national implementation.")
+                : tx(
+                    "offers conditional support for a revised financing clause.",
+                  );
   return {
     ...s,
     round,
@@ -64,6 +116,7 @@ export function stepSimulation(
         cooperation: Number(cooperation.toFixed(2)),
         baseline: Number((54 + round * 0.24).toFixed(2)),
         stability: Number(stability.toFixed(2)),
+        world,
       },
     ],
   };

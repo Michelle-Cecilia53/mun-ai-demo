@@ -1050,5 +1050,9 @@
   "design_sample_agenda": "Regional flood alerts and shared reporting",
   "design_sample_match": "Find another player",
   "design_sample_create": "Invite 2–6 players",
-  "design_sample_join": "Use a code from a friend"
+  "design_sample_join": "Use a code from a friend",
+  "lab_world_reaction_0": "asks to phase spending because fiscal capacity is under pressure.",
+  "lab_world_reaction_1": "requests targeted aid because the crisis is shrinking public-service coverage.",
+  "lab_world_reaction_2": "requests transparent reporting because diplomatic trust is low.",
+  "lab_world_reaction_3": "proposes expanding the pilot as public-service coverage improves."
 }

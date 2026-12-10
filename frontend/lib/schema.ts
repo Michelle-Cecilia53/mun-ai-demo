@@ -1,3 +1,4 @@
+import { maxSimulationRounds } from "./simulation";
 import { z } from "zod";
 import type { DemoState } from "./types";
 import { proceedingsSchema } from "./meeting";
@@ -89,10 +90,17 @@ const baseSchema = z.object({
         cooperation: z.number(),
         baseline: z.number(),
         stability: z.number(),
+        world: z
+          .object({
+            trust: z.number(),
+            fiscalSpace: z.number(),
+            coverage: z.number(),
+          })
+          .optional(),
       }),
     )
     .min(1),
-  round: z.number().int().min(0).max(60),
+  round: z.number().int().min(0).max(maxSimulationRounds),
   seed: z.number().int().min(0).max(999999),
   crisis: z.string().nullable(),
   paper: z.string(),
